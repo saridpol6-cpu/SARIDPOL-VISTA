@@ -8,6 +8,63 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-design-r06] - 2026-12-12T19:01:14+07:00
+
+PHASE 3 Pre-Implementation Design & Contract Closure (Revision 06):
+documentation and design only. No file under `src/`, `tests/`, `scripts/`,
+`configs/`, `sbom/` or `.github/` was modified; no dependency changed; package
+version stays `0.3.1`. Verdict: **CONDITIONAL DESIGN READY**.
+
+### Added
+
+- `docs/phase-3-preimplementation-design-r06.md` — main PHASE 3 design package,
+  R05 findings disposition, `tests/unit/test_architecture.py` & structured
+  logging specs, implementation gates, and final **CONDITIONAL DESIGN READY**
+  verdict.
+- `docs/phase-3-data-contracts-r06.md` — Workstreams A–E contracts:
+  `SymbolSpec` precision/cost extensions, 6-timeframe `SetupOrchestrator`,
+  Engine 06 (`failed_continuation`, `box_break_retest`, `session_open`, Mode A/B),
+  Engine 07 (`TradePlan`, `net_rr`, partial-close rounding, monotonic stop,
+  same-bar tie-break), and Engine 08 (12-gate fail-closed risk supervisor &
+  `RiskReservation`).
+- `docs/phase-3-sqlite-design-r06.md` — Workstream F proposed 13-table SQLite
+  DDL (documentation only), WAL/FULL durability settings, migration integrity,
+  transaction boundaries, idempotency, and restart-recovery queries.
+- `docs/phase-3-test-matrix-r06.md` — Workstream H traceable test matrix
+  (`SYM-*`, `MTF-*`, `T07-*`..`T11-*`, `SQL-01`, `ARCH-01`, `LOG-01`), every
+  case explicitly marked `DESIGNED — NOT IMPLEMENTED / NOT RUN`.
+- `docs/phase-3-decision-register-r06.md` — Owner Decision Register
+  (`DEC-01`–`DEC-15`, including `DEC-01`–`DEC-06` `OWNER DECISION REQUIRED`).
+- `docs/handover-r06.md` — R06 developer handover addendum preserving R05
+  evidence untouched.
+
+### Changed
+
+- `ARCHITECTURE.md`: updated stale section 6 to distinguish Implemented
+  (PHASE 2), Designed (R06), and Planned / Not Implemented (PHASE 4–6).
+- `README.md`: updated status table for baseline `bad2bab8349ebd9c9501d596d80899dd71123464`,
+  verified CI run `48967670967`, R06 design verdict (`CONDITIONAL DESIGN READY`),
+  timestamp `2026-12-12T19:01:14+07:00 (Asia/Bangkok)`, and Documentation Map.
+- `CHANGELOG.md`: added this R06 entry preserving all historical records.
+
+### Verification
+
+- Verified existing runtime code unaffected: `pytest` (`150 passed`, no new R06
+  runtime tests), `vista --version`, `vista --check-config configs/default.yaml`,
+  `git diff --check`, Markdown link check, and secret/path hygiene scan.
+- Branch protection on `main`: re-checked via GitHub API -> `HTTP 404: Branch
+  not protected`.
+- R06 design itself is documentation-only and is **not** runtime-tested.
+
+### Commit
+
+- Parent commit (`origin/main` before R06): `bad2bab8349ebd9c9501d596d80899dd71123464`
+- Verified CI on parent `bad2bab`: run [`48967670967`](https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48967670967) (`completed` / **`success`**).
+- This commit records its parent SHA only and does not embed its own SHA.
+- PHASE 3 runtime implementation has **not** started. Live trading is **not** enabled.
+
+---
+
 ## [0.3.1-handover-r05] - 2026-12-12T18:08:48+07:00
 
 Repository Handover & PHASE 3 Readiness Audit (Revision 05): read-only audit

@@ -67,4 +67,9 @@ and the executor. A mode switch changes wiring, never engine logic.
 
 ## 6. Status
 
-PHASE 1 documents only. No layer is implemented yet.
+| Layer / Scope | Current Status | Notes |
+|---|---|---|
+| Core Domain (`core/` — Engines 01–05, Indicator Core, models) | **Implemented (PHASE 2, `0.3.1`)** | Pure deterministic Python, 95% coverage; imports no Data/Config/Execution/MT5 |
+| Data, Store, Config, CLI (`data/`, `store/`, `config/`, `__main__.py`) | **Implemented (PHASE 2, `0.3.1`)** | Closed-bar `BarStore`, YAML `SymbolSpec`, strict config loader, live mode blocked |
+| Strategy, Risk, Persistence (`E06`–`E08`, `SetupOrchestrator`, SQLite) | **Designed (R06) — NOT IMPLEMENTED** | Specifications in `docs/phase-3-preimplementation-design-r06.md`; PHASE 3 not started |
+| Execution, Backtest, API/Presentation, MT5 Adapter | **Planned (PHASE 4–6) — NOT IMPLEMENTED** | No backtest, dashboard, paper trading, broker adapter, or live trading exists |
