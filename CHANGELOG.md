@@ -98,6 +98,22 @@ all layers coverage: 91%
   unchanged.
 - Live execution stays blocked in the configuration loader, by test.
 - Formula weights and thresholds remain proposals; no backtest exists.
+- PHASE 3 has **not** started. Engines 06-08, the backtest, the dashboard and
+  the MT5 adapter need separate approval.
+
+### Fresh clone
+
+Clean clone of `main` at `96829e3` in a temporary folder
+(2026-12-12T13:23+07:00, Windows, Python 3.11.9): `git clone` -> venv ->
+`pip install -r requirements.txt` -> `pip install -e .` -> `pytest -q` (junit) ->
+coverage -> CLI. Result: 145 tests, 0 failures, 0 errors, 0 skipped, 2.47 s;
+`core/` 95%; `SARIDPOL VISTA 0.3.1`; `--check-config` reported `config OK`.
+
+### Commit
+
+- Audit remediation commit: `96829e30b5737f7173bef436fdde34473dca0f57`
+- Branch: `main`, pushed to `https://github.com/saridpol6-cpu/SARIDPOL-VISTA`
+- Remote `main` verified equal to the local commit after the push.
 
 ---
 

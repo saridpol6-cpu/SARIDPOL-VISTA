@@ -67,12 +67,14 @@ expected file format.
 | 2026-12-12T12:29+07:00 | Windows, Python 3.11.9, clean clone of `main` at `11f1cf5` in a temporary folder | `git clone` -> `python -m venv .venv` -> `pip install -r requirements.txt` -> `pytest -q` -> coverage on `core/` | PASS: 41 passed in 0.82s, `core/` 95% |
 | 2026-12-12T12:44+07:00 | Windows, Python 3.11.9, project folder | `pytest -q`, coverage, `vista --version`, `vista --check-config` | PASS: 91 tests (junit: 0 failures, 0 errors, 0 skipped), `core/` 95.8% |
 | 2026-12-12T12:47+07:00 | Windows, Python 3.11.9, clean clone of `main` at `07a1d6f` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest -q` (junit) -> coverage -> `vista --version` | PASS: 91 tests, 0 failures, 0 errors, 0 skipped, 0.43 s; `core/` 96%; `SARIDPOL VISTA 0.3.0` |
+| 2026-12-12T13:19+07:00 | Windows, Python 3.11.9, project folder | `pytest -q`, coverage on all layers and on `core/`, `vista --version`, `vista --check-config` | PASS: 145 tests (junit: 0 failures, 0 errors, 0 skipped), `core/` 95% (1241/1304), all layers 91%, `SARIDPOL VISTA 0.3.1` |
+| 2026-12-12T13:23+07:00 | Windows, Python 3.11.9, clean clone of `main` at `96829e3` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest -q` (junit) -> coverage -> `--version` -> `--check-config` | PASS: 145 tests, 0 failures, 0 errors, 0 skipped, 2.47 s; `core/` 95%; `SARIDPOL VISTA 0.3.1`; `config OK` |
 
 The first clean clone failed with `ModuleNotFoundError: No module named
 'saridpol_vista.data'` because `.gitignore` hid the data package. Commit
-`11f1cf5` fixed the rule and the second clean clone passed. The clean clone at
-`07a1d6f` passed with the CLI installed. Engine tests T07-T15 remain NOT RUN;
-PHASE 3 has not started.
+`11f1cf5` fixed the rule and the second clean clone passed. The clean clones at
+`07a1d6f` and `96829e3` passed with the CLI installed. Engine tests T07-T15
+remain NOT RUN; PHASE 3 has not started.
 
 ## 7. Troubleshooting
 
