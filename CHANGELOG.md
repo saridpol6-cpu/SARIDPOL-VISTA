@@ -91,8 +91,10 @@ all layers coverage: 90%
   ignores a bar that arrives after the decision time.
 - T07-T15: **NOT RUN** — engines 06-08, backtest and broker adapters do not
   exist.
-- Fresh clone of the pushed commit with `pip install -r requirements.txt`,
-  `pip install -e .`, `pytest -q`, `vista --version`: recorded in
+- Fresh clone of the pushed commit `07a1d6f` with
+  `pip install -r requirements.txt`, `pip install -e .`, `pytest -q` (junit
+  report) and `vista --version`: 91 tests, 0 failures, 0 errors, 0 skipped,
+  0.43 s; `core/` coverage 96%; `SARIDPOL VISTA 0.3.0`. Recorded in
   `docs/dev-environment.md`.
 
 ### Notes
@@ -103,7 +105,8 @@ all layers coverage: 90%
 
 ### Commit
 
-- Recorded after the push; see the follow-up documentation commit.
+- PHASE 2 feature commit: `07a1d6f915890b77cf1d174bca8f896e566faac1`
+- Branch: `main`, pushed to `https://github.com/saridpol6-cpu/SARIDPOL-VISTA`
 
 ---
 
