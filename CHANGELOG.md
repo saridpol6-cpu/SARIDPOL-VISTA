@@ -8,6 +8,62 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-gate-r07] - 2026-12-12T19:18:28+07:00
+
+Owner Decision Closure & PHASE 3 Implementation Gate (Revision 07):
+documentation audit, owner-decision packaging, and bilingual README alignment
+only. No file under `src/`, `tests/`, `scripts/`, `configs/`, `sbom/` or
+`.github/` was modified; no dependency changed; package version stays `0.3.1`.
+**PHASE 3 runtime implementation has NOT started.**
+
+### Added
+
+- `docs/phase-3-owner-decision-brief-r07.md` — structured decision briefs for
+  unresolved `DEC-01` through `DEC-06` (`OWNER DECISION REQUIRED`), detailing
+  options, trade-offs, recommended safe defaults, consequences, and evidence
+  references without fabricating owner approval.
+- `docs/phase-3-readiness-gate-r07.md` — R06 integrity verification,
+  discrepancy register (`DISC-01`–`DISC-04`), cross-decision dependency analysis,
+  and 12-item PHASE 3 implementation gate table.
+- `docs/handover-r07.md` — R07 owner/developer handover summary.
+- `README.th.md` — Thai (`ภาษาไทย`) project front page mirroring `README.md`
+  structure, current implementation vs design status, safety rules, and
+  documentation map, with reciprocal links to/from `README.md`.
+
+### Changed
+
+- `README.md`: added reciprocal link to `README.th.md`, updated status table for
+  `05b23461b15d2ac19cf6f151cdfe9c843904b6b9` (HEAD before R07), CI run
+  `48972071844`, R07 gate status, timestamp `2026-12-12T19:18:28+07:00 (Asia/Bangkok)`,
+  and fixed minor stale text (`DISC-01`–`DISC-03`: PHASE 2 CLI note, clean-clone
+  cadence & timestamp `16:17+07:00`).
+- `CHANGELOG.md`: added this R07 entry preserving all historical records.
+
+### Verification (read-only on `05b23461b15d2ac19cf6f151cdfe9c843904b6b9`, 2026-12-12T19:18:28+07:00)
+
+- `.venv\Scripts\python.exe -m pytest` -> **`150 passed in 0.71s`** (existing
+  PHASE 2 + supply-chain tests only; PHASE 3 tests are NOT IMPLEMENTED / NOT RUN).
+- `.venv\Scripts\vista.exe --version` -> `SARIDPOL VISTA 0.3.1 (PHASE 2 - core intelligence (audit remediation))` (exit `0`).
+- `.venv\Scripts\vista.exe --check-config configs/default.yaml` -> `config OK: configs/default.yaml` (exit `0`).
+- `.venv\Scripts\python.exe scripts\sanitize_sbom.py --check` -> `OK` on both `sbom/` files (exit `0`).
+- Branch protection & rulesets re-checked via GitHub API -> `HTTP 404: Branch not protected`, `rulesets: []`.
+- Clean clone was **not** re-run on `05b2346` or R07 (docs-only); latest
+  clean-clone evidence remains `c47cd1def69a5469a4534426d72fb8ca81b9531e` (`16:17+07:00`).
+
+### CI Evidence (verified on parent R06 commit before R07)
+
+- Run [`48972071844`](https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48972071844)
+  on `05b23461b15d2ac19cf6f151cdfe9c843904b6b9`: `completed` / **`success`**
+  (36s, 11/11 steps passed).
+
+### Commit
+
+- Parent commit (`origin/main` before R07): `05b23461b15d2ac19cf6f151cdfe9c843904b6b9`
+- This commit records its parent SHA only and does not embed its own SHA.
+- PHASE 3 runtime implementation has **not** started. Live trading is **not** enabled.
+
+---
+
 ## [0.3.1-design-r06] - 2026-12-12T19:01:14+07:00
 
 PHASE 3 Pre-Implementation Design & Contract Closure (Revision 06):

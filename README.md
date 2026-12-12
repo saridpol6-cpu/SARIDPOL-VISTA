@@ -4,6 +4,8 @@
 
 > Understand the Market. Validate the Structure. Control the Risk.
 
+**Language / ภาษา:** English (`README.md`) | [ภาษาไทย (`README.th.md`)](README.th.md)
+
 ---
 
 ## 1. Project Overview
@@ -29,22 +31,22 @@ must carry a written reason, a timestamp and an audit trail.
 
 | Item | Value |
 |---|---|
-| Version | `0.3.1` (PHASE 2 + audit remediation; R01-R06 touched docs, CI, SBOM and hygiene tests only) |
+| Version | `0.3.1` (PHASE 2 + audit remediation; R01-R07 touched docs, CI, SBOM and hygiene tests only) |
 | Development phase | **PHASE 2 — Core Intelligence (COMPLETE, remediation done)** |
-| Next phase | PHASE 3 — Entry & Risk (**not started**; R06 design verdict: **CONDITIONAL DESIGN READY**) |
+| Next phase | PHASE 3 — Entry & Risk (**not started**; R07 Gate: **OWNER DECISIONS REQUIRED** for `DEC-01`..`DEC-04`) |
 | Branch | `main` |
 | Executable code | Engines 01-05, config loader, bar store, CLI |
 | Live trading | **Not implemented. Not planned before PHASE 6.** |
-| Latest repository HEAD (`main`, before R06) | `bad2bab8349ebd9c9501d596d80899dd71123464` (R05 handover & readiness audit; a commit cannot embed its own SHA) |
+| Latest repository HEAD (`main`, before R07) | `05b23461b15d2ac19cf6f151cdfe9c843904b6b9` (R06 PHASE 3 design; a commit cannot embed its own SHA) |
 | Latest engine / source-code commit | `96829e30b5737f7173bef436fdde34473dca0f57` (PHASE 2 audit remediation F-01..F-06; `src/` unchanged since) |
 | Latest verified cleanup / supply-chain commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` (R02 F-07 sanitizer and tests; no `src/` changes) |
-| Latest clean-clone tested commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` — **PASS** (150 tests, 0 failures, 91% coverage); not re-run on docs-only commits; record in `docs/dev-environment.md` |
-| Latest verified CI run | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48967670967` **`success`** on `bad2bab` (R05 docs; prior runs: `48958345400` on `76a9fcd`, `48957544765` on `de06b442`, `48956967949` on `22aad89`, `48956842212` on `c47cd1d`) |
-| PHASE 3 pre-implementation design (R06) | `docs/phase-3-preimplementation-design-r06.md` (**CONDITIONAL DESIGN READY** — awaits owner decisions `DEC-01`..`DEC-06`) |
-| Handover docs | `docs/handover-r05.md`, `docs/handover-r06.md`, `docs/phase-3-readiness-r05.md` |
+| Latest clean-clone tested commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` — **PASS** at `2026-12-12T16:17+07:00` (150 tests, 0 failures, 91% coverage); not re-run on docs-only commits; record in `docs/dev-environment.md` |
+| Latest verified CI run | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48972071844` **`success`** on `05b2346` (R06 docs; prior runs: `48967670967` on `bad2bab`, `48958345400` on `76a9fcd`, `48957544765` on `de06b442`, `48956967949` on `22aad89`, `48956842212` on `c47cd1d`) |
+| PHASE 3 design & gate docs | R06: `docs/phase-3-preimplementation-design-r06.md` (**CONDITIONAL DESIGN READY**); R07: `docs/phase-3-owner-decision-brief-r07.md`, `docs/phase-3-readiness-gate-r07.md` |
+| Handover docs | `docs/handover-r05.md`, `docs/handover-r06.md`, `docs/handover-r07.md`, `docs/phase-3-readiness-r05.md` |
 | SBOM | CycloneDX 1.6 JSON, `sbom/saridpol-vista.cdx.json`; sanitized license inventory `sbom/dependency-licenses.json` (`scripts/sanitize_sbom.py`) |
-| Branch protection | Not configured (`HTTP 404: Branch not protected`). Settings are recommended in `CHANGELOG.md` and wait for the owner. |
-| Last updated | 2026-12-12T19:01:14+07:00 (Asia/Bangkok) |
+| Branch protection | Not configured (`HTTP 404: Branch not protected`, rulesets `[]`). Settings are recommended in `CHANGELOG.md` and `DEC-05`, awaiting owner action. |
+| Last updated | 2026-12-12T19:18:28+07:00 (Asia/Bangkok) |
 
 > Engines 01-05 exist and have tests. Engines 06-08, the backtest engine, the
 > dashboard and the broker adapter do not exist yet. This README describes only
@@ -164,7 +166,8 @@ without a broker connection. See `ARCHITECTURE.md` and
 
 ```
 SARIDPOL-VISTA/
-├── README.md              Project front page
+├── README.md              Project front page (English)
+├── README.th.md           Project front page (Thai / ภาษาไทย)
 ├── CHANGELOG.md           Change history with test evidence
 ├── LICENSE                Proprietary, all rights reserved
 ├── NOTICE                 Third-party notices
@@ -224,7 +227,8 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-PHASE 1 has no runnable application. Installation only prepares the environment.
+PHASE 2 provides Engines 01-05 as Python libraries and the `vista` CLI
+(`--version`, `--check-config`). See Section 10 for run instructions.
 
 ## 9. Environment Configuration
 
@@ -268,12 +272,15 @@ pytest -q
 pytest -q --cov=src/saridpol_vista/core --cov-report=term-missing
 ```
 
-Real result on 2026-12-12T16:18:21+07:00 (Windows, Python 3.11.9, clean clone at `c47cd1d`):
+Real clean-clone result on 2026-12-12T16:17+07:00 (Windows, Python 3.11.9, clean clone at `c47cd1d`):
 
 ```
 150 passed in 2.67s
 all layers coverage: 91% (1853 statements, 170 missed)
 ```
+
+Local working-tree sanity check on `2026-12-12T19:18:28+07:00` (at `05b2346` before R07 doc edits):
+`pytest` -> `150 passed in 0.71s`; `vista --version` and `vista --check-config configs/default.yaml` exit `0`.
 
 T07-T15 are **NOT RUN** because Engines 06-08 and the backtest do not exist
 yet. No test result in this project is estimated.
@@ -322,8 +329,8 @@ Read `docs/dev-environment.md` for details and for the fresh-clone test record.
   <= 30% of one vCPU) are design targets. No measurement exists.
 - MT5 is Windows-only, so live execution is limited to Windows.
 - BTCUSD only for the first research scope.
-- Fresh-clone portability is verified per push and recorded in
-  `docs/dev-environment.md`.
+- Fresh-clone portability is verified on implementation and supply-chain
+  changes and recorded in `docs/dev-environment.md` (not re-run on docs-only commits).
 - Heikin-Ashi values are features, never fill prices. Engine 05 exposes no
   entry, fill or stop field (`tests/unit/test_engine_candle.py`).
 - The Fibonacci and regime parameters are unvalidated proposals. No backtest
@@ -374,6 +381,10 @@ Read `docs/dev-environment.md` for details and for the fresh-clone test record.
 | `docs/phase-3-test-matrix-r06.md` | R06 Traceable future test matrix (DESIGNED — NOT RUN) |
 | `docs/phase-3-decision-register-r06.md` | R06 Owner Decision Register (`DEC-01`–`DEC-15`) |
 | `docs/handover-r06.md` | R06 Developer Handover Addendum |
+| `docs/phase-3-owner-decision-brief-r07.md` | R07 Owner Decision Brief (`DEC-01`–`DEC-06`, `OWNER DECISION REQUIRED`) |
+| `docs/phase-3-readiness-gate-r07.md` | R07 Integrity Audit & PHASE 3 Implementation Gate |
+| `docs/handover-r07.md` | R07 Developer & Owner Handover |
+| `README.th.md` | Thai translation of project front page (`ภาษาไทย`) |
 
 ## 17. Reference
 
