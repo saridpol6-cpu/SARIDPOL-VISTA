@@ -72,6 +72,7 @@ expected file format.
 | 2026-12-12T13:19+07:00 | Windows, Python 3.11.9, project folder | `pytest -q`, coverage on all layers and on `core/`, `vista --version`, `vista --check-config` | PASS: 145 tests (junit: 0 failures, 0 errors, 0 skipped), `core/` 95% (1241/1304), all layers 91%, `SARIDPOL VISTA 0.3.1` |
 | 2026-12-12T13:23+07:00 | Windows, Python 3.11.9, clean clone of `main` at `96829e3` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest -q` (junit) -> coverage -> `--version` -> `--check-config` | PASS: 145 tests, 0 failures, 0 errors, 0 skipped, 2.47 s; `core/` 95%; `SARIDPOL VISTA 0.3.1`; `config OK` |
 | 2026-12-12T14:03+07:00 | Windows, Python 3.11.9, clean clone of `main` at `233e7b7` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest` (junit) -> coverage on all layers -> `--version` -> `--check-config` -> check that `sbom/` and the workflow arrived | PASS: 145 tests, 0 failures, 0 errors, 0 skipped, 2.57 s; total coverage 91% (1853 statements, 170 missed); `SARIDPOL VISTA 0.3.1`; `config OK`; `sbom/` has 2 files; `.github/workflows/ci.yml` present; every step exit code 0 |
+| 2026-12-12T16:17+07:00 | Windows, Python 3.11.9, Git 2.56.1.windows.1, clean clone of `main` at `c47cd1def69a5469a4534426d72fb8ca81b9531e` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest` with coverage on all layers -> `--version` -> `--check-config` -> `scripts/sanitize_sbom.py --check` | PASS: 150 tests, 0 failures, 0 errors, 0 skipped, 2.67 s; total coverage 91% (1853 statements, 170 missed); `SARIDPOL VISTA 0.3.1`; `config OK`; both SBOM files free of forbidden local paths; every step exit code 0 |
 
 The first clean clone failed with `ModuleNotFoundError: No module named
 'saridpol_vista.data'` because `.gitignore` hid the data package. Commit
@@ -122,9 +123,12 @@ cyclonedx-py environment --pyproject pyproject.toml --spec-version 1.6 \
   --output-format JSON --output-file sbom/saridpol-vista.cdx.json
 pip-licenses --format=json --with-urls --with-license-file --with-notice-file \
   > sbom/dependency-licenses.json
+python scripts/sanitize_sbom.py
+python scripts/sanitize_sbom.py --check
 ```
 
-Regenerate them in the same commit as any dependency change.
+Regenerate and sanitize them in the same commit as any dependency change.
+`tests/unit/test_supply_chain.py` enforces this check in pytest and CI.
 
 ### 7.3 Pre-commit checks
 

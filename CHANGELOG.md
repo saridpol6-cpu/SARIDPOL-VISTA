@@ -8,6 +8,108 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-cleanup-r02] - 2026-12-12T16:18:21+07:00
+
+Repository cleanup R02 (F-07, F-08, F-09): supply-chain sanitization, automated
+hygiene tests and documentation accuracy. No file under `src/` was modified, so
+no formula, threshold, state machine or engine behaviour changed. The package
+version stays `0.3.1`.
+
+### Added
+
+- `scripts/sanitize_sbom.py` — reproducible sanitizer and `--check` validator
+  that removes machine-specific absolute paths (`LicenseFile`, `NoticeFile` and
+  `file:///` source URIs) from `sbom/` JSON files and clears bogus compiled
+  `.pyc` bytecode text accidentally captured by `pip-licenses`.
+- `tests/unit/test_supply_chain.py` — 5 pytest checks verifying valid JSON,
+  required metadata fields, absence of `LicenseFile`/`NoticeFile`, absence of
+  `.pyc` bytecode in `LicenseText`, and absence of machine-specific local paths
+  in `sbom/dependency-licenses.json` and `sbom/saridpol-vista.cdx.json`.
+
+### Changed
+
+- `sbom/dependency-licenses.json`: sanitized with `scripts/sanitize_sbom.py`
+  (95 changes: removed 47 `LicenseFile` fields, 47 `NoticeFile` fields, and 1
+  bogus `.pyc` `LicenseText` entry for `cyclonedx-python-lib`). License
+  identifiers, package names, versions, URLs and valid license/notice text were
+  preserved unchanged.
+- `sbom/saridpol-vista.cdx.json`: sanitized with `scripts/sanitize_sbom.py`
+  (1 change: removed local `file:///D:/Antigravity/SARIDPOL-VISTA` external
+  reference on component `saridpol-vista`).
+- `docs/license-report.md`: version 1.2, documents `scripts/sanitize_sbom.py`,
+  the `.pyc` license-file quirk for `cyclonedx-python-lib`, and clarifies that
+  permissive license identifiers are not by themselves legal clearance.
+- `README.md` (F-08): updated verified commit SHA, Bangkok timestamp, CI run ID,
+  SBOM sanitization status and fresh-clone test result.
+- `docs/dev-environment.md` (F-09): added clean-clone record at `c47cd1d`,
+  updated Git version observed during clean clone, and documented
+  `scripts/sanitize_sbom.py`.
+
+### Fixed
+
+- **F-07**: Removed all Windows absolute paths, virtual-environment paths and
+  local `file:///` source URIs from `sbom/dependency-licenses.json` and
+  `sbom/saridpol-vista.cdx.json`; protected by `tests/unit/test_supply_chain.py`.
+- **F-08**: Updated `README.md` to reference the actual verified remote commit
+  `c47cd1def69a5469a4534426d72fb8ca81b9531e` with an Asia/Bangkok timestamp.
+- **F-09**: Recorded Cleanup R02 changes, tests, coverage, CLI results, CI run
+  and clean-clone evidence in `CHANGELOG.md` and `docs/dev-environment.md`.
+
+### Tests
+
+Local working-tree run (2026-12-12T16:16+07:00, Windows, Python 3.11.9):
+
+```
+.venv\Scripts\python.exe -m pytest --cov=src/saridpol_vista/core --cov=src/saridpol_vista/config --cov=src/saridpol_vista/data --cov=src/saridpol_vista/store --cov-report=term-missing
+150 passed in 2.28s
+TOTAL coverage: 91% (1853 statements, 170 missed)
+```
+
+- CLI: `vista --version` -> `SARIDPOL VISTA 0.3.1 (PHASE 2 - core intelligence (audit remediation))` (exit 0);
+  `vista --check-config configs/default.yaml` -> `config OK: configs/default.yaml` (exit 0).
+- Hygiene: `python scripts/sanitize_sbom.py --check` -> `OK` on both SBOM files (exit 0).
+- Secret scan: 0 hits across repository files (excluding `.git`, `.venv`, caches).
+- `src/` diff: empty (Engines 01-05 logic unchanged).
+- Clean clone of `main` at `c47cd1def69a5469a4534426d72fb8ca81b9531e` in a
+  temporary folder (2026-12-12T16:17+07:00, Windows, Python 3.11.9, Git
+  2.56.1.windows.1): `git clone` -> venv -> `pip install -r requirements.txt` ->
+  `pip install -e .` -> `pytest` with coverage -> `vista --version` ->
+  `vista --check-config configs/default.yaml` ->
+  `python scripts/sanitize_sbom.py --check`. Result: **150 passed in 2.67s**,
+  0 failures, 0 errors, 0 skipped; 91% coverage (1853 statements, 170 missed);
+  CLI exit 0; sanitize check exit 0; temporary clone removed cleanly.
+- T07-T15: **NOT RUN** — Engines 06-08, backtest and broker adapters do not
+  exist.
+
+### CI
+
+- Workflow: `.github/workflows/ci.yml`, job `test (Python 3.11)`.
+- Run: `48956842212` on commit `c47cd1def69a5469a4534426d72fb8ca81b9531e`,
+  conclusion **success**, all steps success (Set up job, Checkout, Set up
+  Python, Install dependencies, Install package, Run tests, CLI smoke test,
+  Upload test report, Post Set up Python, Post Checkout, Complete job).
+- URL: https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48956842212
+- Branch protection on `main`: **not configured** (HTTP 404 `Branch not protected`
+  re-checked via GitHub API on 2026-12-12). No changes made without approval.
+
+### Notes
+
+- `setuptools` warned during editable install that `project.license` as a TOML
+  table is deprecated (deadline 2027-Feb-18); deferred as a future maintenance
+  item outside Cleanup R02 scope.
+- Live execution remains blocked by default.
+- PHASE 3 has **not** started. Engines 01-05 logic was not changed.
+
+### Commit
+
+- Cleanup R02 F-07 implementation commit: `c47cd1def69a5469a4534426d72fb8ca81b9531e`
+- Parent commit (handover checkpoint): `4ed08e2d370e41e7ec6ab4ca2b6198acc05322b3`
+- Branch: `main`, pushed to `https://github.com/saridpol6-cpu/SARIDPOL-VISTA`
+- This changelog entry is recorded in the follow-up documentation commit on top
+  of `c47cd1def69a5469a4534426d72fb8ca81b9531e`.
+
+---
+
 ## [0.3.1-cleanup] - 2026-12-12T13:59:56+07:00
 
 Repository cleanup R01: documentation, supply chain and CI only. No file under

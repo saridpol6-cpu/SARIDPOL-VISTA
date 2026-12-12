@@ -29,18 +29,18 @@ must carry a written reason, a timestamp and an audit trail.
 
 | Item | Value |
 |---|---|
-| Version | `0.3.1` (PHASE 2 + audit remediation; cleanup R01 changed documents only) |
+| Version | `0.3.1` (PHASE 2 + audit remediation; cleanup R01/R02 touched docs, CI, SBOM and hygiene tests only) |
 | Development phase | **PHASE 2 — Core Intelligence (COMPLETE, remediation done)** |
 | Next phase | PHASE 3 — Entry & Risk (not started) |
 | Branch | `main` |
 | Executable code | Engines 01-05, config loader, bar store, CLI |
 | Live trading | **Not implemented. Not planned before PHASE 6.** |
-| Latest commit verified | `233e7b7c287e42fa599c9e2202a6fbb738a88d46` (cleanup R01, on `origin/main`) |
-| CI | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48944783128` **PASS** on `233e7b7` |
-| SBOM | CycloneDX 1.6 JSON, `sbom/saridpol-vista.cdx.json`; license inventory `sbom/dependency-licenses.json` |
-| Fresh clone test | PASS at `233e7b7` (145 tests, 0 failures); record in `docs/dev-environment.md` |
-| Branch protection | Not configured. Settings are recommended in `CHANGELOG.md` and wait for the owner. |
-| Last updated | 2026-12-12T13:59:56+07:00 (Asia/Bangkok) |
+| Latest commit verified | `c47cd1def69a5469a4534426d72fb8ca81b9531e` (cleanup R02 F-07, on `origin/main`; docs follow-up updates this record) |
+| CI | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48956842212` **PASS** on `c47cd1d` |
+| SBOM | CycloneDX 1.6 JSON, `sbom/saridpol-vista.cdx.json`; sanitized license inventory `sbom/dependency-licenses.json` (`scripts/sanitize_sbom.py`) |
+| Fresh clone test | PASS at `c47cd1d` (150 tests, 0 failures, 91% coverage); record in `docs/dev-environment.md` |
+| Branch protection | Not configured (`404 Branch not protected`). Settings are recommended in `CHANGELOG.md` and wait for the owner. |
+| Last updated | 2026-12-12T16:18:21+07:00 (Asia/Bangkok) |
 
 > Engines 01-05 exist and have tests. Engines 06-08, the backtest engine, the
 > dashboard and the broker adapter do not exist yet. This README describes only
@@ -98,15 +98,18 @@ PHASE 2 audit remediation (`0.3.1`):
 | F-06 VAS semantics | Fixed | Acceptance and directional bias separated, weights validated and normalized, scenario tests |
 | EMA 200 | Fixed | Consumed as macro-trend evidence and a counter-trend filter with tests |
 
-Repository integrity (cleanup R01, documents and supply chain only — no engine
-logic changed):
+Repository integrity (cleanup R01/R02, documents and supply chain only — no
+engine logic changed):
 
 - GitHub Actions CI: `.github/workflows/ci.yml` runs the test suite, coverage
   and the CLI smoke tests on Python 3.11 for every push to `main`.
 - CycloneDX 1.6 SBOM generated from the real development environment:
-  `sbom/saridpol-vista.cdx.json`.
+  `sbom/saridpol-vista.cdx.json` (local `file:///` source URI stripped).
 - License inventory of the installed environment from `pip-licenses`:
-  `sbom/dependency-licenses.json`.
+  `sbom/dependency-licenses.json` (sanitized via `scripts/sanitize_sbom.py` to
+  remove local absolute paths and bogus `.pyc` bytecode text).
+- Automated hygiene test: `tests/unit/test_supply_chain.py` fails pytest/CI if
+  machine-specific absolute paths reappear in `sbom/`.
 
 Delivered in PHASE 1 (documents only):
 
@@ -261,12 +264,11 @@ pytest -q
 pytest -q --cov=src/saridpol_vista/core --cov-report=term-missing
 ```
 
-Real result on 2026-12-12T13:19:43+07:00 (Windows, Python 3.11.9):
+Real result on 2026-12-12T16:18:21+07:00 (Windows, Python 3.11.9, clean clone at `c47cd1d`):
 
 ```
-145 passed in 1.80s
-core/ coverage: 95% (1241/1304 statements)
-all layers coverage: 91%
+150 passed in 2.67s
+all layers coverage: 91% (1853 statements, 170 missed)
 ```
 
 T07-T15 are **NOT RUN** because Engines 06-08 and the backtest do not exist
