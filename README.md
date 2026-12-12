@@ -35,10 +35,11 @@ must carry a written reason, a timestamp and an audit trail.
 | Branch | `main` |
 | Executable code | Engines 01-05, config loader, bar store, CLI |
 | Live trading | **Not implemented. Not planned before PHASE 6.** |
-| Latest commit verified | Cleanup R01 commit; the full hash is in `CHANGELOG.md` `[0.3.1-cleanup]` and is added after the push |
-| CI | GitHub Actions workflow `.github/workflows/ci.yml` (Python 3.11). Actual run result is in `CHANGELOG.md` |
+| Latest commit verified | `233e7b7c287e42fa599c9e2202a6fbb738a88d46` (cleanup R01, on `origin/main`) |
+| CI | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48944783128` **PASS** on `233e7b7` |
 | SBOM | CycloneDX 1.6 JSON, `sbom/saridpol-vista.cdx.json`; license inventory `sbom/dependency-licenses.json` |
-| Fresh clone test | PASS at `96829e3`; the cleanup R01 clone record is in `docs/dev-environment.md` |
+| Fresh clone test | PASS at `233e7b7` (145 tests, 0 failures); record in `docs/dev-environment.md` |
+| Branch protection | Not configured. Settings are recommended in `CHANGELOG.md` and wait for the owner. |
 | Last updated | 2026-12-12T13:59:56+07:00 (Asia/Bangkok) |
 
 > Engines 01-05 exist and have tests. Engines 06-08, the backtest engine, the

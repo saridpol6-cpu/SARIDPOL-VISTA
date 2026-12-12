@@ -59,8 +59,13 @@ core/ + config/ + data/ + store/ coverage: 91% (1853 statements, 170 missed)
 
 - CLI: `vista --version` printed `SARIDPOL VISTA 0.3.1` (exit 0);
   `vista --check-config configs/default.yaml` printed `config OK` (exit 0).
-- Clean clone of the cleanup commit: recorded in the follow-up documentation
-  commit and in `docs/dev-environment.md`.
+- Clean clone of `main` at `233e7b7` in a temporary folder
+  (2026-12-12T14:03+07:00): `git clone` -> venv -> `pip install -r
+  requirements.txt` -> `pip install -e .` -> `pytest` (junit) -> coverage ->
+  `vista --version` -> `vista --check-config configs/default.yaml` -> check that
+  `sbom/` and `.github/workflows/ci.yml` arrived. Result: 145 tests, 0 failures,
+  0 errors, 0 skipped, 2.57 s; 91% total coverage; `SARIDPOL VISTA 0.3.1`;
+  `config OK`; every step exit code 0. Record in `docs/dev-environment.md`.
 - T07-T15: **NOT RUN** — engines 06-08, the backtest and the broker adapters do
   not exist.
 
@@ -75,10 +80,29 @@ core/ + config/ + data/ + store/ coverage: 91% (1853 statements, 170 missed)
 - Live execution stays blocked in the configuration loader, by test.
 - PHASE 3 has **not** started.
 
+### CI
+
+- Workflow: `.github/workflows/ci.yml`, job `test (Python 3.11)`.
+- Run: `48944783128` on commit `233e7b7`, conclusion **success**, all 8 steps
+  success (checkout, setup, install dependencies, install package, tests, CLI
+  smoke, artifact upload, cleanup).
+- URL: https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48944783128
+- Branch protection on `main`: **not configured** (checked through the GitHub
+  API on 2026-12-12, answer `Branch not protected`, no rulesets). The
+  recommended settings are reported to the owner and are not applied without
+  approval. Suggested values: require a pull request before merging, require
+  the `test (Python 3.11)` status check, block force pushes, block branch
+  deletion. The owner pushes to `main` directly today, so a mandatory pull
+  request would change that workflow and needs a decision.
+
 ### Commit
 
-- Cleanup R01 commit and CI run result: recorded in the follow-up documentation
-  commit of this changelog entry.
+- Cleanup R01 commit: `233e7b7c287e42fa599c9e2202a6fbb738a88d46`
+- Branch: `main`, pushed to `https://github.com/saridpol6-cpu/SARIDPOL-VISTA`
+- Remote `main` was read back after the push and pointed to the same commit.
+- CI run `48944783128` passed on that commit.
+- This changelog entry was completed in a documentation commit that records the
+  CI run and the clean-clone result; that commit changes documents only.
 
 ---
 

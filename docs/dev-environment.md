@@ -71,12 +71,14 @@ expected file format.
 | 2026-12-12T12:47+07:00 | Windows, Python 3.11.9, clean clone of `main` at `07a1d6f` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest -q` (junit) -> coverage -> `vista --version` | PASS: 91 tests, 0 failures, 0 errors, 0 skipped, 0.43 s; `core/` 96%; `SARIDPOL VISTA 0.3.0` |
 | 2026-12-12T13:19+07:00 | Windows, Python 3.11.9, project folder | `pytest -q`, coverage on all layers and on `core/`, `vista --version`, `vista --check-config` | PASS: 145 tests (junit: 0 failures, 0 errors, 0 skipped), `core/` 95% (1241/1304), all layers 91%, `SARIDPOL VISTA 0.3.1` |
 | 2026-12-12T13:23+07:00 | Windows, Python 3.11.9, clean clone of `main` at `96829e3` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest -q` (junit) -> coverage -> `--version` -> `--check-config` | PASS: 145 tests, 0 failures, 0 errors, 0 skipped, 2.47 s; `core/` 95%; `SARIDPOL VISTA 0.3.1`; `config OK` |
+| 2026-12-12T14:03+07:00 | Windows, Python 3.11.9, clean clone of `main` at `233e7b7` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest` (junit) -> coverage on all layers -> `--version` -> `--check-config` -> check that `sbom/` and the workflow arrived | PASS: 145 tests, 0 failures, 0 errors, 0 skipped, 2.57 s; total coverage 91% (1853 statements, 170 missed); `SARIDPOL VISTA 0.3.1`; `config OK`; `sbom/` has 2 files; `.github/workflows/ci.yml` present; every step exit code 0 |
 
 The first clean clone failed with `ModuleNotFoundError: No module named
 'saridpol_vista.data'` because `.gitignore` hid the data package. Commit
 `11f1cf5` fixed the rule and the second clean clone passed. The clean clones at
-`07a1d6f` and `96829e3` passed with the CLI installed. Engine tests T07-T15
-remain NOT RUN; PHASE 3 has not started.
+`07a1d6f`, `96829e3` and `233e7b7` passed with the CLI installed. The clone at
+`233e7b7` also proves that the SBOM files and the CI workflow are in the
+repository. Engine tests T07-T15 remain NOT RUN; PHASE 3 has not started.
 
 ## 7. CI and supply chain checks
 
@@ -101,6 +103,12 @@ can be re-checked with:
 gh run list --repo saridpol6-cpu/SARIDPOL-VISTA --limit 5
 gh run view <run-id> --repo saridpol6-cpu/SARIDPOL-VISTA
 ```
+
+First run after the workflow was added: `48944783128` on commit `233e7b7`,
+conclusion success, all 8 steps success
+(https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48944783128).
+`main` has no branch protection yet; the recommended settings are reported to
+the owner and are not applied without approval.
 
 ### 7.2 SBOM and license inventory
 
