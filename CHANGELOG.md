@@ -8,6 +8,61 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-handover-r05] - 2026-12-12T18:08:48+07:00
+
+Repository Handover & PHASE 3 Readiness Audit (Revision 05): read-only audit
+and documentation handover only. No file under `src/`, `tests/`, `scripts/`,
+`configs/`, `sbom/` or `.github/` was modified; no dependency changed; package
+version stays `0.3.1`.
+
+### Added
+
+- `docs/phase-3-readiness-r05.md` — full PHASE 3 Readiness Assessment
+  (**CONDITIONAL GO**) covering verified repository state, source-level audit of
+  Engines 01-05, architecture/data-contract findings (`SymbolSpec` dropped fields
+  `digits`/`spread`/`commission`/`swap`, missing `test_architecture.py`, missing
+  SQLite DDL & multi-TF `SetupOrchestrator` rules, Engine 06/07 formula gaps),
+  readiness scoring matrix, blockers, owner decisions, and pre-PHASE-3 actions.
+- `docs/handover-r05.md` — developer handover package with verified commit
+  checkpoints, module map, engine entry points, setup/test commands, secret
+  rules, CI verification, technical debt, and safe starting point.
+
+### Changed
+
+- `README.md`: updated status table for `76a9fcdaf3ace6d569ea0482f276173872e84b5e`
+  (HEAD before R05), verified CI run `48958345400`, R05 readiness status
+  (**CONDITIONAL GO**), timestamp `2026-12-12T18:08:48+07:00 (Asia/Bangkok)`,
+  and added links in Documentation Map.
+- `CHANGELOG.md`: added this R05 entry preserving all prior history.
+
+### Verification (read-only on `76a9fcdaf3ace6d569ea0482f276173872e84b5e`, 2026-12-12T18:08:48+07:00)
+
+- `.venv\Scripts\python.exe -m pytest --cov=src/saridpol_vista/core --cov=src/saridpol_vista/config --cov=src/saridpol_vista/data --cov=src/saridpol_vista/store --cov-report=term-missing`
+  -> **150 passed in 2.03s**, 0 failed, 0 skipped; **91%** (`1853` stmts, `170` missed).
+- `.venv\Scripts\python.exe -m pytest --cov=src/saridpol_vista/core --cov-report=term`
+  -> **150 passed in 1.92s**; **95%** (`1304` stmts, `63` missed).
+- `vista --version` -> `SARIDPOL VISTA 0.3.1 (PHASE 2 - core intelligence (audit remediation))` (exit `0`).
+- `vista --check-config configs/default.yaml` -> `config OK: configs/default.yaml` (exit `0`).
+- `python scripts/sanitize_sbom.py --check` -> `OK` for both `sbom/` files (exit `0`).
+- Secret scan across repository files -> `0` hits.
+- `git diff -- src/ tests/ scripts/ configs/ sbom/ .github/` -> empty.
+- Clean clone was **not** re-run on `76a9fcd` or R05; latest clean-clone evidence
+  remains `c47cd1def69a5469a4534426d72fb8ca81b9531e` (150 passed, 91% coverage).
+
+### CI Evidence (verified from GitHub before R05 commit)
+
+- Run [`48958345400`](https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48958345400)
+  on `76a9fcdaf3ace6d569ea0482f276173872e84b5e`: `completed` / **`success`**
+  (11/11 steps passed, finished `2026-12-12T09:34:05Z` / `16:34:05+07:00`).
+
+### Commit
+
+- Parent commit (`origin/main` before R05): `76a9fcdaf3ace6d569ea0482f276173872e84b5e`
+- This commit records its verified parent SHA only and does not embed its own SHA.
+- PHASE 3 has **not** started. Live trading is **not** implemented/enabled.
+
+---
+
 ## [0.3.1-audit-r04] - 2026-12-12T16:32:59+07:00
 
 Final Repository Documentation Audit (Revision 04): documentation evidence

@@ -29,20 +29,21 @@ must carry a written reason, a timestamp and an audit trail.
 
 | Item | Value |
 |---|---|
-| Version | `0.3.1` (PHASE 2 + audit remediation; cleanup R01/R02 touched docs, CI, SBOM and hygiene tests only) |
+| Version | `0.3.1` (PHASE 2 + audit remediation; cleanup/audit R01-R05 touched docs, CI, SBOM and hygiene tests only) |
 | Development phase | **PHASE 2 — Core Intelligence (COMPLETE, remediation done)** |
-| Next phase | PHASE 3 — Entry & Risk (not started) |
+| Next phase | PHASE 3 — Entry & Risk (not started; R05 readiness: **CONDITIONAL GO**) |
 | Branch | `main` |
 | Executable code | Engines 01-05, config loader, bar store, CLI |
 | Live trading | **Not implemented. Not planned before PHASE 6.** |
-| Latest repository HEAD (`main`, before R04) | `de06b442f71d4c46bc708a6378605d646c871cf5` (R03 docs-only; a commit cannot embed its own SHA) |
+| Latest repository HEAD (`main`, before R05) | `76a9fcdaf3ace6d569ea0482f276173872e84b5e` (R04 docs audit; a commit cannot embed its own SHA) |
 | Latest engine / source-code commit | `96829e30b5737f7173bef436fdde34473dca0f57` (PHASE 2 audit remediation F-01..F-06; `src/` unchanged since) |
 | Latest verified cleanup / supply-chain commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` (R02 F-07 sanitizer and tests; no `src/` changes) |
 | Latest clean-clone tested commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` — **PASS** (150 tests, 0 failures, 91% coverage); not re-run on docs-only commits; record in `docs/dev-environment.md` |
-| Latest verified CI run | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48957544765` **`success`** on `de06b442` (docs-only; prior runs: `48956967949` on `22aad89`, `48956842212` on `c47cd1d`) |
+| Latest verified CI run | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48958345400` **`success`** on `76a9fcd` (R04 docs-only; prior runs: `48957544765` on `de06b442`, `48956967949` on `22aad89`, `48956842212` on `c47cd1d`) |
+| Handover & readiness audit | `docs/phase-3-readiness-r05.md`, `docs/handover-r05.md` (R05: **CONDITIONAL GO**) |
 | SBOM | CycloneDX 1.6 JSON, `sbom/saridpol-vista.cdx.json`; sanitized license inventory `sbom/dependency-licenses.json` (`scripts/sanitize_sbom.py`) |
 | Branch protection | Not configured (`HTTP 404: Branch not protected`). Settings are recommended in `CHANGELOG.md` and wait for the owner. |
-| Last updated | 2026-12-12T16:32:59+07:00 (Asia/Bangkok) |
+| Last updated | 2026-12-12T18:08:48+07:00 (Asia/Bangkok) |
 
 > Engines 01-05 exist and have tests. Engines 06-08, the backtest engine, the
 > dashboard and the broker adapter do not exist yet. This README describes only
@@ -364,6 +365,8 @@ Read `docs/dev-environment.md` for details and for the fresh-clone test record.
 | `.github/workflows/ci.yml` | CI: tests, coverage and CLI smoke tests |
 | `docs/roadmap.md` | Phase roadmap and exit criteria |
 | `docs/risk-register.md` | Risk register |
+| `docs/phase-3-readiness-r05.md` | R05 PHASE 3 Readiness Assessment (**CONDITIONAL GO**) |
+| `docs/handover-r05.md` | R05 Developer Handover Guide |
 
 ## 17. Reference
 
