@@ -1,9 +1,25 @@
 # Development Roadmap
 
-Version 1.0 — 2026-12-12T12:00:19+07:00 — PHASE 1 plan.
+Version 1.1 — 2026-12-12T19:34:45+07:00 — Aligned with R07.1 Delivery
+Acceleration Plan (`docs/delivery-acceleration-plan-r07-1.md`).
+
+**Final Product Objective:** A working, MetaEditor-compiled **MetaTrader 5
+Expert Advisor (`.mq5` / `.ex5`)** capable of executing, modifying, and closing
+trades through MT5 under strict risk safeguards and explicit owner authorization.
+Python research libraries, CLI, and dashboards are supporting layers—not the final
+product. **Milestones A–E** prioritize reaching an **MT5 Strategy Tester**
+prototype early without waiting for Dashboard or optional features.
 
 Each phase ends only when its exit criteria pass and the work is pushed to the
 official repository. PHASE 2 does not start before PHASE 1 is reviewed.
+
+| Milestone | Deliverable | Status | Blocking Decision |
+|---|---|---|---|
+| A — Decision Closure | Close `DEC-01`–`DEC-04` for first coding slice | **BLOCKED** | `DEC-01`–`DEC-04` |
+| B — Executable Vertical Slice | Closed bars → E01–E05 → E06 → E07 → E08 → `FakeBroker` | **NOT STARTED** | `DEC-01`–`DEC-04` |
+| C — MT5 Test EA Prototype | `.mq5` compiled via MetaEditor to `.ex5`, alias `BTCUSDm`, Tester/Demo only | **NOT STARTED** | Milestone B + MT5 terminal |
+| D — Strategy Tester & Demo | Reproducible Strategy Tester reports + Demo forward test (>= 20 trading days) | **NOT STARTED** | `DEC-06` (for external/live terms) |
+| E — Controlled Live Gate | Opt-in live config, risk limits, emergency stop, owner sign-off | **NOT STARTED** | Explicit owner authorization + `DEC-06` |
 
 ---
 

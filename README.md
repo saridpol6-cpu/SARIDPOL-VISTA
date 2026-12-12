@@ -11,7 +11,11 @@
 ## 1. Project Overview
 
 SARIDPOL VISTA is an original, explainable, testable and resource-efficient
-quantitative trading system. It analyses market context before it produces any
+quantitative trading system. Its **final deliverable** is a working,
+MetaEditor-compiled **MetaTrader 5 Expert Advisor (`.mq5` / `.ex5`)** capable
+of executing, modifying, and closing real trades through MT5 under risk
+safeguards and explicit owner authorization (current stage `0.3.1` has not
+built `.mq5`/`.ex5` yet). It analyses market context before it produces any
 trade setup.
 
 Core decision principles:
@@ -31,22 +35,23 @@ must carry a written reason, a timestamp and an audit trail.
 
 | Item | Value |
 |---|---|
-| Version | `0.3.1` (PHASE 2 + audit remediation; R01-R07 touched docs, CI, SBOM and hygiene tests only) |
+| Version | `0.3.1` (PHASE 2 + audit remediation; R01-R07.1 touched docs, CI, SBOM and hygiene tests only) |
 | Development phase | **PHASE 2 — Core Intelligence (COMPLETE, remediation done)** |
-| Next phase | PHASE 3 — Entry & Risk (**not started**; R07 Gate: **OWNER DECISIONS REQUIRED** for `DEC-01`..`DEC-04`) |
+| Next phase | PHASE 3 — Entry & Risk (**not started**; Milestones A–E target early MT5 Strategy Tester prototype: `docs/delivery-acceleration-plan-r07-1.md`) |
+| Final product target | Compiled **MT5 Expert Advisor (`.mq5` / `.ex5`)** with risk-gated order execution & management (**not created yet**) |
 | Branch | `main` |
-| Executable code | Engines 01-05, config loader, bar store, CLI |
-| Live trading | **Not implemented. Not planned before PHASE 6.** |
-| Latest repository HEAD (`main`, before R07) | `05b23461b15d2ac19cf6f151cdfe9c843904b6b9` (R06 PHASE 3 design; a commit cannot embed its own SHA) |
+| Executable code | Engines 01-05, config loader, bar store, CLI (no `.mq5`/`.ex5` yet) |
+| Live trading | **Not implemented yet (current stage safety statement). Disabled by default until Milestone E owner authorization.** |
+| Latest repository HEAD (`main`, before R07.1) | `34807820d9467c2d4d93f4916ea8b0b4755a60d0` (R07 owner decision brief & bilingual README; a commit cannot embed its own SHA) |
 | Latest engine / source-code commit | `96829e30b5737f7173bef436fdde34473dca0f57` (PHASE 2 audit remediation F-01..F-06; `src/` unchanged since) |
 | Latest verified cleanup / supply-chain commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` (R02 F-07 sanitizer and tests; no `src/` changes) |
 | Latest clean-clone tested commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` — **PASS** at `2026-12-12T16:17+07:00` (150 tests, 0 failures, 91% coverage); not re-run on docs-only commits; record in `docs/dev-environment.md` |
-| Latest verified CI run | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48972071844` **`success`** on `05b2346` (R06 docs; prior runs: `48967670967` on `bad2bab`, `48958345400` on `76a9fcd`, `48957544765` on `de06b442`, `48956967949` on `22aad89`, `48956842212` on `c47cd1d`) |
-| PHASE 3 design & gate docs | R06: `docs/phase-3-preimplementation-design-r06.md` (**CONDITIONAL DESIGN READY**); R07: `docs/phase-3-owner-decision-brief-r07.md`, `docs/phase-3-readiness-gate-r07.md` |
-| Handover docs | `docs/handover-r05.md`, `docs/handover-r06.md`, `docs/handover-r07.md`, `docs/phase-3-readiness-r05.md` |
+| Latest verified CI run | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48973413557` **`success`** on `3480782` (R07 docs; prior runs: `48972071844` on `05b2346`, `48967670967` on `bad2bab`, `48958345400` on `76a9fcd`, `48957544765` on `de06b442`, `48956967949` on `22aad89`, `48956842212` on `c47cd1d`) |
+| Delivery plan & handover (R07.1) | `docs/delivery-acceleration-plan-r07-1.md`, `docs/handover-r07-1.md` (Milestones A–E) |
+| Owner decisions | `docs/phase-3-owner-decision-brief-r07.md` (`DEC-01`–`DEC-06` **OWNER DECISION REQUIRED**) |
 | SBOM | CycloneDX 1.6 JSON, `sbom/saridpol-vista.cdx.json`; sanitized license inventory `sbom/dependency-licenses.json` (`scripts/sanitize_sbom.py`) |
 | Branch protection | Not configured (`HTTP 404: Branch not protected`, rulesets `[]`). Settings are recommended in `CHANGELOG.md` and `DEC-05`, awaiting owner action. |
-| Last updated | 2026-12-12T19:18:28+07:00 (Asia/Bangkok) |
+| Last updated | 2026-12-12T19:34:45+07:00 (Asia/Bangkok) |
 
 > Engines 01-05 exist and have tests. Engines 06-08, the backtest engine, the
 > dashboard and the broker adapter do not exist yet. This README describes only
@@ -384,6 +389,8 @@ Read `docs/dev-environment.md` for details and for the fresh-clone test record.
 | `docs/phase-3-owner-decision-brief-r07.md` | R07 Owner Decision Brief (`DEC-01`–`DEC-06`, `OWNER DECISION REQUIRED`) |
 | `docs/phase-3-readiness-gate-r07.md` | R07 Integrity Audit & PHASE 3 Implementation Gate |
 | `docs/handover-r07.md` | R07 Developer & Owner Handover |
+| `docs/delivery-acceleration-plan-r07-1.md` | R07.1 Delivery Acceleration Plan (Milestones A–E to MT5 EA) |
+| `docs/handover-r07-1.md` | R07.1 Handover & Next Coding Increment |
 | `README.th.md` | Thai translation of project front page (`ภาษาไทย`) |
 
 ## 17. Reference

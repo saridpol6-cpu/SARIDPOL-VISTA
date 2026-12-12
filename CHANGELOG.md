@@ -8,6 +8,52 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-align-r07-1] - 2026-12-12T19:34:45+07:00
+
+Documentation Alignment & Delivery Acceleration (Revision R07.1):
+documentation-only alignment. No file under `src/`, `tests/`, `scripts/`,
+`configs/`, `sbom/` or `.github/` was modified; no dependency changed; no
+`.mq5`/`.ex5` exists yet; package version stays `0.3.1`.
+
+### Added
+
+- `docs/delivery-acceleration-plan-r07-1.md` — concise Milestones A–E plan
+  explicitly defining the final product as a working, MetaEditor-compiled
+  **MetaTrader 5 Expert Advisor (`.mq5` / `.ex5`)** with risk-gated order
+  execution, prioritizing an early **MT5 Strategy Tester** prototype before
+  dashboard or optional features.
+- `docs/handover-r07-1.md` — verified R07 CI evidence (`48973413557`),
+  unresolved `DEC-01`–`DEC-06`, and the bounded next coding increment
+  (**Milestone B: Executable Python Vertical Slice**).
+
+### Changed
+
+- `docs/roadmap.md`: version `1.1`, explicitly defines the final MT5 EA
+  (`.mq5`/`.ex5`) product objective and adds the compact Milestones A–E
+  progress table.
+- `README.md` and `README.th.md`: aligned final MT5 EA product objective,
+  updated latest verified CI to **R07 run `48973413557` (`success` on
+  `3480782`)**, updated baseline HEAD to `34807820d9467c2d4d93f4916ea8b0b4755a60d0`,
+  timestamp `2026-12-12T19:34:45+07:00 (Asia/Bangkok)`, and added R07.1 links.
+- `CHANGELOG.md`: added this R07.1 entry preserving all prior history.
+
+### CI Evidence (re-verified directly from GitHub before R07.1)
+
+- R07 commit `34807820d9467c2d4d93f4916ea8b0b4755a60d0`:
+  run [`48973413557`](https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48973413557)
+  -> `completed` / **`success`** (11/11 steps passed, finished
+  `2026-12-12T12:19:58Z` / `19:19:58+07:00`).
+- Branch protection on `main`: re-verified `HTTP 404: Branch not protected`.
+
+### Commit
+
+- Parent commit (`origin/main` before R07.1): `34807820d9467c2d4d93f4916ea8b0b4755a60d0`
+- This commit records its parent SHA only and does not embed its own SHA.
+- **No `.mq5`/`.ex5` created and no MT5 test executed yet.** PHASE 3 runtime
+  implementation has **not** started. Live trading is disabled by default.
+
+---
+
 ## [0.3.1-gate-r07] - 2026-12-12T19:18:28+07:00
 
 Owner Decision Closure & PHASE 3 Implementation Gate (Revision 07):

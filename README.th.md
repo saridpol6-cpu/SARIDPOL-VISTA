@@ -10,7 +10,7 @@
 
 ## 1. ภาพรวมโครงการ (Project Overview)
 
-**SARIDPOL VISTA** คือระบบวิเคราะห์และวางแผนการเทรดเชิงปริมาณ (Quantitative Trading Intelligence) ที่พัฒนาขึ้นใหม่ทั้งหมดโดยมุ่งเน้นความสามารถในการอธิบายเหตุผล ตรวจสอบย้อนหลังได้ ทดสอบซ้ำได้ตรงกันทุกครั้ง และใช้ทรัพยากรอย่างคุ้มค่า ระบบจะวิเคราะห์บริบทของตลาดให้ครบถ้วนก่อนสร้าง Setup เสมอ
+**SARIDPOL VISTA** คือระบบวิเคราะห์และวางแผนการเทรดเชิงปริมาณ (Quantitative Trading Intelligence) ที่มี **เป้าหมายผลิตภัณฑ์สุดท้ายคือ MetaTrader 5 Expert Advisor (`.mq5` / `.ex5`)** ที่คอมไพล์ด้วย MetaEditor จริง และสามารถส่งคำสั่งซื้อขาย ปรับแก้ และปิดสถานะผ่าน MT5 ได้จริงภายใต้การควบคุมความเสี่ยงและการอนุญาตโดยชัดแจ้งจากเจ้าของโครงการ (สถานะปัจจุบัน `0.3.1` ยังไม่มีไฟล์ `.mq5`/`.ex5`) โดยระบบจะวิเคราะห์บริบทตลาดให้ครบถ้วนก่อนสร้าง Setup เสมอ
 
 หลักการตัดสินใจหลัก:
 
@@ -28,22 +28,23 @@
 
 | รายการ | สถานะปัจจุบัน |
 |---|---|
-| เวอร์ชัน (Version) | `0.3.1` (PHASE 2 + audit remediation; R01-R07 แก้ไขเฉพาะเอกสาร, CI, SBOM และ hygiene tests) |
+| เวอร์ชัน (Version) | `0.3.1` (PHASE 2 + audit remediation; R01-R07.1 แก้ไขเฉพาะเอกสาร, CI, SBOM และ hygiene tests) |
 | เฟสการพัฒนา (Development phase) | **PHASE 2 — Core Intelligence (เสร็จสมบูรณ์และปิดประเด็น Audit แล้ว)** |
-| เฟสถัดไป (Next phase) | PHASE 3 — Entry & Risk (**ยังไม่เริ่มพัฒนา**; ผล R07 Gate: **OWNER DECISIONS REQUIRED** สำหรับ `DEC-01`..`DEC-04`) |
+| เฟสถัดไป (Next phase) | PHASE 3 — Entry & Risk (**ยังไม่เริ่มพัฒนา**; Milestones A–E มุ่งสู่ต้นแบบ MT5 Strategy Tester ให้เร็วที่สุด: `docs/delivery-acceleration-plan-r07-1.md`) |
+| เป้าหมายผลิตภัณฑ์สุดท้าย | **MT5 Expert Advisor (`.mq5` / `.ex5`)** ที่ส่งคำสั่งซื้อขายและบริหารสถานะได้จริง (**ยังไม่ได้สร้าง**) |
 | Branch หลัก | `main` |
-| โค้ดที่ใช้งานได้จริง | Engines 01-05, Strict Config Loader, `BarStore`, `vista` CLI |
-| Live trading | **ยังไม่ได้พัฒนา และไม่เปิดใช้งานก่อน PHASE 6** |
-| Commit ล่าสุดบน `main` (ก่อน R07) | `05b23461b15d2ac19cf6f151cdfe9c843904b6b9` (เอกสารออกแบบ R06; Commit หนึ่งไม่สามารถฝัง SHA ของตัวเองไว้ข้างในได้) |
+| โค้ดที่ใช้งานได้จริง | Engines 01-05, Strict Config Loader, `BarStore`, `vista` CLI (ยังไม่มี `.mq5`/`.ex5`) |
+| Live trading | **ยังไม่ได้พัฒนาในเฟสปัจจุบัน ปิดเป็นค่าเริ่มต้นจนกว่าจะผ่าน Milestone E และเจ้าของโครงการอนุญาตโดยชัดแจ้ง** |
+| Commit ล่าสุดบน `main` (ก่อน R07.1) | `34807820d9467c2d4d93f4916ea8b0b4755a60d0` (เอกสาร R07 และ README สองภาษา; Commit หนึ่งไม่สามารถฝัง SHA ของตัวเองไว้ข้างในได้) |
 | Commit ล่าสุดที่แก้ Source Code (`src/`) | `96829e30b5737f7173bef436fdde34473dca0f57` (PHASE 2 audit remediation F-01..F-06; `src/` ไม่มีการเปลี่ยนแปลงหลังจากนั้น) |
 | Commit ล่าสุดที่แก้ Supply Chain / Sanitizer | `c47cd1def69a5469a4534426d72fb8ca81b9531e` (R02 F-07 sanitizer และ hygiene tests; ไม่แก้ `src/`) |
 | Clean-clone Test ล่าสุด | `c47cd1def69a5469a4534426d72fb8ca81b9531e` — **PASS** เมื่อ `2026-12-12T16:17+07:00` (150 tests, 0 failures, coverage 91%); ไม่ได้รันซ้ำใน Commit เอกสารล้วน ดูรายละเอียดใน `docs/dev-environment.md` |
-| GitHub Actions CI ล่าสุดที่ยืนยันแล้ว | `.github/workflows/ci.yml`, Python 3.11: run `48972071844` **`success`** บน `05b2346` (เอกสาร R06; ก่อนหน้า: `48967670967` บน `bad2bab`, `48958345400` บน `76a9fcd`, `48957544765` บน `de06b442`, `48956967949` บน `22aad89`, `48956842212` บน `c47cd1d`) |
-| เอกสารออกแบบและ Gate ของ PHASE 3 | R06: `docs/phase-3-preimplementation-design-r06.md` (**CONDITIONAL DESIGN READY**); R07: `docs/phase-3-owner-decision-brief-r07.md`, `docs/phase-3-readiness-gate-r07.md` |
-| เอกสารส่งมอบ (Handover) | `docs/handover-r05.md`, `docs/handover-r06.md`, `docs/handover-r07.md`, `docs/phase-3-readiness-r05.md` |
+| GitHub Actions CI ล่าสุดที่ยืนยันแล้ว | `.github/workflows/ci.yml`, Python 3.11: run `48973413557` **`success`** บน `3480782` (เอกสาร R07; ก่อนหน้า: `48972071844` บน `05b2346`, `48967670967` บน `bad2bab`, `48958345400` บน `76a9fcd`, `48957544765` บน `de06b442`, `48956967949` บน `22aad89`, `48956842212` บน `c47cd1d`) |
+| แผนส่งมอบและ Handover (R07.1) | `docs/delivery-acceleration-plan-r07-1.md`, `docs/handover-r07-1.md` (Milestones A–E) |
+| การตัดสินใจของเจ้าของโครงการ | `docs/phase-3-owner-decision-brief-r07.md` (`DEC-01`–`DEC-06` **OWNER DECISION REQUIRED**) |
 | SBOM และ License Inventory | CycloneDX 1.6 JSON (`sbom/saridpol-vista.cdx.json`) และ License Inventory ที่ Sanitize แล้ว (`sbom/dependency-licenses.json` ผ่าน `scripts/sanitize_sbom.py`) |
 | Branch Protection บน `main` | ยังไม่ได้ตั้งค่า (`HTTP 404: Branch not protected`, `rulesets: []`) — มีคำแนะนำใน `CHANGELOG.md` และ `DEC-05` รอการตัดสินใจจากเจ้าของโครงการ |
-| อัปเดตล่าสุด | 2026-12-12T19:18:28+07:00 (Asia/Bangkok) |
+| อัปเดตล่าสุด | 2026-12-12T19:34:45+07:00 (Asia/Bangkok) |
 
 > ขณะนี้มีเฉพาะ **Engines 01-05** พร้อมชุดทดสอบจริง ส่วน **Engines 06-08**, `SetupOrchestrator`, SQLite persistence, Backtest Engine, Dashboard และ Broker Adapter **ยังไม่ถูกพัฒนา** เอกสารนี้รายงานเฉพาะพฤติกรรมที่มีการทดสอบยืนยันแล้วเท่านั้น
 
@@ -322,6 +323,8 @@ python benchmarks/run_profile.py --profile LOW   # PHASE 4+
 | `docs/phase-3-owner-decision-brief-r07.md` | R07 สรุปประเด็นที่รอการอนุมัติจากเจ้าของโครงการ (`DEC-01`–`DEC-06`) |
 | `docs/phase-3-readiness-gate-r07.md` | R07 ผลตรวจความสมบูรณ์และ Implementation Gate ก่อน PHASE 3 |
 | `docs/handover-r07.md` | R07 เอกสารส่งมอบสำหรับเจ้าของโครงการและนักพัฒนา |
+| `docs/delivery-acceleration-plan-r07-1.md` | R07.1 แผนเร่งการส่งมอบ (Milestones A–E สู่ MT5 EA) |
+| `docs/handover-r07-1.md` | R07.1 เอกสารส่งมอบและ Implementation Increment ถัดไป |
 | `README.md` | หน้าแรกของโครงการฉบับภาษาอังกฤษ (English) |
 
 ## 17. ข้อมูลอ้างอิง (Reference)
