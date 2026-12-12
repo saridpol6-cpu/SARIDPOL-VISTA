@@ -150,6 +150,61 @@ class Bar:
 
 
 @dataclass(frozen=True)
+class SpreadSpec:
+    """Static reference spread metadata from symbol YAML (not live spread)."""
+
+    model: str = "fixed"  # fixed | variable
+    typical_points: int = 0
+    max_points: int = 0
+
+    def __post_init__(self) -> None:
+        if self.model not in ("fixed", "variable"):
+            raise DataIntegrityError(f"spread.model must be 'fixed' or 'variable', got {self.model!r}")
+        if self.typical_points < 0 or self.max_points < 0:
+            raise DataIntegrityError("spread points must be >= 0")
+        if self.max_points > 0 and self.max_points < self.typical_points:
+            raise DataIntegrityError("spread.max_points must be >= typical_points")
+
+
+@dataclass(frozen=True)
+class CommissionSpec:
+    """Commission specification from symbol YAML."""
+
+    model: str = "per_lot"  # per_lot | percent
+    value: float = 0.0
+    side: str = "round_turn"  # per_side | round_turn
+    currency: str = ""
+
+    def __post_init__(self) -> None:
+        if self.model not in ("per_lot", "percent"):
+            raise DataIntegrityError(
+                f"commission.model must be 'per_lot' or 'percent', got {self.model!r}"
+            )
+        if self.side not in ("per_side", "round_turn"):
+            raise DataIntegrityError(
+                f"commission.side must be 'per_side' or 'round_turn', got {self.side!r}"
+            )
+        if not isfinite(self.value) or self.value < 0:
+            raise DataIntegrityError("commission.value must be finite and >= 0")
+
+
+@dataclass(frozen=True)
+class SwapSpec:
+    """Daily rollover swap metadata from symbol YAML."""
+
+    long_per_lot: float = 0.0
+    short_per_lot: float = 0.0
+    unit: str = "currency_per_lot_day"
+    rollover_hour_utc: int = 0
+
+    def __post_init__(self) -> None:
+        if not isfinite(self.long_per_lot) or not isfinite(self.short_per_lot):
+            raise DataIntegrityError("swap values must be finite numbers")
+        if not (0 <= self.rollover_hour_utc <= 23):
+            raise DataIntegrityError("swap.rollover_hour_utc must be 0..23")
+
+
+@dataclass(frozen=True)
 class SymbolSpec:
     """Instrument specification. Values come from configuration, never from code."""
 
@@ -163,18 +218,35 @@ class SymbolSpec:
     volume_max: float
     sessions: tuple[Session, ...]
     currency: str
+    digits: int | None = None
+    point_size: float | None = None
+    spread: SpreadSpec | None = None
+    commission: CommissionSpec | None = None
+    swap: SwapSpec | None = None
 
     def __post_init__(self) -> None:
         if not self.symbol:
             raise DataIntegrityError("symbol spec needs a symbol name")
-        if self.tick_size <= 0:
+        if not isfinite(self.tick_size) or self.tick_size <= 0:
             raise DataIntegrityError(f"{self.symbol}: tick_size must be > 0")
-        if self.contract_size <= 0:
+        if not isfinite(self.tick_value) or self.tick_value <= 0:
+            raise DataIntegrityError(f"{self.symbol}: tick_value must be > 0")
+        if not isfinite(self.contract_size) or self.contract_size <= 0:
             raise DataIntegrityError(f"{self.symbol}: contract_size must be > 0")
-        if self.volume_step <= 0:
+        if not isfinite(self.volume_step) or self.volume_step <= 0:
             raise DataIntegrityError(f"{self.symbol}: volume_step must be > 0")
-        if self.volume_min > self.volume_max:
+        if not isfinite(self.volume_min) or self.volume_min <= 0:
+            raise DataIntegrityError(f"{self.symbol}: volume_min must be > 0")
+        if not isfinite(self.volume_max) or self.volume_min > self.volume_max:
             raise DataIntegrityError(f"{self.symbol}: volume_min is above volume_max")
+        if self.digits is not None:
+            if isinstance(self.digits, bool) or not isinstance(self.digits, int) or not (0 <= self.digits <= 10):
+                raise DataIntegrityError(f"{self.symbol}: digits must be an integer in 0..10")
+            expected_point = 10.0 ** (-self.digits)
+            if self.point_size is None:
+                object.__setattr__(self, "point_size", expected_point)
+        if self.point_size is not None and (not isfinite(self.point_size) or self.point_size <= 0):
+            raise DataIntegrityError(f"{self.symbol}: point_size must be > 0")
 
     @property
     def value_per_price_unit(self) -> float:

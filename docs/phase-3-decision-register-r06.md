@@ -26,8 +26,7 @@
 - **Recommended Default:** **Option A** — implement `ExecutionPort` protocol + test-only `FakeBroker` / `PaperExecutionStub` in PHASE 3; defer the continuous paper-trading runner and dashboard integration to PHASE 5.
 - **Consequences:** Satisfies PHASE 3 exit criteria (`T09`–`T11`) without violating scope isolation or touching MT5/live trading.
 - **Approval Required:** Yes (scope boundary clarification between Phase 3 and Phase 5).
-- **Status:** **OWNER DECISION REQUIRED**
-- **Evidence:** `docs/roadmap.md` lines 57–68, 88–99; `docs/test-plan.md` lines 84–100; `docs/phase-3-readiness-r05.md` §10 item 1.
+- **Status:** **APPROVED BY OWNER (Option A — R08, 2026-12-12)** — implemented via `src/saridpol_vista/execution/ports.py` and `fake_broker.py` (test-only; no real/demo broker orders).
 
 ### DEC-02 (from R05 OQ-02) — Engine 06 Trigger Set and Unbound Parameters
 - **Question:** Should PHASE 3 implement all Mode A and Mode B triggers listed in `docs/formula-specification.md` §11 (`SPEC_V1` §5.6), and what are the exact parameter bindings for `failed_continuation`, `box_break_retest`, and `session_open`?
@@ -37,8 +36,7 @@
 - **Recommended Default:** **Option A** — all documented triggers implemented as isolated pure functions with config-bound thresholds, explicitly labelled `PROPOSAL` until PHASE 4 walk-forward validation.
 - **Consequences:** Adds new config fields to `EntryConfig` (`config/schema.py` & `configs/default.yaml` in PHASE 3); strict loader compatibility requires updating `configs/default.yaml` in the same commit.
 - **Approval Required:** Yes (confirm full trigger set and config additions vs subset).
-- **Status:** **OWNER DECISION REQUIRED**
-- **Evidence:** `docs/SARIDPOL_VISTA_SPEC_V1.md` §5.6; `docs/formula-specification.md` §11; `docs/config-schema.md` Entry section; `docs/phase-3-readiness-r05.md` §10 item 2.
+- **Status:** **APPROVED BY OWNER (Option A — R08, 2026-12-12)** — all 9 trigger predicates implemented in `src/saridpol_vista/core/engines/entry.py` with provisional config fields in `configs/default.yaml`.
 
 ### DEC-03 (from R05 OQ-03) — `SymbolSpec` Metadata Retention & Engine 07 Cost Precedence
 - **Question:** `data/symbols.py` parses and discards `digits`, `spread`, `commission`, and `swap` from `configs/symbols/BTCUSD.yaml`. Where do Engine 07/08 obtain instrument precision and transaction costs, and what is the precedence when `MarketContext.spread` is missing?
@@ -48,8 +46,7 @@
 - **Recommended Default:** **Option A** — retain all declared `BTCUSD.yaml` fields in `SymbolSpec` and enforce fail-closed cost handling when dynamic spread is unavailable in non-backtest modes.
 - **Consequences:** Eliminates silent data loss in `data/symbols.py`; keeps PHASE 2 callers compatible via default field values.
 - **Approval Required:** Yes (confirm cost precedence and fail-closed rule when dynamic spread is absent).
-- **Status:** **OWNER DECISION REQUIRED**
-- **Evidence:** `src/saridpol_vista/data/symbols.py` lines 36–56, 106–118; `configs/symbols/BTCUSD.yaml`; `docs/phase-3-readiness-r05.md` §9 B-02, §10 item 3.
+- **Status:** **APPROVED BY OWNER (Option A — R08, 2026-12-12)** — `SymbolSpec` extended in `src/saridpol_vista/data/{models,symbols}.py` and no-double-counting cost precedence enforced in `src/saridpol_vista/core/engines/objective.py`.
 
 ### DEC-04 (from R05 OQ-04) — Engine 08 Portfolio Accounting, Equity Source & Correlation Scope
 - **Question:** How should Engine 08 (`authorize`) compute account equity, aggregate exposure, and correlated exposure when v1 scope is single-symbol BTCUSD (`SPEC_V1` §2, `max_open_positions: 1`)?
@@ -59,8 +56,7 @@
 - **Recommended Default:** **Option A** — explicit `PortfolioState` contract with fail-closed validation and full 12-gate evaluation.
 - **Consequences:** Ensures Engine 08 enforces all `RiskConfig` limits deterministically without inventing account balances.
 - **Approval Required:** Yes (confirm `PortfolioState` equity/drawdown basis and correlation-group representation).
-- **Status:** **OWNER DECISION REQUIRED**
-- **Evidence:** `docs/SARIDPOL_VISTA_SPEC_V1.md` §2; `docs/state-machines.md` §4; `docs/engine-interfaces.md` §8; `configs/default.yaml` lines 117–128; `docs/phase-3-readiness-r05.md` §10 item 4.
+- **Status:** **APPROVED BY OWNER (Option A — R08, 2026-12-12)** — full fail-closed `PortfolioState` and all 12 risk gates implemented in `src/saridpol_vista/risk/supervisor.py`.
 
 ### DEC-05 (from R05 OQ-05) — GitHub Branch Protection on `main`
 - **Question:** Should GitHub branch protection / rulesets be enabled on `main` (require `test (Python 3.11)` check, block force push, block deletion, optionally require PR)?

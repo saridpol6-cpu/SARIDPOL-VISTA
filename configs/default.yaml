@@ -97,6 +97,12 @@ entry:
   max_risk_atr: 1.5
   momentum_threshold: 0.35
   setup_ttl_bars: 12
+  # Provisional R08 research proposals (DEC-02 Option A) — not validated trading params
+  failed_continuation_max_body_ratio: 0.30
+  box_lookback_bars: 20
+  box_max_atr: 2.5
+  box_retest_tolerance_atr: 0.25
+  session_open_window_bars: 3
 
 objective:
   target_model: structural

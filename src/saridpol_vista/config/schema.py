@@ -120,6 +120,12 @@ SECTIONS: dict[str, dict[str, FieldSpec]] = {
         "max_risk_atr": FieldSpec("float", 1.5, 0.1, 20.0),
         "momentum_threshold": FieldSpec("float", 0.35, 0.0, 1.0),
         "setup_ttl_bars": FieldSpec("int", 12, 1, 1000),
+        # Provisional R08 research defaults (DEC-02 Option A) — require PHASE 4 backtest
+        "failed_continuation_max_body_ratio": FieldSpec("float", 0.30, 0.05, 0.8),
+        "box_lookback_bars": FieldSpec("int", 20, 3, 200),
+        "box_max_atr": FieldSpec("float", 2.5, 0.2, 20.0),
+        "box_retest_tolerance_atr": FieldSpec("float", 0.25, 0.01, 5.0),
+        "session_open_window_bars": FieldSpec("int", 3, 1, 50),
     },
     "objective": {
         "target_model": FieldSpec("enum", "structural", choices=("risk_multiple", "structural", "mixed")),

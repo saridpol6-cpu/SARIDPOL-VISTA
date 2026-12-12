@@ -15,9 +15,9 @@ official repository. PHASE 2 does not start before PHASE 1 is reviewed.
 
 | Milestone | Deliverable | Status | Blocking Decision |
 |---|---|---|---|
-| A — Decision Closure | Close `DEC-01`–`DEC-04` for first coding slice | **BLOCKED** | `DEC-01`–`DEC-04` |
-| B — Executable Vertical Slice | Closed bars → E01–E05 → E06 → E07 → E08 → `FakeBroker` | **NOT STARTED** | `DEC-01`–`DEC-04` |
-| C — MT5 Test EA Prototype | `.mq5` compiled via MetaEditor to `.ex5`, alias `BTCUSDm`, Tester/Demo only | **NOT STARTED** | Milestone B + MT5 terminal |
+| A — Decision Closure | Close `DEC-01`–`DEC-04` (all approved Option A in R08) | **PASS** | None (`DEC-01`–`DEC-04` approved) |
+| B — Executable Vertical Slice | Closed bars → E01–E05 → E06 (9 triggers) → E07 → E08 (12 gates) → SQLite → `FakeBroker` (`170 passed`) | **PASS (R08 synthetic)** | None (provisional thresholds need PH4 backtest) |
+| C — MT5 Test EA Prototype | `mt5/Experts/SARIDPOL_VISTA_R08.mq5` compiled via MetaEditor64 `5.0.0.6380` to `.ex5` (`0 errors, 1 warning`) | **IN PROGRESS (compiled; Tester NOT RUN)** | Local Strategy Tester run |
 | D — Strategy Tester & Demo | Reproducible Strategy Tester reports + Demo forward test (>= 20 trading days) | **NOT STARTED** | `DEC-06` (for external/live terms) |
 | E — Controlled Live Gate | Opt-in live config, risk limits, emergency stop, owner sign-off | **NOT STARTED** | Explicit owner authorization + `DEC-06` |
 

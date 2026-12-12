@@ -28,23 +28,21 @@
 
 | รายการ | สถานะปัจจุบัน |
 |---|---|
-| เวอร์ชัน (Version) | `0.3.1` (PHASE 2 + audit remediation; R01-R07.1 แก้ไขเฉพาะเอกสาร, CI, SBOM และ hygiene tests) |
-| เฟสการพัฒนา (Development phase) | **PHASE 2 — Core Intelligence (เสร็จสมบูรณ์และปิดประเด็น Audit แล้ว)** |
-| เฟสถัดไป (Next phase) | PHASE 3 — Entry & Risk (**ยังไม่เริ่มพัฒนา**; Milestones A–E มุ่งสู่ต้นแบบ MT5 Strategy Tester ให้เร็วที่สุด: `docs/delivery-acceleration-plan-r07-1.md`) |
-| เป้าหมายผลิตภัณฑ์สุดท้าย | **MT5 Expert Advisor (`.mq5` / `.ex5`)** ที่ส่งคำสั่งซื้อขายและบริหารสถานะได้จริง (**ยังไม่ได้สร้าง**) |
+| เวอร์ชัน (Version) | `0.3.1` (R08 ส่งมอบ Python vertical slice + ต้นแบบ MT5 EA ที่คอมไพล์แล้ว; ไม่ส่งออเดอร์จริง/Demo) |
+| เฟสการพัฒนา (Development phase) | **PHASE 3 — Entry & Risk (กำลังดำเนินการ: R08 vertical slice + ต้นแบบ `.mq5`/`.ex5` ที่คอมไพล์แล้ว)** |
+| เป้าหมายถัดไป | Milestone C/D — นำ `SARIDPOL_VISTA_R08.ex5` ไปทดสอบบน **MT5 Strategy Tester** (ยังไม่ได้รัน) |
+| เป้าหมายผลิตภัณฑ์สุดท้าย | **MT5 Expert Advisor (`.mq5` / `.ex5`)** ที่ส่งคำสั่งซื้อขายและบริหารสถานะได้จริง (**คอมไพล์ต้นแบบแล้ว; Strategy Tester ยังไม่ได้รัน**) |
 | Branch หลัก | `main` |
-| โค้ดที่ใช้งานได้จริง | Engines 01-05, Strict Config Loader, `BarStore`, `vista` CLI (ยังไม่มี `.mq5`/`.ex5`) |
-| Live trading | **ยังไม่ได้พัฒนาในเฟสปัจจุบัน ปิดเป็นค่าเริ่มต้นจนกว่าจะผ่าน Milestone E และเจ้าของโครงการอนุญาตโดยชัดแจ้ง** |
-| Commit ล่าสุดบน `main` (ก่อน R07.1) | `34807820d9467c2d4d93f4916ea8b0b4755a60d0` (เอกสาร R07 และ README สองภาษา; Commit หนึ่งไม่สามารถฝัง SHA ของตัวเองไว้ข้างในได้) |
-| Commit ล่าสุดที่แก้ Source Code (`src/`) | `96829e30b5737f7173bef436fdde34473dca0f57` (PHASE 2 audit remediation F-01..F-06; `src/` ไม่มีการเปลี่ยนแปลงหลังจากนั้น) |
-| Commit ล่าสุดที่แก้ Supply Chain / Sanitizer | `c47cd1def69a5469a4534426d72fb8ca81b9531e` (R02 F-07 sanitizer และ hygiene tests; ไม่แก้ `src/`) |
-| Clean-clone Test ล่าสุด | `c47cd1def69a5469a4534426d72fb8ca81b9531e` — **PASS** เมื่อ `2026-12-12T16:17+07:00` (150 tests, 0 failures, coverage 91%); ไม่ได้รันซ้ำใน Commit เอกสารล้วน ดูรายละเอียดใน `docs/dev-environment.md` |
-| GitHub Actions CI ล่าสุดที่ยืนยันแล้ว | `.github/workflows/ci.yml`, Python 3.11: run `48973413557` **`success`** บน `3480782` (เอกสาร R07; ก่อนหน้า: `48972071844` บน `05b2346`, `48967670967` บน `bad2bab`, `48958345400` บน `76a9fcd`, `48957544765` บน `de06b442`, `48956967949` บน `22aad89`, `48956842212` บน `c47cd1d`) |
-| แผนส่งมอบและ Handover (R07.1) | `docs/delivery-acceleration-plan-r07-1.md`, `docs/handover-r07-1.md` (Milestones A–E) |
-| การตัดสินใจของเจ้าของโครงการ | `docs/phase-3-owner-decision-brief-r07.md` (`DEC-01`–`DEC-06` **OWNER DECISION REQUIRED**) |
+| โค้ดที่ใช้งานได้จริง | Engines 01-08, `SymbolSpec` metadata, SQLite `OrderIntent` store, `ExecutionPort`/`FakeBroker`, `vista` CLI, `mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}` |
+| Live trading | **ปิดและบล็อกเป็นค่าเริ่มต้น (`allow_live: false`, `InpEnableExecution = false`) ไม่มีการส่งออเดอร์จริง/Demo** |
+| Commit ล่าสุดบน `main` (ก่อน R08) | `9460f13385cb390071420440b1ee4b656153f44f` (เอกสาร R07.1; Commit หนึ่งไม่สามารถฝัง SHA ของตัวเองไว้ข้างในได้) |
+| Clean-clone Test ล่าสุด | `c47cd1def69a5469a4534426d72fb8ca81b9531e` — **PASS** เมื่อ `2026-12-12T16:17+07:00` (150 tests, 91% cov); ผลทดสอบ R08 ในเครื่อง: **`170 passed in 2.82s` (86% cov ครบ 8 layers)** |
+| GitHub Actions CI ล่าสุดที่ยืนยันแล้ว (ก่อน R08) | `.github/workflows/ci.yml`, Python 3.11: run `48974926697` **`success`** บน `9460f13` (เอกสาร R07.1) |
+| การตัดสินใจของเจ้าของโครงการ | **`DEC-01`–`DEC-04`: อนุมัติแล้ว (Option A, R08)**; `DEC-05` (branch protection) และ `DEC-06` (`R-12`/`R-20`) ยังรอเจ้าของโครงการ |
+| เอกสารส่งมอบและ MT5 Build | `docs/handover-r08.md`, `mt5/README.md` (MetaEditor64 `5.0.0.6380`, `0 errors, 1 warning`) |
 | SBOM และ License Inventory | CycloneDX 1.6 JSON (`sbom/saridpol-vista.cdx.json`) และ License Inventory ที่ Sanitize แล้ว (`sbom/dependency-licenses.json` ผ่าน `scripts/sanitize_sbom.py`) |
 | Branch Protection บน `main` | ยังไม่ได้ตั้งค่า (`HTTP 404: Branch not protected`, `rulesets: []`) — มีคำแนะนำใน `CHANGELOG.md` และ `DEC-05` รอการตัดสินใจจากเจ้าของโครงการ |
-| อัปเดตล่าสุด | 2026-12-12T19:34:45+07:00 (Asia/Bangkok) |
+| อัปเดตล่าสุด | 2026-12-12T19:56:50+07:00 (Asia/Bangkok) |
 
 > ขณะนี้มีเฉพาะ **Engines 01-05** พร้อมชุดทดสอบจริง ส่วน **Engines 06-08**, `SetupOrchestrator`, SQLite persistence, Backtest Engine, Dashboard และ Broker Adapter **ยังไม่ถูกพัฒนา** เอกสารนี้รายงานเฉพาะพฤติกรรมที่มีการทดสอบยืนยันแล้วเท่านั้น
 
@@ -325,6 +323,8 @@ python benchmarks/run_profile.py --profile LOW   # PHASE 4+
 | `docs/handover-r07.md` | R07 เอกสารส่งมอบสำหรับเจ้าของโครงการและนักพัฒนา |
 | `docs/delivery-acceleration-plan-r07-1.md` | R07.1 แผนเร่งการส่งมอบ (Milestones A–E สู่ MT5 EA) |
 | `docs/handover-r07-1.md` | R07.1 เอกสารส่งมอบและ Implementation Increment ถัดไป |
+| `docs/handover-r08.md` | R08 เอกสารส่งมอบ (Python vertical slice + ต้นแบบ MT5 EA ที่คอมไพล์แล้ว) |
+| `mt5/README.md` | บันทึกการคอมไพล์ MT5 EA ด้วย MetaEditor64 และค่า SHA-256 |
 | `README.md` | หน้าแรกของโครงการฉบับภาษาอังกฤษ (English) |
 
 ## 17. ข้อมูลอ้างอิง (Reference)

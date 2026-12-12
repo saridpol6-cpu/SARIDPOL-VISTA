@@ -8,6 +8,75 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-r08] - 2026-12-12T19:56:50+07:00
+
+R08 — First Executable Vertical Slice & Compiled MT5 EA Prototype.
+Owner approved **`DEC-01`–`DEC-04` = Option A** (`DEC-05`/`DEC-06` remain
+unresolved). No live or demo broker orders were sent. No dependencies changed.
+
+### Added
+
+- **Python Vertical Slice (DEC-01..DEC-04 Option A):**
+  - `src/saridpol_vista/core/engines/entry.py` (Engine 06 `v1.0.0`) — all 9
+    pure deterministic Mode A / Mode B trigger predicates with provisional
+    research config fields in `config/schema.py` & `configs/default.yaml`.
+  - `src/saridpol_vista/core/engines/objective.py` (Engine 07 `v1.0.0`) —
+    `plan()` (DEC-03 no-double-counting cost precedence, `net_rr`) and
+    `manage()` (stop-first tie-break, `volume_step` partial-close rounding,
+    monotonic stop guard).
+  - `src/saridpol_vista/risk/supervisor.py` (Engine 08 `v1.0.0`) — full
+    fail-closed `PortfolioState` + all 12 risk gates in exact
+    `state-machines.md` §4 order.
+  - `src/saridpol_vista/execution/{ports,fake_broker}.py` — `ExecutionPort`
+    protocol and deterministic test-only `FakeBroker`.
+  - `src/saridpol_vista/persistence/sqlite_store.py` — WAL/FULL SQLite
+    persistence for `order_intents`, `risk_reservations`, `audit_log`,
+    `processed_events`, persist-before-submit, and restart reconciliation.
+  - `src/saridpol_vista/strategy/pipeline.py` and
+    `scripts/run_vertical_slice_demo.py` — end-to-end synthetic demo pipeline.
+- **MT5 EA Prototype (Real MetaEditor64 Build):**
+  - `mt5/Experts/SARIDPOL_VISTA_R08.mq5` (SHA-256:
+    `93345FFD7D95858E6D0B74FBFA76DD3C44E19EFA34CFBAA235C6BFBC48E5C49D`)
+  - `mt5/Experts/SARIDPOL_VISTA_R08.ex5` (`26668` bytes, SHA-256:
+    `3516054D9E2CA25B3802D7FA5D09A06D085DC4FC383754D1A873A3871023A704`)
+  - `mt5/README.md` — reproducible MetaEditor64 build record.
+  - Compiled with **MetaEditor64 `5.0.0.6380`**: **`0 errors, 1 warnings`**
+    (`833 ms elapsed`, `X64 Regular`). Safe defaults: `VISTA_MODE_SIGNAL_ONLY`,
+    `InpEnableExecution = false`. No `OrderSend` / `CTrade` called.
+- **Tests:** `tests/unit/test_architecture.py`, `test_symbol_metadata.py`,
+  `test_engine_entry.py`, `test_engine_objective.py`, `test_engine_risk.py`,
+  `tests/integration/test_vertical_slice.py`.
+- **Docs:** `docs/handover-r08.md`.
+
+### Changed
+
+- `src/saridpol_vista/errors.py`: added `BrokerTimeout`, `BrokerRejection`,
+  `RiskBlocked`.
+- `src/saridpol_vista/data/{models,symbols}.py`: extended `SymbolSpec` with
+  backward-compatible `digits`, `point_size`, `SpreadSpec`, `CommissionSpec`,
+  `SwapSpec`, and strict `tick_value > 0` / `volume_min > 0` validation.
+- `src/saridpol_vista/config/schema.py`, `configs/default.yaml`: added
+  provisional Engine 06 trigger parameters.
+- `docs/phase-3-decision-register-r06.md`: recorded owner approval of
+  `DEC-01`–`DEC-04` (Option A).
+- `docs/roadmap.md`, `README.md`, `README.th.md`: updated Milestone A (`PASS`),
+  Milestone B (`PASS` synthetic), Milestone C (`compiled; Tester NOT RUN`).
+
+### Tests & Verification (2026-12-12, Windows, Python 3.11.9)
+
+- `.venv\Scripts\python.exe -m pytest --cov=...` -> **`170 passed in 2.82s`**,
+  **86%** coverage across all 8 layers (`2811` stmts, `390` missed).
+- `.venv\Scripts\python.exe scripts\run_vertical_slice_demo.py` -> exit `0`.
+- `vista --version` and `vista --check-config configs/default.yaml` -> exit `0`.
+- **MT5 Strategy Tester / Attach / Demo Forward Test:** **NOT RUN** in R08.
+
+### Commit
+
+- Parent commit (`origin/main` before R08): `9460f13385cb390071420440b1ee4b656153f44f`
+- Live trading remains disabled by default.
+
+---
+
 ## [0.3.1-align-r07-1] - 2026-12-12T19:34:45+07:00
 
 Documentation Alignment & Delivery Acceleration (Revision R07.1):
