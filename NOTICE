@@ -1,0 +1,43 @@
+# NOTICE
+
+SARIDPOL VISTA
+Value Intelligence, Structure, Timing & Allocation
+Copyright (c) 2026 SARIDPOL VISTA Project Owner (saridpol6-cpu). All rights reserved.
+
+## Original work
+
+All architecture, algorithms, data structures, source code and documentation in
+this repository are created for this project as independent original
+development. The project is not a copy of, and does not claim to be, any other
+product, indicator set or repository.
+
+General public concepts (for example Heikin-Ashi candles, VWAP, anchored VWAP,
+Fibonacci ratios, market structure and liquidity) are used as published ideas.
+The implementation, scoring, thresholds, state machines and rules in this
+project are specific to SARIDPOL VISTA. See `docs/license-report.md`.
+
+## Third-party components
+
+The project uses the following open-source packages at runtime or in tests.
+Exact versions are resolved by `requirements.txt` and pinned at install time.
+
+| Package | License | Use |
+|---|---|---|
+| NumPy | BSD-3-Clause | numerical arrays |
+| Pandas | BSD-3-Clause | tabular time series |
+| PyYAML | MIT | configuration parsing |
+| pytest | MIT | testing (development only) |
+| pytest-cov | MIT | coverage (development only) |
+| psutil | BSD-3-Clause | resource measurement (development only) |
+| FastAPI | MIT | optional local API (PHASE 5) |
+| Uvicorn | BSD-3-Clause | optional ASGI server (PHASE 5) |
+| MetaTrader5 | proprietary, vendor EULA | optional broker adapter (PHASE 6) |
+
+The license text of each transitive dependency is collected into
+`sbom/dependency-licenses.json` when PHASE 2 starts. That file is not present
+yet.
+
+## Market data
+
+Historical market data is not redistributed in this repository. Users must
+obtain data from their own licensed provider. See `research/README.md`.

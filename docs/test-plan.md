@@ -1,0 +1,161 @@
+# Functional Test Plan
+
+Version 1.0 — 2026-12-12T12:00:19+07:00 — PHASE 1 plan. **No test code exists.**
+Nothing in this document has been executed. Every PHASE 1 report must say
+`NOT RUN`.
+
+## 1. Test levels
+
+| Level | Purpose | Location |
+|---|---|---|
+| Unit | one pure function or one engine in isolation | `tests/unit/` |
+| Integration | two or more engines, data layer | `tests/integration/` |
+| Regression | one test per fixed bug, never deleted | `tests/regression/` |
+| End-to-end | full pipeline from bars to stored decision | `tests/e2e/` |
+| Non-functional | resource, concurrency, long run | `tests/stress/` |
+
+## 2. Fixtures and data rules
+
+- Synthetic fixtures are built in code (deterministic, no random without seed).
+- Real history is loaded from `VISTA_DATA_DIR`, never committed.
+- Every fixture states its timeframe, sessions and symbol spec.
+- Golden files are stored under `tests/fixtures/golden/` and are reviewed in
+  the pull request that changes them.
+
+## 3. Test categories
+
+### T01 Market data integrity
+- duplicate timestamp is rejected
+- missing bar between two bars is detected
+- `high < low` or `close` outside `[low, high]` is rejected
+- bars are ordered by time after load
+- `available_time` earlier than `close_time` is rejected
+
+### T02 Heikin-Ashi accuracy
+- formula matches the closed-form example for 5 hand-computed bars
+- both seeds (`synthetic`, `raw_close`) produce documented values
+- `HA_High >= max(HA_Open, HA_Close)` and `HA_Low <= min(...)` for every bar
+- HA never changes when a future bar is appended (no look-ahead)
+- HA price is never used as a fill price (static code rule)
+
+### T03 VWAP / AVWAP
+- session reset happens exactly at the configured session start
+- zero-volume bars are skipped, not zero-filled
+- AVWAP anchor is a closed bar; a future anchor is refused
+- AVWAP with an invalidated anchor is dropped
+- result matches a hand-computed 3-bar example
+
+### T04 Market regime
+- strong uptrend fixture gives `trend_up` with 3+ agreeing families
+- flat fixture gives `range`
+- gap fixture gives `abnormal` with `valid=False`
+- one indicator alone cannot set a trend regime (weight guard test)
+- regime output is identical when the same fixture is run twice
+
+### T05 Structure detection
+- swing high confirmed only at `i + right_bars`
+- wick break produces `WICK_BREAK`, not `STRUCTURE_CONFIRMED`
+- close break with `confirm_bars` gives `CLOSE_CONFIRMED`
+- `HH/HL` sequence produced on a rising fixture
+- invalidation rule fires and sets `INVALIDATED`
+- no swing is emitted before its confirmation time
+
+### T06 Fibonacci
+- level math for up leg and down leg
+- extension math for 1.272 and 1.618
+- zone width respects `zone_width_max_atr`
+- zone from an unconfirmed structure is not returned as active
+- zone invalidation when close crosses beyond the anchor
+
+### T07 Entry logic
+- each Mode B trigger has its own test with a positive and a negative case
+- each Mode A trigger has its own test with a positive and a negative case
+- a trigger never fires on the forming bar
+- entry mode is immutable after creation
+- statistics keep modes separate
+
+### T08 Risk calculation
+- position size follows `risk_per_trade_pct`
+- size is rounded to `volume_step` and clamped to min/max
+- `net_rr` below `min_net_rr` is rejected
+- costs (spread, slippage, commission) reduce `net_rr`
+- zero risk distance is refused
+
+### T09 Order execution (paper adapter)
+- order intent without stop loss is refused
+- fill event moves state to `POSITION_ACTIVE`
+- broker rejection sets `EXECUTION_FAILED`
+- timeout does not resend; it triggers a state query
+
+### T10 Duplicate order protection
+- same `client_order_id` twice sends one order
+- same setup id twice sends one order
+- retry after timeout with a known fill sends nothing
+- duplicate window is respected
+
+### T11 Restart recovery
+- restart reconciles open orders with the broker state
+- a position known locally but missing at the broker is reported, not ignored
+- pending setups restore from SQLite with the same ids
+- audit log survives restart
+
+### T12 Backtest reproducibility
+- two runs with the same data, config hash and seed give identical reports
+- change of seed changes only Monte Carlo output
+- walk-forward windows do not overlap the training data
+- out-of-sample data is never used for parameter choice (checked by test hook)
+
+### T13 Concurrency
+- two bar events for the same symbol serialize
+- a risk decision and a position update do not interleave badly
+- queues are bounded and drop with a warning, never grow without limit
+
+### T14 Resource stress
+- feed 100k bars: no per-bar allocation growth
+- memory stays under the configured target after warm-up
+- graceful shutdown closes the database and flushes queues
+
+### T15 Long-running reliability
+- 24-hour simulated run: no memory growth above 5% after warm-up
+- no unbounded log growth
+- no thread or handle leak
+
+## 4. Quality gates
+
+| Gate | Requirement |
+|---|---|
+| Coverage | >= 85% line coverage on `src/saridpol_vista/core` from PHASE 2 |
+| Bug fix | one regression test in the same commit |
+| Determinism | reproducibility test green before any report |
+| No skip | `pytest -q --strict-markers` with no `skip` in released tests |
+| Honest report | test output pasted or summarized from a real run |
+
+## 5. Commands
+
+```bash
+pytest -q
+pytest -q -m "not slow"
+pytest -q --cov=src/saridpol_vista --cov-report=term-missing
+```
+
+## 6. Status table (honest)
+
+| Category | Cases designed | Implemented | Run | Result |
+|---|---|---|---|---|
+| T01 | 5 | 0 | 0 | NOT RUN |
+| T02 | 5 | 0 | 0 | NOT RUN |
+| T03 | 5 | 0 | 0 | NOT RUN |
+| T04 | 5 | 0 | 0 | NOT RUN |
+| T05 | 6 | 0 | 0 | NOT RUN |
+| T06 | 5 | 0 | 0 | NOT RUN |
+| T07 | 10 | 0 | 0 | NOT RUN |
+| T08 | 5 | 0 | 0 | NOT RUN |
+| T09 | 4 | 0 | 0 | NOT RUN |
+| T10 | 4 | 0 | 0 | NOT RUN |
+| T11 | 4 | 0 | 0 | NOT RUN |
+| T12 | 4 | 0 | 0 | NOT RUN |
+| T13 | 3 | 0 | 0 | NOT RUN |
+| T14 | 3 | 0 | 0 | NOT RUN |
+| T15 | 3 | 0 | 0 | NOT RUN |
+
+Total designed: 71. Implemented: 0.

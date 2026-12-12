@@ -1,0 +1,50 @@
+# Symbol specification - BTCUSD
+# No broker value is hardcoded in source code. Values below are placeholders
+# that must be replaced by the real runtime values from the broker
+# (symbol_info) in PHASE 6. Research and backtest read this file.
+
+symbol: BTCUSD
+aliases: [BTCUSDm]
+description: Bitcoin against US Dollar
+
+# Contract and pricing
+contract_size: 1.0
+tick_size: 0.01
+tick_value: 0.01
+volume_step: 0.01
+volume_min: 0.01
+volume_max: 100.0
+digits: 2
+currency: USD
+
+# Cost model (proposals, verify with the broker)
+spread:
+  model: fixed          # fixed | variable
+  typical_points: 20
+  max_points: 100
+commission:
+  model: per_lot        # per_lot | percent
+  value: 0.0
+swap:
+  long_per_lot: 0.0
+  short_per_lot: 0.0
+
+# Trading sessions in the project timezone Asia/Bangkok.
+# day is 1 = Monday ... 7 = Sunday.
+sessions:
+  - name: main
+    day_from: 1
+    day_to: 5
+    start: "07:00"
+    end: "23:59"
+  - name: late
+    day_from: 1
+    day_to: 5
+    start: "00:00"
+    end: "04:59"
+
+# Research scope
+research:
+  main_timeframe: M5
+  execution_timeframe: M1
+  history_source: external   # data is not committed to Git
