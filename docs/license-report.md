@@ -1,8 +1,9 @@
 # IP and Dependency License Report
 
-Version 1.1 — 2026-12-12T13:59:56+07:00 — PHASE 2 cleanup R01: SBOM and
-installed-version audit. Version 1.0 (2026-12-12T12:00:19+07:00) was the
-PHASE 1 planning audit.
+Version 1.2 — 2026-12-12 (updated in Cleanup R02: sanitized SBOM and license
+inventory to remove machine-specific local paths). Version 1.1
+(2026-12-12T13:59:56+07:00) was PHASE 2 cleanup R01. Version 1.0
+(2026-12-12T12:00:19+07:00) was the PHASE 1 planning audit.
 
 ## 1. Originality statement
 
@@ -94,10 +95,21 @@ cyclonedx-py environment --pyproject pyproject.toml \
   --output-file sbom/saridpol-vista.cdx.json
 pip-licenses --format=json --with-urls --with-license-file --with-notice-file \
   > sbom/dependency-licenses.json
+python scripts/sanitize_sbom.py
+python scripts/sanitize_sbom.py --check
 ```
 
-Regenerate both files when `requirements.txt` or `pyproject.toml` changes, and
-record the new date here.
+`scripts/sanitize_sbom.py` removes machine-specific local filesystem paths
+(`LicenseFile` and `NoticeFile` in `dependency-licenses.json`, and `file:///`
+source URLs in `saridpol-vista.cdx.json`) while preserving package names,
+installed versions, license identifiers, project URLs, and substantive license
+and notice text. It also clears binary `.pyc` content that `pip-licenses`
+mistakenly picked up as a license file for `cyclonedx-python-lib`
+(`__pycache__/license.cpython-311.pyc`). `tests/unit/test_supply_chain.py`
+verifies in pytest/CI that no local absolute paths return.
+
+Regenerate and sanitize both files when `requirements.txt` or `pyproject.toml`
+changes, and record the new date here.
 
 Limitations of this SBOM:
 - It describes the tested development environment, so it includes the test,
@@ -106,8 +118,12 @@ packaging and audit tools. Those are not runtime dependencies.
 proprietary and is not an SPDX identifier. `LICENSE` and `NOTICE` are the
 source of truth for it.
 - License text files are included in `dependency-licenses.json` when a package
-ships one. Packages that declare no license appear with the identifier their
-metadata shows; none were guessed.
+ships one (except `cyclonedx-python-lib`, where `pip-licenses` matched a
+compiled `.pyc` module instead of a license file; that binary blob is cleared
+by `scripts/sanitize_sbom.py`). Packages that declare no license appear with
+the identifier their metadata shows; none were guessed.
+- A permissive license identifier does not by itself constitute legal clearance;
+ambiguous or compound metadata should be reviewed before any distribution.
 
 ## 4. Data source audit
 

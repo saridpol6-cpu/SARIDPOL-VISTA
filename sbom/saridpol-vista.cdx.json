@@ -1572,13 +1572,6 @@
     {
       "bom-ref": "saridpol-vista==0.3.1",
       "description": "SARIDPOL VISTA - Value Intelligence, Structure, Timing & Allocation. PHASE 2 core intelligence.",
-      "externalReferences": [
-        {
-          "comment": "PackageSource: Local",
-          "type": "distribution",
-          "url": "file:///D:/Antigravity/SARIDPOL-VISTA"
-        }
-      ],
       "name": "saridpol-vista",
       "type": "library",
       "version": "0.3.1"
