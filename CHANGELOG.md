@@ -8,6 +8,53 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-audit-r04] - 2026-12-12T16:32:59+07:00
+
+Final Repository Documentation Audit (Revision 04): documentation evidence
+alignment only. No file under `src/`, `tests/`, `scripts/`, `sbom/` or
+`.github/` was modified; no dependency changed; package version stays `0.3.1`.
+
+### Changed
+
+- `README.md`: separated repository HEAD before R04
+  (`de06b442f71d4c46bc708a6378605d646c871cf5`), latest engine/source-code commit
+  (`96829e30b5737f7173bef436fdde34473dca0f57`), latest cleanup/supply-chain
+  commit (`c47cd1def69a5469a4534426d72fb8ca81b9531e`), latest clean-clone tested
+  commit (`c47cd1def69a5469a4534426d72fb8ca81b9531e`), and latest verified CI
+  run (`48957544765` on `de06b442`). Updated timestamp to
+  `2026-12-12T16:32:59+07:00 (Asia/Bangkok)`.
+- `CHANGELOG.md`: added this R04 entry recording verified CI run `48957544765`
+  on `de06b442` without rewriting prior entries or embedding this commit's own
+  SHA.
+- `docs/dev-environment.md`: extended the chronological evidence timeline to
+  record docs-only checkpoint `de06b442` (CI `48957544765` `success`) and R04
+  audit, explicitly separating local, clean-clone and CI evidence.
+
+### Verified Evidence (re-queried from GitHub)
+
+- `git diff --stat 96829e30..de06b442 -- src/` -> empty (no engine/source
+  changes since PHASE 2 audit remediation `96829e30`).
+- CI run [`48957544765`](https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48957544765)
+  on `de06b442f71d4c46bc708a6378605d646c871cf5`: `completed` / **`success`**
+  (all 11 steps succeeded, finished `2026-12-12T09:25:37Z` / `16:25:37+07:00`).
+- CI run [`48956967949`](https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48956967949)
+  on `22aad8938c619bbb780ee2b768b131ba4cb8b05b`: `completed` / **`success`**.
+- CI run [`48956842212`](https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48956842212)
+  on `c47cd1def69a5469a4534426d72fb8ca81b9531e`: `completed` / **`success`**.
+- Branch protection on `main`: re-checked via GitHub API -> `HTTP 404: Branch
+  not protected`.
+- Clean clone: **not** re-run for R04 (docs-only); latest clean-clone evidence
+  remains `c47cd1def69a5469a4534426d72fb8ca81b9531e` (150 passed, 91% coverage,
+  CLI exit 0, sanitizer check exit 0).
+
+### Commit
+
+- Parent commit (`origin/main` before R04): `de06b442f71d4c46bc708a6378605d646c871cf5`
+- This R04 commit records its parent SHA only; it does not embed its own SHA.
+- PHASE 3 has **not** started. Live trading is **not** implemented/enabled.
+
+---
+
 ## [0.3.1-cleanup-r03] - 2026-12-12T16:24:28+07:00
 
 Cleanup R02 Documentation Finalization (Revision 03): documentation consistency

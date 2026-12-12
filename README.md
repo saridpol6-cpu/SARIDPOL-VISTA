@@ -35,14 +35,14 @@ must carry a written reason, a timestamp and an audit trail.
 | Branch | `main` |
 | Executable code | Engines 01-05, config loader, bar store, CLI |
 | Live trading | **Not implemented. Not planned before PHASE 6.** |
-| Latest verified implementation/cleanup commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` (R02 F-07 sanitizer and tests; no `src/` changes) |
-| Previous documentation checkpoint | `22aad8938c619bbb780ee2b768b131ba4cb8b05b` (R02 docs record on `origin/main` before R03 finalization; a commit cannot embed its own SHA) |
-| CI (implementation commit) | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48956842212` **PASS** on `c47cd1d` |
-| CI (previous docs checkpoint) | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48956967949` **PASS** on `22aad89` |
+| Latest repository HEAD (`main`, before R04) | `de06b442f71d4c46bc708a6378605d646c871cf5` (R03 docs-only; a commit cannot embed its own SHA) |
+| Latest engine / source-code commit | `96829e30b5737f7173bef436fdde34473dca0f57` (PHASE 2 audit remediation F-01..F-06; `src/` unchanged since) |
+| Latest verified cleanup / supply-chain commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` (R02 F-07 sanitizer and tests; no `src/` changes) |
+| Latest clean-clone tested commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` — **PASS** (150 tests, 0 failures, 91% coverage); not re-run on docs-only commits; record in `docs/dev-environment.md` |
+| Latest verified CI run | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48957544765` **`success`** on `de06b442` (docs-only; prior runs: `48956967949` on `22aad89`, `48956842212` on `c47cd1d`) |
 | SBOM | CycloneDX 1.6 JSON, `sbom/saridpol-vista.cdx.json`; sanitized license inventory `sbom/dependency-licenses.json` (`scripts/sanitize_sbom.py`) |
-| Fresh clone test | PASS at `c47cd1def69a5469a4534426d72fb8ca81b9531e` (150 tests, 0 failures, 91% coverage); not re-run on docs-only commits; record in `docs/dev-environment.md` |
-| Branch protection | Not configured (`404 Branch not protected`). Settings are recommended in `CHANGELOG.md` and wait for the owner. |
-| Last updated | 2026-12-12T16:24:28+07:00 (Asia/Bangkok) |
+| Branch protection | Not configured (`HTTP 404: Branch not protected`). Settings are recommended in `CHANGELOG.md` and wait for the owner. |
+| Last updated | 2026-12-12T16:32:59+07:00 (Asia/Bangkok) |
 
 > Engines 01-05 exist and have tests. Engines 06-08, the backtest engine, the
 > dashboard and the broker adapter do not exist yet. This README describes only

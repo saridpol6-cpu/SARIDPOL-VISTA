@@ -74,6 +74,8 @@ expected file format.
 | 2026-12-12T14:03+07:00 | Windows, Python 3.11.9, clean clone of `main` at `233e7b7` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest` (junit) -> coverage on all layers -> `--version` -> `--check-config` -> check that `sbom/` and the workflow arrived | PASS: 145 tests, 0 failures, 0 errors, 0 skipped, 2.57 s; total coverage 91% (1853 statements, 170 missed); `SARIDPOL VISTA 0.3.1`; `config OK`; `sbom/` has 2 files; `.github/workflows/ci.yml` present; every step exit code 0 |
 | 2026-12-12T16:17+07:00 | Windows, Python 3.11.9, Git 2.56.1.windows.1, clean clone of `main` at `c47cd1def69a5469a4534426d72fb8ca81b9531e` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest` with coverage on all layers -> `--version` -> `--check-config` -> `scripts/sanitize_sbom.py --check` | PASS: 150 tests, 0 failures, 0 errors, 0 skipped, 2.67 s; total coverage 91% (1853 statements, 170 missed); `SARIDPOL VISTA 0.3.1`; `config OK`; both SBOM files free of forbidden local paths; every step exit code 0 |
 | 2026-12-12T16:24+07:00 | Windows, Python 3.11.9, working tree at docs checkpoint `22aad8938c619bbb780ee2b768b131ba4cb8b05b` (R03 docs finalization) | `scripts/sanitize_sbom.py --check` -> `pytest` -> `--version` -> `--check-config` -> SBOM secret/path scan | PASS: 150 passed in 0.72 s; sanitizer exit 0; CLI exit 0; SBOM files clean. Clean clone not re-run (docs-only since `c47cd1d`). GitHub Actions CI run `48956967949` on `22aad89`: `completed` / `success`. |
+| 2026-12-12T16:25+07:00 | GitHub Actions (`ubuntu-latest`, Python 3.11) on docs-only commit `de06b442f71d4c46bc708a6378605d646c871cf5` (R03) | CI run `48957544765` (checkout, install, pytest + coverage, CLI smoke, artifact upload) | `completed` / `success` (all 11 steps succeeded, finished `2026-12-12T16:25:37+07:00`). Clean clone not re-run (docs-only). |
+| 2026-12-12T16:32+07:00 | R04 Final Documentation Audit (docs-only, parent `de06b442f71d4c46bc708a6378605d646c871cf5`) | Remote/CI audit (`48956842212`, `48956967949`, `48957544765`), `git diff -- src/`, doc diff & secret checks | Docs aligned with verified GitHub state. Clean clone not re-run (docs-only since `c47cd1d`). |
 
 The first clean clone failed with `ModuleNotFoundError: No module named
 'saridpol_vista.data'` because `.gitignore` hid the data package. Commit
@@ -115,6 +117,9 @@ success
 Previous R02 docs checkpoint run: `48956967949` on commit `22aad89`, conclusion
 success
 (https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48956967949).
+R03 docs finalization run: `48957544765` on commit `de06b442`, conclusion
+success
+(https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48957544765).
 `main` has no branch protection yet; the recommended settings are reported to
 the owner and are not applied without approval.
 
