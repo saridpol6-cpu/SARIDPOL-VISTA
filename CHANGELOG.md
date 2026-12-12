@@ -54,6 +54,10 @@ No engine is implemented yet.
 
 - `BarStore.window()` used deque slicing, which raises `TypeError`; it now
   copies the deque before slicing. Found by `test_store_rejects_other_symbol_and_trims`.
+- `.gitignore` used an unanchored `data/` rule, which also hid
+  `src/saridpol_vista/data/`, so the data layer never reached the remote. The
+  rule is now `/data/`. Found by the fresh-clone test
+  (`ModuleNotFoundError: No module named 'saridpol_vista.data'`).
 
 ### Tests
 
@@ -71,7 +75,9 @@ all layers coverage: 85%
 
 - T04-T15: **NOT RUN** — Engine 01-08 do not exist yet.
 - Determinism: the Heikin-Ashi history test and the config-hash test pass.
-- Fresh-clone test: recorded in `docs/dev-environment.md`.
+- Fresh clone of the official repository at commit `11f1cf5`, new virtual
+  environment, `pip install -r requirements.txt`, `pytest -q`: **41 passed in
+  0.82s**, `core/` coverage 95%. Recorded in `docs/dev-environment.md`.
 
 ### Notes
 
@@ -81,7 +87,9 @@ all layers coverage: 85%
 
 ### Commit
 
-- Pending: this entry is written in the commit that contains the code.
+- PHASE 2 part 1 feature commit: `b3993790c0e295500dc830b474009f2d7beb5eb0`
+- `.gitignore` fix commit: `11f1cf53b802f0db0559149f4b6f645db736571f`
+- Branch: `main`, pushed to `https://github.com/saridpol6-cpu/SARIDPOL-VISTA`
 
 ---
 
