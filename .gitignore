@@ -31,8 +31,8 @@ coverage.xml
 *.db-journal
 *.sqlite
 *.sqlite3
-data/
-logs/
+/data/
+/logs/
 *.log
 *.csv.gz
 *.parquet
