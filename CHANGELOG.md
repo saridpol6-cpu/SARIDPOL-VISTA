@@ -8,6 +8,105 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.0] - 2026-12-12T12:44:51+07:00
+
+PHASE 2 complete — engines 01-05, shared engine models and a working CLI.
+
+### Added
+
+- `src/saridpol_vista/core/models.py` — `Reason`, `TimeframeView`,
+  `MarketContext`, `EngineResult`, `SwingPoint`, `StructureEvent`, `Zone`,
+  `RegimeEvidence`, result types for engines 01-05, plus `select_view`,
+  `usable_bars` (closed and available at the decision time) and
+  `input_snapshot_id`.
+- `src/saridpol_vista/core/indicators/series.py` — aligned ATR/VWAP/HA series
+  helpers and `mean_of`.
+- `src/saridpol_vista/core/engines/candle.py` — Engine 05: HA features, body
+  and wick ratios, momentum, body change, consecutive direction, persistence.
+- `src/saridpol_vista/core/engines/value.py` — Engine 02: session VWAP,
+  anchored VWAP, slope, distance in ATR, acceptance/rejection, migration, VAS.
+- `src/saridpol_vista/core/engines/structure.py` — Engine 03: swing detection
+  with confirmation time, HH/HL/LH/LL, BOS, CHOCH, SWEEP, WICK_BREAK,
+  FAILED_BREAK, INVALIDATION, parent structure, state machine, swing noise
+  filter.
+- `src/saridpol_vista/core/engines/regime.py` — Engine 01: four evidence
+  families with configurable weights, trend/range/transition/volatility
+  expansion/abnormal classification, minimum agreeing families.
+- `src/saridpol_vista/core/engines/location.py` — Engine 04: Fibonacci
+  retracement and extension, adaptive pullback zone, structure zone,
+  invalidation zone, per-zone invalidation condition.
+- `src/saridpol_vista/__main__.py` — working CLI: `--version` and
+  `--check-config PATH` (validates and prints the config hash, exit code 2 on
+  error).
+- `tests/unit/test_engine_candle.py`, `test_engine_value.py`,
+  `test_engine_structure.py`, `test_engine_regime.py`,
+  `test_engine_location.py`, `test_determinism.py`, `test_cli.py` and
+  `tests/regression/test_regression_phase2.py`.
+
+### Changed
+
+- Package version `0.2.0` -> `0.3.0`; `__phase__` reports PHASE 2.
+- `pyproject.toml`: version and description.
+- `scripts/setup.sh`: installs the package in editable mode so `vista` exists.
+- `README.md`: PHASE 2 status, engine list, CLI usage, real test result.
+- `docs/roadmap.md`: PHASE 2 marked COMPLETE with its exit criteria.
+- `docs/test-plan.md`: T04-T06 marked implemented and passing.
+- `docs/engine-interfaces.md`: documents the additive PHASE 2 fields and the
+  optional shared indicator argument.
+- `docs/dev-environment.md`, `tests/README.md`: current state and records.
+
+### Fixed
+
+- The `vista` console entry point referred to a module that did not exist
+  (`saridpol_vista.__main__:main`). The module now exists and both
+  `vista --version` and `python -m saridpol_vista --version` were executed.
+- Structure swing noise filter compared only with swings of the opposite kind,
+  so a chain of swings of one kind escaped the `min_swing_atr` filter. It now
+  compares with the last swing that survived the filter (regression covered by
+  `test_swing_noise_filter_keeps_significant_swings`).
+
+### Tests
+
+Command: `.venv/Scripts/python -m pytest --cov=src/saridpol_vista/core
+--cov=src/saridpol_vista/config --cov=src/saridpol_vista/data
+--cov=src/saridpol_vista/store --cov-report=term-missing`
+
+Result (2026-12-12T12:44:51+07:00, Windows, Python 3.11.9):
+
+```
+91 passed in 0.42s
+core/ coverage: 95.8% (1019/1064 statements)
+all layers coverage: 90%
+```
+
+- T01-T03: PASS (unchanged from 0.2.0).
+- T04 regime: PASS — trend up, trend down, range, volatility expansion,
+  abnormal, one-indicator guard, insufficient bars, determinism.
+- T05 structure: PASS — swing confirmation time, no swing before confirmation,
+  HH/HL, BOS with two closed bars, failed break, wick break, sweep,
+  invalidation, noise filter.
+- T06 Fibonacci: PASS — up and down leg math, extension math, zone width cap,
+  unconfirmed structure, zone invalidation.
+- Determinism: PASS — every engine returns equal results on a second call and
+  ignores a bar that arrives after the decision time.
+- T07-T15: **NOT RUN** — engines 06-08, backtest and broker adapters do not
+  exist.
+- Fresh clone of the pushed commit with `pip install -r requirements.txt`,
+  `pip install -e .`, `pytest -q`, `vista --version`: recorded in
+  `docs/dev-environment.md`.
+
+### Notes
+
+- Live execution stays blocked in the configuration loader, by test.
+- Formula weights and thresholds remain proposals; no backtest exists.
+- Heikin-Ashi prices are features only. Engine 05 has no fill-price field.
+
+### Commit
+
+- Recorded after the push; see the follow-up documentation commit.
+
+---
+
 ## [0.2.0] - 2026-12-12T12:26:07+07:00
 
 PHASE 2, part 1 — core data, strict configuration and the Indicator Core.

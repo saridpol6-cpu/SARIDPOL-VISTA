@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "saridpol-vista"
-version = "0.2.0"
-description = "SARIDPOL VISTA - Value Intelligence, Structure, Timing & Allocation. Specification build."
+version = "0.3.0"
+description = "SARIDPOL VISTA - Value Intelligence, Structure, Timing & Allocation. PHASE 2 core intelligence."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Proprietary" }

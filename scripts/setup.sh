@@ -23,6 +23,7 @@ fi
 
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+pip install -e .
 
 if [ ! -f .env ]; then
   cp .env.example .env
@@ -30,4 +31,5 @@ if [ ! -f .env ]; then
 fi
 
 echo "Setup complete."
-echo "Note: PHASE 1 has no runnable application and no tests."
+echo "Try: vista --version"
+echo "Tests: pytest -q"

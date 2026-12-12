@@ -28,7 +28,7 @@ Exit criteria: documents reviewed by the owner; repository committed and pushed.
 
 ---
 
-## PHASE 2 — Core Intelligence — **IN PROGRESS (part 1 done 2026-12-12)**
+## PHASE 2 — Core Intelligence — **COMPLETE (2026-12-12)**
 
 Scope, in order:
 
@@ -37,23 +37,24 @@ Scope, in order:
 2. [DONE] Config loader with strict validation and config hash.
 3. [DONE] `Bar` validation and bar store (closed bars only).
 4. [DONE] Indicator Core: ATR, EMA (incremental), VWAP, AVWAP, HA.
-5. [NEXT] Engine 05 Candle & Momentum.
-6. [NEXT] Engine 02 Market Value (VAS).
-7. [NEXT] Engine 03 Structural Intelligence (state machine).
-8. [NEXT] Engine 01 Market Regime.
-9. [NEXT] Engine 04 Location Intelligence.
+5. [DONE] Engine 05 Candle & Momentum.
+6. [DONE] Engine 02 Market Value (VAS).
+7. [DONE] Engine 03 Structural Intelligence (state machine).
+8. [DONE] Engine 01 Market Regime.
+9. [DONE] Engine 04 Location Intelligence.
 
-Exit criteria:
+Exit criteria — all met on 2026-12-12:
 
-- Tests T01-T06 implemented and passing (real run output recorded).
-- Coverage >= 85% on `core/`.
-- Determinism test green.
-- Fresh-clone install test recorded in `docs/dev-environment.md`.
-- README status updated. Pushed.
+- [x] Tests T01-T06 implemented and passing: 91 passed in 0.42s.
+- [x] Coverage >= 85% on `core/`: 95.8% (1019/1064 statements).
+- [x] Determinism test green: every engine returns equal results on a second
+  call and ignores bars that arrive after the decision time.
+- [x] Fresh-clone install test recorded in `docs/dev-environment.md`.
+- [x] README status updated and pushed.
 
 ---
 
-## PHASE 3 — Entry & Risk
+## PHASE 3 — Entry & Risk (next)
 
 Scope: Engine 06 (Mode A and Mode B), Engine 07 (objective and trade
 management), Engine 08 (risk supervisor), Setup Orchestrator, SQLite
@@ -117,8 +118,8 @@ Exit criteria:
 | Phase | Status | Confidence |
 |---|---|---|
 | 1 Specification | COMPLETE | high |
-| 2 Core intelligence | IN PROGRESS (items 1-4 of 9) | high |
-| 3 Entry and risk | Planned | — |
+| 2 Core intelligence | COMPLETE | high |
+| 3 Entry and risk | Next | — |
 | 4 Backtest | Planned | — |
 | 5 Dashboard | Planned | — |
 | 6 MT5 live | Planned | — |

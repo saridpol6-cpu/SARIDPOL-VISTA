@@ -294,3 +294,31 @@ Outputs a `SetupEvent` with `setup_id`, `previous_state`, `new_state`,
 Each engine exposes `ENGINE_VERSION`. A behaviour change to a released engine
 requires a minor version bump and a CHANGELOG entry. Statistics from different
 engine versions are never mixed in one report.
+
+---
+
+## 12. PHASE 2 additions (implemented)
+
+Implemented in `src/saridpol_vista/core/` (version `0.3.0`). Every change is
+additive: no field of the PHASE 1 contract changed shape.
+
+- `MarketContext.timezone` (`tzinfo`, default UTC). Session VWAP needs the
+  project timezone to place a bar inside a session.
+- `SwingPoint.label` (`HH`, `HL`, `LH`, `LL` or empty) and one extra event kind,
+  `INVALIDATION`, which marks the end of a structure.
+- `StructureEvent.direction` (`up`, `down`, `none`).
+- Each engine result carries the timeframe it used, so a report can show which
+  timeframe produced the value.
+- `EngineResult.input_snapshot_id` is a 16-character SHA-256 prefix of the exact
+  closed bars and parameters used. Two different results with the same snapshot
+  id are a defect.
+- Engine signature: `evaluate(ctx, cfg)` or `evaluate(ctx, cfg, indicators)`,
+  where `indicators` is the shared `indicators` configuration section
+  (`atr_period`, `ema_fast`, `ema_slow`, `ema_trend`, `vwap_slope_lookback`,
+  `vwap_session_reset`). Without it the documented defaults apply.
+- Engine 04 also takes the structure result: `location.evaluate(ctx, structure,
+  cfg, indicators)`.
+- Only closed bars enter a calculation: `usable_bars()` drops any bar whose
+  `close_time` or `available_time` is after `decision_time`.
+
+Reason codes are stable. A code is never renamed without a CHANGELOG entry.

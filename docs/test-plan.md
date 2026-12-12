@@ -1,8 +1,8 @@
 # Functional Test Plan
 
-Version 1.1 — 2026-12-12T12:26:07+07:00. Plan from PHASE 1; T01-T03 are now
-implemented and were executed. Cases T04-T15 are **NOT RUN** because those
-engines do not exist yet.
+Version 1.2 — 2026-12-12T12:44:51+07:00. Plan from PHASE 1; T01-T06 are
+implemented and were executed. Cases T07-T15 are **NOT RUN** because those
+engines and the backtest do not exist yet.
 
 ## 1. Test levels
 
@@ -145,9 +145,9 @@ pytest -q --cov=src/saridpol_vista --cov-report=term-missing
 | T01 | 5 | 5 | 5 | PASS (duplicate, gap, bad OHLC, order, available_time) |
 | T02 | 6 | 5 | 5 | PASS (static fill-price rule not implemented) |
 | T03 | 5 | 7 | 7 | PASS (plus slope and out-of-session cases) |
-| T04 | 5 | 0 | 0 | NOT RUN |
-| T05 | 6 | 0 | 0 | NOT RUN |
-| T06 | 5 | 0 | 0 | NOT RUN |
+| T04 | 5 | 5 | 5 | PASS (trend up, trend down, range, volatility expansion, abnormal) |
+| T05 | 6 | 7 | 7 | PASS (confirmation time, HH/HL, BOS, failed break, wick, sweep, invalidation) |
+| T06 | 5 | 8 | 8 | PASS (up/down math, extension, width cap, unconfirmed, invalidation) |
 | T07 | 10 | 0 | 0 | NOT RUN |
 | T08 | 5 | 0 | 0 | NOT RUN |
 | T09 | 4 | 0 | 0 | NOT RUN |
@@ -158,11 +158,12 @@ pytest -q --cov=src/saridpol_vista --cov-report=term-missing
 | T14 | 3 | 0 | 0 | NOT RUN |
 | T15 | 3 | 0 | 0 | NOT RUN |
 
-Total designed: 71. Implemented: 17 cases in 41 test functions.
+Total designed: 71. Implemented: 37 cases in 91 test functions.
 
 Supporting tests outside T01-T15: 9 config-loader tests (strict keys, types,
-ranges, paths, live-mode block, config hash, symbol spec) and 4 indicator
-basics (EMA, ATR, clamp).
+ranges, paths, live-mode block, config hash, symbol spec), 4 indicator basics
+(EMA, ATR, clamp), 3 determinism tests, 6 CLI tests and 2 regression tests
+(`BarStore.window` slicing, `.gitignore` hiding the data package).
 
-Last real run: 2026-12-12T12:26:07+07:00, Windows, Python 3.11.9 —
-`41 passed in 0.97s`; `core/` line coverage 94.7% (322/340), all layers 85%.
+Last real run: 2026-12-12T12:44:51+07:00, Windows, Python 3.11.9 —
+`91 passed in 0.42s`; `core/` line coverage 95.8% (1019/1064), all layers 90%.

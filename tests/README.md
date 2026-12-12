@@ -2,23 +2,23 @@
 
 Automated tests. Plan: `docs/test-plan.md`.
 
-Current state: T01-T03 implemented and passing; T04-T15 are NOT RUN because
-those engines do not exist yet.
+Current state: T01-T06 implemented and passing (91 tests). T07-T15 are NOT RUN
+because Engines 06-08 and the backtest do not exist yet.
 
 Layout:
 
 ```
 tests/
-├── conftest.py    deterministic bar factory (no random data)
-├── unit/          one function or one module
+├── conftest.py    deterministic fixtures: bars, closes, market context, config
+├── unit/          one function, one module or one engine
+├── regression/    one test per fixed bug, never deleted
 ├── integration/   two or more modules (empty until PHASE 3)
-├── regression/    one test per fixed bug
-├── e2e/           full pipeline
-├── stress/        resource, concurrency, soak
+├── e2e/           full pipeline (empty)
+├── stress/        resource, concurrency, soak (empty)
 └── fixtures/      synthetic data and golden files
 ```
 
-Command:
+Commands:
 
 ```bash
 pytest -q
@@ -30,3 +30,4 @@ Rules:
 - No random data without a seed.
 - No skip in a released test.
 - Every fixed bug gets a regression test in the same commit.
+- Positive and negative cases for every trigger and every engine gate.

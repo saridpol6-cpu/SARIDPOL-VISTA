@@ -29,37 +29,46 @@ must carry a written reason, a timestamp and an audit trail.
 
 | Item | Value |
 |---|---|
-| Version | `0.2.0` (PHASE 2, part 1) |
-| Development phase | **PHASE 2 — Core Intelligence (IN PROGRESS)** |
-| Next phase step | Engines 05, 02, 03, 01, 04 |
+| Version | `0.3.0` (PHASE 2 complete) |
+| Development phase | **PHASE 2 — Core Intelligence (COMPLETE)** |
+| Next phase | PHASE 3 — Entry & Risk (not started) |
 | Branch | `main` |
-| Executable code | Data models, config loader, bar store, Indicator Core |
+| Executable code | Engines 01-05, config loader, bar store, CLI |
 | Live trading | **Not implemented. Not planned before PHASE 6.** |
-| Last updated | 2026-12-12T12:26:07+07:00 (Asia/Bangkok) |
+| Last updated | 2026-12-12T12:44:51+07:00 (Asia/Bangkok) |
 
-> Engines 01-08 do not exist yet. Only the data layer, the configuration
-> loader and the Indicator Core are implemented. Every behaviour described
-> below has a test in `tests/unit/`.
+> Engines 01-05 exist and have tests. Engines 06-08, the backtest engine, the
+> dashboard and the broker adapter do not exist yet. This README describes only
+> behaviour that has a test.
 
 ## 3. Implemented Features
 
-Implemented in PHASE 2 (part 1) with unit tests:
+Implemented with unit tests:
 
 - Shared errors: `ConfigError`, `DataIntegrityError` (`src/saridpol_vista/errors.py`).
 - Market data models: `Bar`, `Session`, `SymbolSpec` with strict OHLC and time
   validation (`src/saridpol_vista/data/models.py`).
-- Bar sequence validation: duplicate, gap, ordering and mixed-series checks
-  (`src/saridpol_vista/data/validation.py`).
-- Symbol specification loader from YAML, no broker value in code
-  (`src/saridpol_vista/data/symbols.py`).
-- Closed-bar store with duplicate policy, gap guard and size limit
-  (`src/saridpol_vista/store/bar_store.py`).
+- Bar sequence validation: duplicate, gap, ordering and mixed-series checks.
+- Symbol specification loader from YAML, no broker value in code.
+- Closed-bar store with duplicate policy, gap guard and size limit.
 - Strict configuration loader: unknown key is an error, type and range checks,
-  cross-field checks, live mode blocked, SHA-256 config hash
-  (`src/saridpol_vista/config/loader.py`).
+  cross-field checks, live mode blocked, SHA-256 config hash.
 - Indicator Core: ATR (Wilder), EMA (incremental), session VWAP, anchored
-  VWAP, VWAP slope, Heikin-Ashi with both seeds, momentum and persistence
-  (`src/saridpol_vista/core/indicators/`).
+  VWAP, VWAP slope, Heikin-Ashi with both seeds, momentum and persistence.
+- **Engine 05 Candle & Momentum**: HA features, body/wick ratios, momentum,
+  consecutive direction, persistence.
+- **Engine 02 Market Value**: session and anchored VWAP, VWAP slope, value
+  acceptance/rejection, migration, VAS in `[-1, +1]`.
+- **Engine 03 Structural Intelligence**: confirmed swings with confirmation
+  time, HH/HL/LH/LL, BOS, CHOCH, sweep, wick break, failed break, parent
+  structure, invalidation, structure state machine. No look-ahead.
+- **Engine 01 Market Regime**: trend up/down, range, transition, volatility
+  expansion, abnormal market. At least three evidence families must agree.
+- **Engine 04 Location Intelligence**: Fibonacci retracement and extension,
+  adaptive pullback zone, structure zone, invalidation zone and invalidation
+  rule per zone. Anchors are confirmed swings only.
+- Every engine returns reasons in Thai and English plus an input snapshot hash.
+- CLI: `vista --version`, `vista --check-config PATH`.
 
 Delivered in PHASE 1 (documents only):
 
@@ -78,9 +87,8 @@ Delivered in PHASE 1 (documents only):
 
 Not implemented (planned in later phases):
 
-- Market Regime, Market Value, Structure, Location engines
-- Entry, Objective, Trade Management engines
-- Portfolio Risk Supervisor
+- Entry Intelligence (Engine 06), Objective & Trade Management (Engine 07)
+- Portfolio Risk Supervisor (Engine 08) and SQLite persistence
 - Backtest engine and metrics
 - Dashboard and paper trading
 - MT5 broker adapter
@@ -125,8 +133,8 @@ SARIDPOL-VISTA/
 ├── docs/                  Specifications and plans
 │   └── architecture/      Diagrams
 ├── configs/               Reference configuration files
-├── src/saridpol_vista/    core/, data/, config/, store/
-├── tests/                 unit tests for the implemented layers
+├── src/saridpol_vista/    core/ (models, engines, indicators), data/, config/, store/
+├── tests/                 unit + regression tests for the implemented layers
 ├── benchmarks/            Benchmark harness (planned)
 ├── research/              Research notes and data procedures
 ├── scripts/               Setup and maintenance scripts
@@ -182,35 +190,47 @@ issues, chat or commits. Variable names are listed in `.env.example`.
 
 ## 10. Run Instructions
 
-No command-line entry point exists yet: engines arrive later in PHASE 2. The
-implemented layers are libraries:
+Install the package once so the `vista` entry point exists:
+
+```bash
+pip install -e .
+```
+
+```bash
+vista --version
+vista --check-config configs/default.yaml
+```
+
+`--check-config` validates the file and prints the resolved config hash. It
+exits with code `2` on a configuration error.
+
+Engines are libraries at this phase:
 
 ```python
-from saridpol_vista.config import load_config, config_hash
-from saridpol_vista.data import Bar
-from saridpol_vista.store import BarStore
+from saridpol_vista.core.engines import candle, value, structure, regime, location
+from saridpol_vista.config import load_config
 ```
 
 ## 11. Test Instructions
 
-The full plan is `docs/test-plan.md`. Implemented now: tests T01-T03, plus
-config-loader and indicator tests.
+The full plan is `docs/test-plan.md`. Implemented: tests T01-T06 plus
+config-loader, indicator, determinism, CLI and regression tests.
 
 ```bash
 pytest -q
 pytest -q --cov=src/saridpol_vista/core --cov-report=term-missing
 ```
 
-Real result on 2026-12-12T12:26:07+07:00 (Windows, Python 3.11.9):
+Real result on 2026-12-12T12:44:51+07:00 (Windows, Python 3.11.9):
 
 ```
-41 passed in 0.97s
-core/ coverage: 94.7% (322/340 statements)
-all layers coverage: 85%
+91 passed in 0.42s
+core/ coverage: 95.8% (1019/1064 statements)
+all layers coverage: 90%
 ```
 
-T04-T15 are **NOT RUN** because those engines do not exist yet. No test result
-in this project is estimated.
+T07-T15 are **NOT RUN** because Engines 06-08 and the backtest do not exist
+yet. No test result in this project is estimated.
 
 ## 12. Benchmark Instructions
 
@@ -233,16 +253,17 @@ not measured results.
 5. Install dependencies: `pip install -r requirements.txt`.
 6. Copy `.env.example` to `.env` and fill your own values.
 7. Prepare local data as described in `research/README.md` (planned).
-8. Run the tests: `pytest -q`.
-9. Start work from the latest commit. Pull before you start, push after you
-   finish.
+8. Install the package so the CLI exists: `pip install -e .`.
+9. Run the tests: `pytest -q`.
+10. Start work from the latest commit. Pull before you start, push after you
+    finish.
 
 Read `docs/dev-environment.md` for details and for the fresh-clone test record.
 
 ## 14. Known Limitations
 
-- PHASE 2 is not complete. Engines 01-08 do not exist yet, so no trade setup
-  can be produced.
+- PHASE 2 is complete, but only through Engine 05. Engines 06-08 do not exist
+  yet, so no trade setup, no order and no risk decision can be produced.
 - The bar store is in memory only. SQLite persistence arrives in PHASE 3.
 - Formula weights (VAS, regime thresholds) are proposals. They need
   out-of-sample validation in PHASE 4.
@@ -252,8 +273,10 @@ Read `docs/dev-environment.md` for details and for the fresh-clone test record.
 - BTCUSD only for the first research scope.
 - Fresh-clone portability is verified per push and recorded in
   `docs/dev-environment.md`.
-- Heikin-Ashi values are features, never fill prices. A static source check for
-  that rule is still missing (see `docs/test-plan.md`, T02).
+- Heikin-Ashi values are features, never fill prices. Engine 05 exposes no
+  entry, fill or stop field (`tests/unit/test_engine_candle.py`).
+- The Fibonacci and regime parameters are unvalidated proposals. No backtest
+  exists, so no performance claim is made.
 
 ## 15. Security Notes
 
