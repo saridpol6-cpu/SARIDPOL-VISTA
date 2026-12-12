@@ -81,4 +81,7 @@ PHASE 1 — Research & Specification. First commit of the repository.
 
 ### Commit
 
-- `PENDING` — hash is added after the commit is created and pushed.
+- PHASE 1 content commit: `7c61444f65708eb2e6074e5ad51a3a23840ff3d0`
+- Branch: `main`, based on `fa204a6 Initial commit`
+- GitHub push: recorded in the report of this build (see `docs/dev-environment.md`
+  for the local install record).
