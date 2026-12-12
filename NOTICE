@@ -33,9 +33,11 @@ Exact versions are resolved by `requirements.txt` and pinned at install time.
 | Uvicorn | BSD-3-Clause | optional ASGI server (PHASE 5) |
 | MetaTrader5 | proprietary, vendor EULA | optional broker adapter (PHASE 6) |
 
-The license text of each transitive dependency is collected into
-`sbom/dependency-licenses.json` when PHASE 2 starts. That file is not present
-yet.
+The installed environment is recorded in `sbom/saridpol-vista.cdx.json`
+(CycloneDX 1.6) and `sbom/dependency-licenses.json` (`pip-licenses`). Both files
+are generated from the real environment, never written by hand. Package names,
+versions and license identifiers come from the package metadata of each
+installed distribution.
 
 ## Market data
 

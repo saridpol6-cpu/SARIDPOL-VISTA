@@ -40,5 +40,9 @@ issue. State the affected version, the impact and the steps to reproduce.
 
 ## Status
 
-PHASE 1 has no executable code, so no runtime attack surface exists yet.
-This policy applies from PHASE 2 onward.
+PHASE 2 is complete: engines 01-05, the configuration loader, the bar store and
+the `vista` CLI exist and run offline. There is no network listener, no broker
+connection and no order path yet, so the runtime attack surface stays local.
+Live and real-money execution stay blocked in the configuration loader, by
+test. The dependency inventory is in `sbom/` and is regenerated when
+`requirements.txt` changes.

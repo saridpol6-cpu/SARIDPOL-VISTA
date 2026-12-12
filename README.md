@@ -29,13 +29,17 @@ must carry a written reason, a timestamp and an audit trail.
 
 | Item | Value |
 |---|---|
-| Version | `0.3.1` (PHASE 2 + audit remediation) |
+| Version | `0.3.1` (PHASE 2 + audit remediation; cleanup R01 changed documents only) |
 | Development phase | **PHASE 2 — Core Intelligence (COMPLETE, remediation done)** |
 | Next phase | PHASE 3 — Entry & Risk (not started) |
 | Branch | `main` |
 | Executable code | Engines 01-05, config loader, bar store, CLI |
 | Live trading | **Not implemented. Not planned before PHASE 6.** |
-| Last updated | 2026-12-12T13:19:43+07:00 (Asia/Bangkok) |
+| Latest commit verified | Cleanup R01 commit; the full hash is in `CHANGELOG.md` `[0.3.1-cleanup]` and is added after the push |
+| CI | GitHub Actions workflow `.github/workflows/ci.yml` (Python 3.11). Actual run result is in `CHANGELOG.md` |
+| SBOM | CycloneDX 1.6 JSON, `sbom/saridpol-vista.cdx.json`; license inventory `sbom/dependency-licenses.json` |
+| Fresh clone test | PASS at `96829e3`; the cleanup R01 clone record is in `docs/dev-environment.md` |
+| Last updated | 2026-12-12T13:59:56+07:00 (Asia/Bangkok) |
 
 > Engines 01-05 exist and have tests. Engines 06-08, the backtest engine, the
 > dashboard and the broker adapter do not exist yet. This README describes only
@@ -92,6 +96,16 @@ PHASE 2 audit remediation (`0.3.1`):
 | F-05 Abnormal spread detection | Fixed | `SpreadSnapshot` input, median baseline, missing spread reported as missing |
 | F-06 VAS semantics | Fixed | Acceptance and directional bias separated, weights validated and normalized, scenario tests |
 | EMA 200 | Fixed | Consumed as macro-trend evidence and a counter-trend filter with tests |
+
+Repository integrity (cleanup R01, documents and supply chain only — no engine
+logic changed):
+
+- GitHub Actions CI: `.github/workflows/ci.yml` runs the test suite, coverage
+  and the CLI smoke tests on Python 3.11 for every push to `main`.
+- CycloneDX 1.6 SBOM generated from the real development environment:
+  `sbom/saridpol-vista.cdx.json`.
+- License inventory of the installed environment from `pip-licenses`:
+  `sbom/dependency-licenses.json`.
 
 Delivered in PHASE 1 (documents only):
 
@@ -158,10 +172,11 @@ SARIDPOL-VISTA/
 ├── configs/               Reference configuration files
 ├── src/saridpol_vista/    core/ (models, engines, indicators), data/, config/, store/
 ├── tests/                 unit + regression tests for the implemented layers
+├── sbom/                  SBOM and dependency license inventory
 ├── benchmarks/            Benchmark harness (planned)
 ├── research/              Research notes and data procedures
 ├── scripts/               Setup and maintenance scripts
-└── .github/workflows/     CI (planned)
+└── .github/workflows/     CI workflow (ci.yml, Python 3.11)
 ```
 
 ## 6. Technology Stack (target)
@@ -176,6 +191,7 @@ SARIDPOL-VISTA/
 | API | FastAPI | Optional, PHASE 5 |
 | Chart | Lightweight web chart | Optional, PHASE 5 |
 | Broker | MetaTrader5 (Windows only) | PHASE 6 |
+| Supply chain | CycloneDX (`cyclonedx-bom`), `pip-licenses` | Development tooling, not a runtime dependency |
 
 No other framework will be added without a written reason in `CHANGELOG.md`.
 
@@ -255,6 +271,11 @@ all layers coverage: 91%
 T07-T15 are **NOT RUN** because Engines 06-08 and the backtest do not exist
 yet. No test result in this project is estimated.
 
+The same suite runs in CI (`.github/workflows/ci.yml`): install dependencies,
+install the package, `pytest` with coverage, then `vista --version` and
+`vista --check-config configs/default.yaml`. The CI run result is recorded in
+`CHANGELOG.md`; a workflow file alone is not a passing build.
+
 ## 12. Benchmark Instructions
 
 Benchmark profiles and metrics are defined in `docs/benchmark-plan.md`.
@@ -333,6 +354,9 @@ Read `docs/dev-environment.md` for details and for the fresh-clone test record.
 | `docs/test-plan.md` | Functional, unit and integration test plan |
 | `docs/benchmark-plan.md` | Resource benchmark plan |
 | `docs/license-report.md` | IP and dependency license audit |
+| `sbom/saridpol-vista.cdx.json` | CycloneDX SBOM of the tested environment |
+| `sbom/dependency-licenses.json` | License inventory from `pip-licenses` |
+| `.github/workflows/ci.yml` | CI: tests, coverage and CLI smoke tests |
 | `docs/roadmap.md` | Phase roadmap and exit criteria |
 | `docs/risk-register.md` | Risk register |
 

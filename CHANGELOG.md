@@ -8,6 +8,80 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-cleanup] - 2026-12-12T13:59:56+07:00
+
+Repository cleanup R01: documentation, supply chain and CI only. No file under
+`src/` was modified, so no formula, threshold, state machine or engine
+behaviour changed. The package version stays `0.3.1` because the shipped code
+is identical.
+
+### Added
+
+- `.github/workflows/ci.yml` — GitHub Actions CI on Python 3.11: install
+  `requirements.txt`, install the package, run `pytest` with coverage, then the
+  CLI smoke tests (`vista --version`, `vista --check-config
+  configs/default.yaml`). Permissions are `contents: read`; no secret is used.
+- `sbom/saridpol-vista.cdx.json` — CycloneDX 1.6 JSON SBOM generated with
+  `cyclonedx-bom` 9.0.2 from the real development environment.
+- `sbom/dependency-licenses.json` — license inventory generated with
+  `pip-licenses` 5.5.5 from the same environment.
+
+### Changed
+
+- `README.md`: status table now states the CI, SBOM and fresh-clone status, the
+  directory tree lists `sbom/` and the real CI workflow, the test section says
+  how CI runs, and the document map lists the SBOM and the workflow.
+- `docs/license-report.md`: version 1.1. The dependency table now holds the
+  installed versions and license identifiers of this environment instead of
+  planned ranges, and a new section documents how the SBOM is generated.
+- `NOTICE` and `SECURITY.md`: the SBOM files exist now, and the security status
+  describes the PHASE 2 runtime instead of the empty PHASE 1 tree.
+- The editable install in the local virtual environment was refreshed from
+  version `0.2.0` metadata to `0.3.1`. This is a local environment fix only; no
+  committed file changed for it.
+
+### Fixed
+
+- Nothing in the source code. The cleanup found no code defect.
+
+### Tests
+
+Command: `.venv/Scripts/python -m pytest --cov=src/saridpol_vista/core
+--cov=src/saridpol_vista/config --cov=src/saridpol_vista/data
+--cov=src/saridpol_vista/store --cov-report=term`
+
+Result (2026-12-12T13:56+07:00, Windows, Python 3.11.9):
+
+```
+145 passed in 1.83s
+core/ + config/ + data/ + store/ coverage: 91% (1853 statements, 170 missed)
+```
+
+- CLI: `vista --version` printed `SARIDPOL VISTA 0.3.1` (exit 0);
+  `vista --check-config configs/default.yaml` printed `config OK` (exit 0).
+- Clean clone of the cleanup commit: recorded in the follow-up documentation
+  commit and in `docs/dev-environment.md`.
+- T07-T15: **NOT RUN** — engines 06-08, the backtest and the broker adapters do
+  not exist.
+
+### Notes
+
+- The SBOM lists the full tested environment, so it also contains the test,
+  packaging and audit tools (`pytest`, `coverage`, `cyclonedx-bom`,
+  `pip-licenses`, `pip`, `setuptools`) and their dependencies. The runtime
+  dependency set is NumPy, Pandas and PyYAML.
+- `docs/license-report.md` records one weak-copyleft package in that toolchain
+  (`fqdn`, MPL-2.0, a JSON-schema helper). No runtime dependency is copyleft.
+- Live execution stays blocked in the configuration loader, by test.
+- PHASE 3 has **not** started.
+
+### Commit
+
+- Cleanup R01 commit and CI run result: recorded in the follow-up documentation
+  commit of this changelog entry.
+
+---
+
 ## [0.3.1] - 2026-12-12T13:19:43+07:00
 
 PHASE 2 audit remediation (F-01 to F-06 plus the unused EMA 200). No PHASE 3

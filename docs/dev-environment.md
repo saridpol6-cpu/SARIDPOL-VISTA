@@ -11,6 +11,8 @@ Version 1.0 — 2026-12-12T12:00:19+07:00.
 | Git | 2.56.0.windows.2 |
 | Project root | local folder, not fixed in any committed file |
 | Record time source | system clock, UTC, converted to Asia/Bangkok (+07:00) |
+| SBOM tool | `cyclonedx-bom` 9.0.2 (`cyclonedx-py`), CycloneDX spec 1.6 |
+| License tool | `pip-licenses` 5.5.5 |
 
 Note: Git Bash on Windows did not apply `TZ=Asia/Bangkok` to `date`. Convert
 UTC to Bangkok time by adding 7 hours, or use PowerShell
@@ -76,7 +78,58 @@ The first clean clone failed with `ModuleNotFoundError: No module named
 `07a1d6f` and `96829e3` passed with the CLI installed. Engine tests T07-T15
 remain NOT RUN; PHASE 3 has not started.
 
-## 7. Troubleshooting
+## 7. CI and supply chain checks
+
+### 7.1 GitHub Actions CI
+
+`.github/workflows/ci.yml` runs on every push to `main`, on every pull request
+and on manual dispatch. One job, Python 3.11, `contents: read` permission only:
+
+1. `actions/checkout@v4`
+2. `actions/setup-python@v5` with pip cache
+3. `pip install -r requirements.txt`
+4. `pip install -e .`
+5. `pytest` with JUnit XML and coverage on `core/`, `config/`, `data/`, `store/`
+6. `vista --version` and `vista --check-config configs/default.yaml`
+7. upload the JUnit report as a build artifact (7 days)
+
+The workflow file is not evidence of a passing build. The run id, the commit it
+ran on and the conclusion are recorded in `CHANGELOG.md` after the push, and
+can be re-checked with:
+
+```bash
+gh run list --repo saridpol6-cpu/SARIDPOL-VISTA --limit 5
+gh run view <run-id> --repo saridpol6-cpu/SARIDPOL-VISTA
+```
+
+### 7.2 SBOM and license inventory
+
+Both files in `sbom/` are generated, never written by hand. Full procedure and
+limitations: `docs/license-report.md` section 3.1. Short form, with the package
+installed in the active environment:
+
+```bash
+pip install cyclonedx-bom pip-licenses
+cyclonedx-py environment --pyproject pyproject.toml --spec-version 1.6 \
+  --output-format JSON --output-file sbom/saridpol-vista.cdx.json
+pip-licenses --format=json --with-urls --with-license-file --with-notice-file \
+  > sbom/dependency-licenses.json
+```
+
+Regenerate them in the same commit as any dependency change.
+
+### 7.3 Pre-commit checks
+
+```bash
+git diff --check          # whitespace and conflict markers
+git status --short        # only intended files
+grep -rInE 'gho_|ghp_|sk-[A-Za-z0-9]{10,}' --include='*.md' --include='*.py' .
+```
+
+The last command is a fast secret check. It never prints a full secret: report
+the file and the kind of value only.
+
+## 8. Troubleshooting
 
 | Symptom | Cause | Fix |
 |---|---|---|

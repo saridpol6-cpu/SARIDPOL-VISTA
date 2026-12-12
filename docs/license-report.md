@@ -1,6 +1,8 @@
 # IP and Dependency License Report
 
-Version 1.0 — 2026-12-12T12:00:19+07:00 — PHASE 1 audit.
+Version 1.1 — 2026-12-12T13:59:56+07:00 — PHASE 2 cleanup R01: SBOM and
+installed-version audit. Version 1.0 (2026-12-12T12:00:19+07:00) was the
+PHASE 1 planning audit.
 
 ## 1. Originality statement
 
@@ -33,40 +35,79 @@ this project. They do not refer to another product.
 
 ## 3. Dependency license audit
 
-Direct dependencies (planned, not installed for PHASE 1):
+Direct dependencies, installed versions and license identifiers. The version
+ranges stay in `requirements.txt` and `pyproject.toml`; the versions below are
+the ones actually installed when the SBOM was generated. The license column is
+the identifier that `pip-licenses` read from each package's own metadata, so a
+package that declares a compound expression shows as it declares it.
 
-| Package | Version range | License | Category | Risk |
+| Package | Installed | License (metadata) | Category | Risk |
 |---|---|---|---|---|
-| NumPy | >=1.26,<3 | BSD-3-Clause | permissive | low |
-| Pandas | >=2.1,<3 | BSD-3-Clause | permissive | low |
-| PyYAML | >=6.0,<7 | MIT | permissive | low |
-| pytest | >=8.0,<9 | MIT | dev only | low |
-| pytest-cov | >=5.0,<7 | MIT | dev only | low |
-| psutil | >=5.9,<7 | BSD-3-Clause | dev only | low |
-| FastAPI | >=0.110,<1 | MIT | optional, PHASE 5 | low |
-| Uvicorn | >=0.29,<1 | BSD-3-Clause | optional, PHASE 5 | low |
-| MetaTrader5 | >=5.0.45 | proprietary vendor EULA | optional, PHASE 6 | medium |
+| NumPy | 2.4.6 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | runtime | low |
+| Pandas | 2.3.3 | BSD-3-Clause (reported as `BSD License`) | runtime | low |
+| PyYAML | 6.0.4 | MIT | runtime | low |
+| pytest | 8.4.2 | MIT | dev only | low |
+| pytest-cov | 6.3.0 | MIT | dev only | low |
+| coverage | 7.18.0 | Apache-2.0 | dev only, via pytest-cov | low |
+| psutil | 6.1.1 | BSD-3-Clause (reported as `BSD License`) | dev only | low |
+| python-dateutil | 4.0.0 | BSD-3-Clause | runtime, via Pandas | low |
+| pytz | 2026.6 | MIT | runtime, via Pandas | low |
+| tzdata | 2026.6 | Apache-2.0 | runtime, via Pandas on Windows | low |
+| six | 1.17.0 | MIT | runtime, via python-dateutil | low |
+| cyclonedx-bom | 9.0.2 | Apache-2.0 | audit tool | low |
+| pip-licenses | 5.5.5 | MIT | audit tool | low |
+
+FastAPI, Uvicorn and MetaTrader5 are still optional and not installed, so they
+are not part of the SBOM.
 
 Notes:
-- Pandas depends on NumPy, pytz and python-dateutil (all permissive).
-- NumPy optionally pulls in BLAS/LAPACK (BSD-style licenses).
-- No copyleft (GPL/AGPL/LGPL) dependency is planned. A new copyleft dependency
-  needs written owner approval.
+- Pandas depends on NumPy, pytz, python-dateutil and tzdata (all permissive).
+- NumPy may pull in BLAS/LAPACK (BSD-style licenses).
+- No copyleft dependency is present in the runtime set. The audit and test
+toolchain contains one weak-copyleft package, `fqdn` 1.6.0 (MPL-2.0), which is
+pulled in by `jsonschema[format-nongpl]`, which `cyclonedx-python-lib` requests. It is used only while
+the SBOM is generated, is not imported by SARIDPOL VISTA and is not
+redistributed. MPL-2.0 is file-level copyleft and does not affect this
+project's proprietary license.
 - `MetaTrader5` is vendor software. It is not redistributed here. The user
-  installs it and accepts the vendor terms. Broker terms of service for
-  algorithmic trading must be checked before PHASE 6.
+installs it and accepts the vendor terms. Broker terms of service for
+algorithmic trading must be checked before PHASE 6.
 
-Transitive audit status: **not yet collected.** Procedure for PHASE 2:
+## 3.1 SBOM (generated 2026-12-12T13:58+07:00)
+
+| Item | Value |
+|---|---|
+| Format | CycloneDX 1.6, JSON |
+| File | `sbom/saridpol-vista.cdx.json` |
+| Tool | `cyclonedx-bom` 9.0.2 (`cyclonedx-py environment`) |
+| Root component | `saridpol-vista` 0.3.1 |
+| Components | 50 installed distributions plus the root component (51 entries) |
+| License inventory | `sbom/dependency-licenses.json`, `pip-licenses` 5.5.5 |
+
+Generation commands, run in an activated virtual environment with the project
+installed (`pip install -e .`):
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pip install pip-licenses
-pip-licenses --format=json --with-urls --with-license-file \
+pip install cyclonedx-bom pip-licenses
+cyclonedx-py environment --pyproject pyproject.toml \
+  --spec-version 1.6 --output-format JSON \
+  --output-file sbom/saridpol-vista.cdx.json
+pip-licenses --format=json --with-urls --with-license-file --with-notice-file \
   > sbom/dependency-licenses.json
 ```
 
-That file becomes the SBOM dependency inventory. It is regenerated when
-`requirements.txt` changes.
+Regenerate both files when `requirements.txt` or `pyproject.toml` changes, and
+record the new date here.
+
+Limitations of this SBOM:
+- It describes the tested development environment, so it includes the test,
+packaging and audit tools. Those are not runtime dependencies.
+- The root component has no license field, because the project license is
+proprietary and is not an SPDX identifier. `LICENSE` and `NOTICE` are the
+source of truth for it.
+- License text files are included in `dependency-licenses.json` when a package
+ships one. Packages that declare no license appear with the identifier their
+metadata shows; none were guessed.
 
 ## 4. Data source audit
 
@@ -101,11 +142,12 @@ not transfer rights.
 
 | # | Action | Owner | Phase |
 |---|---|---|---|
-| 1 | Generate `sbom/dependency-licenses.json` | dev | 2 |
+| 1 | Generate `sbom/dependency-licenses.json` | dev | Done 2026-12-12 |
 | 2 | Confirm broker terms for algorithmic trading | owner | 5 |
 | 3 | Confirm data provider terms for backtest use | owner | 2 |
 | 4 | Review MetaTrader5 EULA obligations | owner | 6 |
 | 5 | Decide the final LICENSE (proprietary vs open) | owner | before any public use |
+| 6 | Regenerate the SBOM when dependencies change | dev | every dependency change |
 
 ## 8. Conclusion
 
