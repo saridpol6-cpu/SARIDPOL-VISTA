@@ -69,7 +69,9 @@ and the executor. A mode switch changes wiring, never engine logic.
 
 | Layer / Scope | Current Status | Notes |
 |---|---|---|
-| Core Domain (`core/` — Engines 01–05, Indicator Core, models) | **Implemented (PHASE 2, `0.3.1`)** | Pure deterministic Python, 95% coverage; imports no Data/Config/Execution/MT5 |
-| Data, Store, Config, CLI (`data/`, `store/`, `config/`, `__main__.py`) | **Implemented (PHASE 2, `0.3.1`)** | Closed-bar `BarStore`, YAML `SymbolSpec`, strict config loader, live mode blocked |
-| Strategy, Risk, Persistence (`E06`–`E08`, `SetupOrchestrator`, SQLite) | **Designed (R06) — NOT IMPLEMENTED** | Specifications in `docs/phase-3-preimplementation-design-r06.md`; PHASE 3 not started |
-| Execution, Backtest, API/Presentation, MT5 Adapter | **Planned (PHASE 4–6) — NOT IMPLEMENTED** | No backtest, dashboard, paper trading, broker adapter, or live trading exists |
+| Core Domain (`core/` — Engines 01–07, Indicator Core, models) | **Implemented (PHASE 2–3, R08)** | Pure deterministic Python; imports no Data/Config/Execution/MT5 (`test_architecture.py` passes) |
+| Data, Store, Config, CLI (`data/`, `store/`, `config/`, `__main__.py`) | **Implemented (PHASE 2–3, R08)** | Closed-bar `BarStore`, YAML `SymbolSpec` with cost/precision metadata, strict config loader, live mode blocked |
+| Strategy, Risk, Persistence (`pipeline.py`, `E08`, SQLite) | **Implemented (R08 vertical slice)** | `E08` 12 risk gates, WAL/FULL SQLite `OrderIntent` & reservations, restart reconciliation |
+| Execution (`ExecutionPort`, `FakeBroker`) | **Implemented (test-only, R08)** | Deterministic test double only; no real/demo broker adapter in Python |
+| MT5 EA Prototype (`mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}`) | **Compiled prototype (Strategy Tester NOT RUN)** | MetaEditor64 `5.0.0.6380` (`0 errors, 1 warning`); non-executing; Python↔MT5 bridge NOT implemented |
+| Backtest, API/Presentation, Live MT5 Adapter | **Planned (PHASE 4–6) — NOT IMPLEMENTED** | No backtest engine, dashboard, continuous paper runner, or live trading exists |

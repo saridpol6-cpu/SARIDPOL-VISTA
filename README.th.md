@@ -10,7 +10,8 @@
 
 ## 1. ภาพรวมโครงการ (Project Overview)
 
-**SARIDPOL VISTA** คือระบบวิเคราะห์และวางแผนการเทรดเชิงปริมาณ (Quantitative Trading Intelligence) ที่มี **เป้าหมายผลิตภัณฑ์สุดท้ายคือ MetaTrader 5 Expert Advisor (`.mq5` / `.ex5`)** ที่คอมไพล์ด้วย MetaEditor จริง และสามารถส่งคำสั่งซื้อขาย ปรับแก้ และปิดสถานะผ่าน MT5 ได้จริงภายใต้การควบคุมความเสี่ยงและการอนุญาตโดยชัดแจ้งจากเจ้าของโครงการ (สถานะปัจจุบัน `0.3.1` ยังไม่มีไฟล์ `.mq5`/`.ex5`) โดยระบบจะวิเคราะห์บริบทตลาดให้ครบถ้วนก่อนสร้าง Setup เสมอ
+**SARIDPOL VISTA** คือระบบวิเคราะห์และวางแผนการเทรดเชิงปริมาณ (Quantitative Trading Intelligence) ที่มี **เป้าหมายผลิตภัณฑ์สุดท้ายคือ MetaTrader 5 Expert Advisor (`.mq5` / `.ex5`)** ที่คอมไพล์ด้วย MetaEditor จริง และสามารถส่งคำสั่งซื้อขาย ปรับแก้ และปิดสถานะผ่าน MT5 ได้จริงภายใต้การควบคุมความเสี่ยงและการอนุญาตโดยชัดแจ้งจากเจ้าของโครงการ (R08 ส่งมอบต้นแบบที่คอมไพล์แล้วใน `mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}`
+แบบไม่ส่งคำสั่งซื้อขาย; ยังไม่ได้รัน MT5 Strategy Tester) โดยระบบจะวิเคราะห์บริบทตลาดให้ครบถ้วนก่อนสร้าง Setup เสมอ
 
 หลักการตัดสินใจหลัก:
 
@@ -35,16 +36,16 @@
 | Branch หลัก | `main` |
 | โค้ดที่ใช้งานได้จริง | Engines 01-08, `SymbolSpec` metadata, SQLite `OrderIntent` store, `ExecutionPort`/`FakeBroker`, `vista` CLI, `mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}` |
 | Live trading | **ปิดและบล็อกเป็นค่าเริ่มต้น (`allow_live: false`, `InpEnableExecution = false`) ไม่มีการส่งออเดอร์จริง/Demo** |
-| Commit ล่าสุดบน `main` (ก่อน R08) | `9460f13385cb390071420440b1ee4b656153f44f` (เอกสาร R07.1; Commit หนึ่งไม่สามารถฝัง SHA ของตัวเองไว้ข้างในได้) |
-| Clean-clone Test ล่าสุด | `c47cd1def69a5469a4534426d72fb8ca81b9531e` — **PASS** เมื่อ `2026-12-12T16:17+07:00` (150 tests, 91% cov); ผลทดสอบ R08 ในเครื่อง: **`170 passed in 2.82s` (86% cov ครบ 8 layers)** |
-| GitHub Actions CI ล่าสุดที่ยืนยันแล้ว (ก่อน R08) | `.github/workflows/ci.yml`, Python 3.11: run `48974926697` **`success`** บน `9460f13` (เอกสาร R07.1) |
+| Commit ล่าสุดบน `main` (ยืนยัน R08) | `d495613ac2eb1ad6e8868565e5f65a8cdb10fe48` (R08 vertical slice + ต้นแบบ MT5 EA ที่คอมไพล์แล้ว) |
+| ผลทดสอบในเครื่องล่าสุด | Clean clone `c47cd1d` (`150 passed`, 91% cov, `2026-12-12T16:17+07:00`); R08.1 local run (`170 passed in 3.02s`, 86% cov ครบ 8 layers) |
+| GitHub Actions CI ล่าสุดที่ยืนยันแล้ว (R08) | `.github/workflows/ci.yml`, Python 3.11: run `48976974223` **`success`** บน `d495613` |
 | การตัดสินใจของเจ้าของโครงการ | **`DEC-01`–`DEC-04`: อนุมัติแล้ว (Option A, R08)**; `DEC-05` (branch protection) และ `DEC-06` (`R-12`/`R-20`) ยังรอเจ้าของโครงการ |
-| เอกสารส่งมอบและ MT5 Build | `docs/handover-r08.md`, `mt5/README.md` (MetaEditor64 `5.0.0.6380`, `0 errors, 1 warning`) |
+| เอกสารส่งมอบและ MT5 Build | `docs/handover-r08.md`, `docs/handover-r08-1.md`, `mt5/README.md` (MetaEditor64 `5.0.0.6380`, `0 errors, 1 warning`) |
 | SBOM และ License Inventory | CycloneDX 1.6 JSON (`sbom/saridpol-vista.cdx.json`) และ License Inventory ที่ Sanitize แล้ว (`sbom/dependency-licenses.json` ผ่าน `scripts/sanitize_sbom.py`) |
-| Branch Protection บน `main` | ยังไม่ได้ตั้งค่า (`HTTP 404: Branch not protected`, `rulesets: []`) — มีคำแนะนำใน `CHANGELOG.md` และ `DEC-05` รอการตัดสินใจจากเจ้าของโครงการ |
-| อัปเดตล่าสุด | 2026-12-12T19:56:50+07:00 (Asia/Bangkok) |
+| Branch Protection บน `main` | ยังไม่ได้ตั้งค่า (`HTTP 404: Branch not protected`, `rulesets: []` ณ `2026-12-12`) — มีคำแนะนำใน `CHANGELOG.md` และ `DEC-05` รอการตัดสินใจจากเจ้าของโครงการ |
+| อัปเดตล่าสุด | 2026-12-12T20:38:51+07:00 (Asia/Bangkok) |
 
-> ขณะนี้มีเฉพาะ **Engines 01-05** พร้อมชุดทดสอบจริง ส่วน **Engines 06-08**, `SetupOrchestrator`, SQLite persistence, Backtest Engine, Dashboard และ Broker Adapter **ยังไม่ถูกพัฒนา** เอกสารนี้รายงานเฉพาะพฤติกรรมที่มีการทดสอบยืนยันแล้วเท่านั้น
+> ปัจจุบัน **Engines 01-08**, SQLite `OrderIntent` persistence, `ExecutionPort`/`FakeBroker` และต้นแบบ MT5 EA (`mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}`) พัฒนาและผ่านการทดสอบบนข้อมูลสังเคราะห์แล้ว ส่วน **Python-to-MQL5 bridge**, Backtest Engine, Dashboard, **MT5 Strategy Tester** และการส่งคำสั่งซื้อขายจริง/Demo **ยังไม่ได้พัฒนาหรือยังไม่ได้รัน** เอกสารนี้รายงานเฉพาะข้อเท็จจริงที่ตรวจสอบแล้วเท่านั้น
 
 ## 3. ฟีเจอร์ที่พัฒนาและทดสอบแล้ว (Implemented Features)
 
@@ -100,13 +101,21 @@
 - แผนพัฒนาตามเฟส: `docs/roadmap.md`
 - ทะเบียนความเสี่ยง: `docs/risk-register.md`
 
-ส่วนที่ **ยังไม่ได้พัฒนา** (วางแผนในเฟสถัดไป — มีเฉพาะเอกสารออกแบบ R06 สำหรับ PHASE 3):
+พัฒนาแล้วใน R08 (PHASE 3 vertical slice + ต้นแบบ MT5 EA):
 
-- Entry Intelligence (Engine 06), Objective & Trade Management (Engine 07)
-- Portfolio Risk Supervisor (Engine 08) และ SQLite Persistence
-- Backtest Engine และ Metrics
-- Dashboard และ Paper Trading
-- MT5 Broker Adapter
+- **Engine 06 — Entry Intelligence** (`src/saridpol_vista/core/engines/entry.py`): ครบทั้ง 9 pure deterministic trigger predicates (Mode A / Mode B) พร้อมค่า parameter เบื้องต้นแบบ `PROPOSAL`
+- **Engine 07 — Objective & Trade Management** (`src/saridpol_vista/core/engines/objective.py`): `plan()` (ลำดับความสำคัญต้นทุนแบบไม่นับซ้ำตาม `DEC-03`, `net_rr`) และ `manage()` (stop-first tie-break, ปัดเศษตาม `volume_step`, monotonic stop guard)
+- **Engine 08 — Portfolio Risk Supervisor** (`src/saridpol_vista/risk/supervisor.py`): `PortfolioState` แบบ fail-closed และ Risk Gates ทั้ง 12 ด่านตามลำดับ `docs/state-machines.md` §4
+- **SQLite Persistence & Test Execution:** `sqlite_store.py` (persist-before-submit, idempotency, restart reconciliation), `ExecutionPort` / `FakeBroker` (ใช้สำหรับทดสอบเท่านั้น), `pipeline.py` และ `scripts/run_vertical_slice_demo.py`
+- **ต้นแบบ MT5 EA** (`mt5/Experts/SARIDPOL_VISTA_R08.mq5`, คอมไพล์เป็น `.ex5` ด้วย MetaEditor64 `5.0.0.6380`, `0 errors, 1 warning`): resolve alias จาก `BTCUSD` (เช่น `BTCUSDm`), ใช้เฉพาะแท่ง M5 ที่ปิดแล้ว, ตรวจ spread/freshness/volume/stops-freeze, ค่าเริ่มต้นปลอดภัย `VISTA_MODE_SIGNAL_ONLY` / `InpEnableExecution = false` (**ยังไม่ได้รัน MT5 Strategy Tester**)
+
+ส่วนที่ **ยังไม่ได้พัฒนา / ยังไม่ได้รัน** (วางแผนในเฟส/ไมล์สโตนถัดไป):
+
+- Python-to-MQL5 bridge (เชื่อม Python Engines 01–08 / SQLite เข้ากับ EA)
+- รายงาน MT5 Strategy Tester และ Demo Forward Test (Milestones C–D)
+- Backtest Engine, Walk-forward, Monte Carlo และ Metrics (PHASE 4)
+- Dashboard และ Paper Trading Runner (PHASE 5)
+- Live MT5 Execution Gate (PHASE 6 / Milestone E; ต้องรอ `DEC-06` และการอนุมัติโดยชัดแจ้ง)
 
 ## 4. ภาพรวมสถาปัตยกรรม (Architecture Overview)
 
@@ -118,9 +127,9 @@ Engine 02  Market Value
 Engine 03  Structural Intelligence
 Engine 04  Location Intelligence
 Engine 05  Candle & Momentum Intelligence
-Engine 06  Entry Intelligence (Mode A Proactive / Mode B Confirmed)  [PHASE 3 - ออกแบบแล้วใน R06]
-Engine 07  Objective & Trade Management                              [PHASE 3 - ออกแบบแล้วใน R06]
-Engine 08  Portfolio Risk Supervisor (อำนาจสูงสุดในการอนุมัติ/ปฏิเสธ) [PHASE 3 - ออกแบบแล้วใน R06]
+Engine 06  Entry Intelligence (Mode A Proactive / Mode B Confirmed)  [R08: 9 triggers]
+Engine 07  Objective & Trade Management                              [R08: plan/manage]
+Engine 08  Portfolio Risk Supervisor (อำนาจสูงสุดในการอนุมัติ/ปฏิเสธ) [R08: 12 risk gates]
 ```
 
 ลำดับชั้น: Core Domain -> Data Layer -> Strategy Layer -> Risk Layer -> Execution Layer -> Persistence Layer -> API Layer -> Presentation Layer
@@ -146,12 +155,14 @@ SARIDPOL-VISTA/
 ├── docs/                  เอกสารข้อกำหนด แผนงาน และรายงาน Audit (R05/R06/R07)
 │   └── architecture/      แผนภาพสถาปัตยกรรม
 ├── configs/               ไฟล์ค่าเริ่มต้นและข้อมูลสัญลักษณ์อ้างอิง
-├── src/saridpol_vista/    core/ (models, engines, indicators), data/, config/, store/
-├── tests/                 ชุดทดสอบ unit + regression สำหรับ Layer ที่พัฒนาแล้ว
+├── mt5/                   ต้นแบบ MT5 EA (.mq5) และไฟล์คอมไพล์ (.ex5) (ยังไม่ได้รัน Strategy Tester)
+│   └── Experts/           SARIDPOL_VISTA_R08.mq5 และ SARIDPOL_VISTA_R08.ex5
+├── src/saridpol_vista/    core/ (E01–E07, indicators), data/, config/, store/, strategy/, risk/, execution/, persistence/
+├── tests/                 ชุดทดสอบ unit, architecture isolation, integration (vertical slice) และ supply-chain
 ├── sbom/                  ไฟล์ SBOM และ License Inventory
 ├── benchmarks/            โครงร่าง Benchmark (ยังไม่เริ่มรัน)
 ├── research/              บันทึกงานวิจัยและขั้นตอนเตรียมข้อมูล
-├── scripts/               สคริปต์ติดตั้งและ Sanitize SBOM
+├── scripts/               สคริปต์ติดตั้ง, Sanitize SBOM และเดโม (`run_vertical_slice_demo.py`)
 └── .github/workflows/     เวิร์กโฟลว์ CI (ci.yml, Python 3.11)
 ```
 
@@ -161,7 +172,7 @@ SARIDPOL-VISTA/
 |---|---|---|
 | ภาษาโปรแกรม | Python 3.11 | บังคับใช้ |
 | การคำนวณเชิงตัวเลข | NumPy, Pandas | ประกาศใน manifest (ใช้งานจริงใน PHASE 4+) |
-| ฐานข้อมูล | SQLite | ออกแบบ Schema แล้วใน R06 (พัฒนาใน PHASE 3) |
+| ฐานข้อมูล | SQLite | พัฒนาใน R08 (`sqlite_store.py`: `order_intents`, `risk_reservations`, `audit_log`, `processed_events`) |
 | การทดสอบ | pytest, pytest-cov | ใช้งานอยู่ |
 | การตั้งค่า | PyYAML | ใช้งานอยู่ |
 | API / Web | FastAPI, Lightweight web chart | ทางเลือก, PHASE 5 |
@@ -191,7 +202,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-PHASE 2 มี Engines 01-05 ในรูปแบบ Python library และเครื่องมือ CLI `vista` (`--version`, `--check-config`) ดูวิธีใช้งานในหัวข้อที่ 10
+PHASE 3 (R08 vertical slice) มี Engines 01-08 ในรูปแบบ Python library, `scripts/run_vertical_slice_demo.py` และเครื่องมือ CLI `vista` (`--version`, `--check-config`) ดูวิธีใช้งานในหัวข้อที่ 10
 
 ## 9. การตั้งค่าสภาพแวดล้อม (Environment Configuration)
 
@@ -219,29 +230,30 @@ vista --check-config configs/default.yaml
 การเรียกใช้ Engines ใน Python (ระดับ Library):
 
 ```python
-from saridpol_vista.core.engines import candle, value, structure, regime, location
+from saridpol_vista.core.engines import candle, value, structure, regime, location, entry, objective
 from saridpol_vista.config import load_config
 ```
 
 ## 11. การทดสอบ (Test Instructions)
 
-แผนการทดสอบทั้งหมดอยู่ใน `docs/test-plan.md` ปัจจุบันพัฒนาและรันแล้วคือ **T01-T06** ร่วมกับชุดทดสอบ Config Loader, Indicators, Determinism, CLI, Supply Chain Hygiene และ Regression
+แผนการทดสอบทั้งหมดอยู่ใน `docs/test-plan.md` ปัจจุบันพัฒนาและรันแล้วคือ **T01-T11** (Engines 01-08, `SymbolSpec`, architecture isolation, SQLite `OrderIntent`, idempotency, `FakeBroker`, restart reconciliation, CLI, determinism และ supply-chain hygiene)
 
 ```bash
 pytest -q
-pytest -q --cov=src/saridpol_vista/core --cov-report=term-missing
+pytest -q --cov=saridpol_vista --cov-report=term-missing
+python scripts/run_vertical_slice_demo.py
 ```
 
-ผล Clean-clone Test จริงเมื่อ `2026-12-12T16:17+07:00` (Windows, Python 3.11.9, Clean clone ที่ Commit `c47cd1d`):
+ผลทดสอบในเครื่องรอบ R08.1 เมื่อ `2026-12-12` (Windows, Python 3.11.9, `.venv` บน `d495613`):
 
 ```text
-150 passed in 2.67s
-all layers coverage: 91% (1853 statements, 170 missed)
+170 passed in 3.02s
+all layers coverage: 86% (2863 statements, 396 missed)
 ```
 
-ผลตรวจสอบบน Working Tree ล่าสุดเมื่อ `2026-12-12T19:18:28+07:00` (ที่ `05b2346` ก่อนแก้ไขเอกสาร R07): `pytest` ผ่าน **`150 passed in 0.71s`**; `vista --version` และ `vista --check-config configs/default.yaml` คืน exit code `0`
+ผล GitHub Actions CI ของ R08 (run `48976974223` บน `d495613ac2eb1ad6e8868565e5f65a8cdb10fe48`): **`success`** (`37s`)
 
-**T07-T15 ยังไม่ได้รัน (NOT RUN)** เนื่องจาก Engines 06-08, SQLite persistence และ Backtest ยังไม่ได้พัฒนา ในโครงการนี้ไม่มีการประมาณค่าผลทดสอบเด็ดขาด
+**T12-T15** (PHASE 4 Backtest) และ **MT5 Strategy Tester / Demo Forward Test ยังไม่ได้รัน (NOT RUN)** ในโครงการนี้ไม่มีการประมาณค่าผลทดสอบเด็ดขาด
 
 ชุดทดสอบเดียวกันนี้รันบน GitHub Actions CI (`.github/workflows/ci.yml`) ทุกครั้งที่ Push ขึ้น `main` โดยผล CI จริงจะถูกบันทึกไว้ใน `CHANGELOG.md`
 
@@ -272,9 +284,9 @@ python benchmarks/run_profile.py --profile LOW   # PHASE 4+
 
 ## 14. ข้อจำกัดที่ทราบ (Known Limitations)
 
-- PHASE 2 พัฒนาเสร็จถึง Engine 05 เท่านั้น **ยังไม่มี Engines 06-08** จึงยังไม่สามารถสร้าง Trade Setup, คำสั่งซื้อขาย หรือการตัดสินใจด้าน Risk ได้
-- `BarStore` เก็บข้อมูลในหน่วยความจำเท่านั้น ระบบจัดเก็บถาวร SQLite อยู่ในขอบเขต PHASE 3 (ออกแบบไว้ใน `docs/phase-3-sqlite-design-r06.md`)
-- ค่าน้ำหนักและเกณฑ์ต่าง ๆ (`VAS`, Regime, Entry proposals) ยังเป็นข้อเสนอเบื้องต้น ต้องผ่านการทดสอบ Out-of-sample ใน PHASE 4 ก่อน
+- PHASE 3 กำลังดำเนินการ: Python Engines 01-08, SQLite `OrderIntent` persistence และ `FakeBroker` (สำหรับทดสอบเท่านั้น) ผ่านชุดทดสอบสังเคราะห์แล้ว **แต่ยังไม่มี Python-to-MQL5 bridge**
+- `mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}` เป็นต้นแบบที่คอมไพล์แล้วในโหมดไม่ส่งคำสั่ง (`VISTA_MODE_SIGNAL_ONLY`, `InpEnableExecution = false`); **ยังไม่ได้รัน MT5 Strategy Tester, การแนบกราฟ และ Demo Forward Test**
+- ค่าน้ำหนักและเกณฑ์ต่าง ๆ (`VAS`, Regime, Entry proposals) ยังเป็นข้อเสนอเบื้องต้น (`PROPOSAL`) ต้องผ่านการทดสอบ Out-of-sample ใน PHASE 4 ก่อน
 - เป้าหมายทรัพยากร (RAM ขณะว่าง <= 150 MB, ปกติ <= 350 MB, สูงสุด <= 500 MB, CPU <= 30% ของ 1 vCPU) เป็นเป้าหมายการออกแบบ ยังไม่มีผลวัดจริง
 - MetaTrader 5 รองรับเฉพาะ Windows ดังนั้นการเทรดจริง (PHASE 6) จึงจำกัดบน Windows
 - ขอบเขตงานวิจัยแรกมุ่งเน้นคู่ `BTCUSD` เป็นหลัก
@@ -324,6 +336,7 @@ python benchmarks/run_profile.py --profile LOW   # PHASE 4+
 | `docs/delivery-acceleration-plan-r07-1.md` | R07.1 แผนเร่งการส่งมอบ (Milestones A–E สู่ MT5 EA) |
 | `docs/handover-r07-1.md` | R07.1 เอกสารส่งมอบและ Implementation Increment ถัดไป |
 | `docs/handover-r08.md` | R08 เอกสารส่งมอบ (Python vertical slice + ต้นแบบ MT5 EA ที่คอมไพล์แล้ว) |
+| `docs/handover-r08-1.md` | R08.1 รายงานตรวจความสอดคล้องของเอกสารและความสมบูรณ์ของ Repository |
 | `mt5/README.md` | บันทึกการคอมไพล์ MT5 EA ด้วย MetaEditor64 และค่า SHA-256 |
 | `README.md` | หน้าแรกของโครงการฉบับภาษาอังกฤษ (English) |
 

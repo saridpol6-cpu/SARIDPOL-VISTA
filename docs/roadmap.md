@@ -70,7 +70,7 @@ Exit criteria — all met on 2026-12-12:
 
 ---
 
-## PHASE 3 — Entry & Risk (next)
+## PHASE 3 — Entry & Risk — **IN PROGRESS (R08 vertical slice delivered)**
 
 Scope: Engine 06 (Mode A and Mode B), Engine 07 (objective and trade
 management), Engine 08 (risk supervisor), Setup Orchestrator, SQLite
@@ -135,7 +135,7 @@ Exit criteria:
 |---|---|---|
 | 1 Specification | COMPLETE | high |
 | 2 Core intelligence | COMPLETE | high |
-| 3 Entry and risk | Next | — |
+| 3 Entry and risk | IN PROGRESS (R08) | medium |
 | 4 Backtest | Planned | — |
 | 5 Dashboard | Planned | — |
 | 6 MT5 live | Planned | — |

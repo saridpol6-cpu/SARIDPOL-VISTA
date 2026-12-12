@@ -14,8 +14,9 @@ SARIDPOL VISTA is an original, explainable, testable and resource-efficient
 quantitative trading system. Its **final deliverable** is a working,
 MetaEditor-compiled **MetaTrader 5 Expert Advisor (`.mq5` / `.ex5`)** capable
 of executing, modifying, and closing real trades through MT5 under risk
-safeguards and explicit owner authorization (current stage `0.3.1` has not
-built `.mq5`/`.ex5` yet). It analyses market context before it produces any
+safeguards and explicit owner authorization (R08 delivered the first compiled
+non-executing prototype `mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}`; MT5 Strategy
+Tester has not run yet). It analyses market context before it produces any
 trade setup.
 
 Core decision principles:
@@ -42,18 +43,21 @@ must carry a written reason, a timestamp and an audit trail.
 | Branch | `main` |
 | Executable code | Engines 01-08, `SymbolSpec` metadata, SQLite `OrderIntent` store, `ExecutionPort`/`FakeBroker`, `vista` CLI, `mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}` |
 | Live trading | **Disabled and blocked by default (`allow_live: false`, `InpEnableExecution = false`). No live/demo orders sent.** |
-| Latest repository HEAD (`main`, before R08) | `9460f13385cb390071420440b1ee4b656153f44f` (R07.1 docs alignment; a commit cannot embed its own SHA) |
-| Latest clean-clone tested commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` — **PASS** at `2026-12-12T16:17+07:00` (150 tests, 91% coverage); R08 local run passed `170 passed in 2.82s` (86% coverage across 8 layers) |
-| Latest verified CI run (before R08) | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48974926697` **`success`** on `9460f13` (R07.1 docs) |
+| Latest repository HEAD (`main`, verified R08) | `d495613ac2eb1ad6e8868565e5f65a8cdb10fe48` (R08 vertical slice + compiled MT5 EA prototype) |
+| Latest clean-clone & local test runs | Clean clone `c47cd1d` (`150 passed`, 91% cov, `2026-12-12T16:17+07:00`); R08.1 local run (`170 passed in 3.02s`, 86% cov across 8 layers) |
+| Latest verified CI run (R08) | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48976974223` **`success`** on `d495613` |
 | Owner decisions | **`DEC-01`–`DEC-04`: APPROVED (Option A, R08)**; `DEC-05` (branch protection) & `DEC-06` (`R-12`/`R-20`) remain unresolved |
-| Handover & MT5 build | `docs/handover-r08.md`, `mt5/README.md` (MetaEditor64 `5.0.0.6380`, `0 errors, 1 warning`) |
+| Handover & MT5 build | `docs/handover-r08.md`, `docs/handover-r08-1.md`, `mt5/README.md` (MetaEditor64 `5.0.0.6380`, `0 errors, 1 warning`) |
 | SBOM | CycloneDX 1.6 JSON, `sbom/saridpol-vista.cdx.json`; sanitized license inventory `sbom/dependency-licenses.json` (`scripts/sanitize_sbom.py`) |
-| Branch protection | Not configured (`HTTP 404: Branch not protected`, rulesets `[]`). Settings are recommended in `CHANGELOG.md` and `DEC-05`, awaiting owner action. |
-| Last updated | 2026-12-12T19:56:50+07:00 (Asia/Bangkok) |
+| Branch protection | Not configured (`HTTP 404: Branch not protected`, rulesets `[]` as of `2026-12-12`). Settings are recommended in `CHANGELOG.md` and `DEC-05`, awaiting owner action. |
+| Last updated | 2026-12-12T20:38:51+07:00 (Asia/Bangkok) |
 
-> Engines 01-05 exist and have tests. Engines 06-08, the backtest engine, the
-> dashboard and the broker adapter do not exist yet. This README describes only
-> behaviour that has a test.
+> Engines 01-08, SQLite `OrderIntent` persistence, `ExecutionPort`/`FakeBroker`,
+> and the compiled MT5 prototype (`mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}`)
+> exist and pass synthetic unit/integration tests. The Python-to-MQL5 bridge,
+> backtest engine, dashboard, MT5 Strategy Tester validation, and live/demo
+> broker execution are not yet implemented or run. This README describes only
+> verified behaviour.
 
 ## 3. Implemented Features
 
@@ -135,13 +139,35 @@ Delivered in PHASE 1 (documents only):
 - Development roadmap: `docs/roadmap.md`
 - Risk register: `docs/risk-register.md`
 
-Not implemented (planned in later phases):
+Implemented in R08 (PHASE 3 vertical slice + MT5 prototype):
 
-- Entry Intelligence (Engine 06), Objective & Trade Management (Engine 07)
-- Portfolio Risk Supervisor (Engine 08) and SQLite persistence
-- Backtest engine and metrics
-- Dashboard and paper trading
-- MT5 broker adapter
+- **Engine 06 Entry Intelligence** (`src/saridpol_vista/core/engines/entry.py`):
+  all 9 pure deterministic Mode A / Mode B trigger predicates with provisional
+  research config thresholds (`PROPOSAL`).
+- **Engine 07 Objective & Trade Management** (`src/saridpol_vista/core/engines/objective.py`):
+  `plan()` (DEC-03 no-double-counting cost precedence, `net_rr`) and `manage()`
+  (stop-first tie-break, `volume_step` rounding, monotonic stop guard).
+- **Engine 08 Portfolio Risk Supervisor** (`src/saridpol_vista/risk/supervisor.py`):
+  fail-closed `PortfolioState` and all 12 risk gates in exact
+  `docs/state-machines.md` §4 order.
+- **SQLite Persistence & Test Execution** (`src/saridpol_vista/persistence/sqlite_store.py`,
+  `src/saridpol_vista/execution/{ports,fake_broker}.py`,
+  `src/saridpol_vista/strategy/pipeline.py`): `OrderIntent` persist-before-submit,
+  idempotency, restart reconciliation, deterministic test-only `FakeBroker`, and
+  `scripts/run_vertical_slice_demo.py`.
+- **MT5 EA Prototype** (`mt5/Experts/SARIDPOL_VISTA_R08.mq5`, compiled to
+  `.ex5` with MetaEditor64 `5.0.0.6380`, `0 errors, 1 warning`): canonical
+  `BTCUSD` alias resolution (`BTCUSDm`, etc.), closed M5 bar gating, market/spread/volume
+  checks, safe `VISTA_MODE_SIGNAL_ONLY` / `InpEnableExecution = false` defaults.
+  **MT5 Strategy Tester / runtime attach: NOT RUN.**
+
+Not implemented / NOT RUN (planned in later milestones/phases):
+
+- Python-to-MQL5 bridge (connecting Python Engines 01–08 / SQLite to the EA)
+- MT5 Strategy Tester reports and Demo Forward Test (Milestones C–D)
+- Backtest engine, walk-forward, Monte Carlo, and metrics (PHASE 4)
+- Dashboard and continuous paper trading runner (PHASE 5)
+- Live MT5 execution gate (PHASE 6 / Milestone E; requires `DEC-06` and owner sign-off)
 
 ## 4. Architecture Overview
 
@@ -184,12 +210,14 @@ SARIDPOL-VISTA/
 ├── docs/                  Specifications and plans
 │   └── architecture/      Diagrams
 ├── configs/               Reference configuration files
-├── src/saridpol_vista/    core/ (models, engines, indicators), data/, config/, store/
-├── tests/                 unit + regression tests for the implemented layers
+├── mt5/                   MT5 EA prototype source & compiled .ex5 (Strategy Tester NOT RUN)
+│   └── Experts/           SARIDPOL_VISTA_R08.mq5 and SARIDPOL_VISTA_R08.ex5
+├── src/saridpol_vista/    core/ (E01–E07, indicators), data/, config/, store/, strategy/, risk/, execution/, persistence/
+├── tests/                 unit, architecture isolation, integration (vertical slice), and supply-chain tests
 ├── sbom/                  SBOM and dependency license inventory
 ├── benchmarks/            Benchmark harness (planned)
 ├── research/              Research notes and data procedures
-├── scripts/               Setup and maintenance scripts
+├── scripts/               Setup, SBOM sanitize, and synthetic vertical-slice demo (`run_vertical_slice_demo.py`)
 └── .github/workflows/     CI workflow (ci.yml, Python 3.11)
 ```
 
@@ -230,8 +258,9 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-PHASE 2 provides Engines 01-05 as Python libraries and the `vista` CLI
-(`--version`, `--check-config`). See Section 10 for run instructions.
+PHASE 3 (R08 vertical slice) provides Engines 01-08 as Python libraries,
+`scripts/run_vertical_slice_demo.py`, and the `vista` CLI (`--version`,
+`--check-config`). See Section 10 for run instructions.
 
 ## 9. Environment Configuration
 
@@ -258,35 +287,36 @@ vista --check-config configs/default.yaml
 `--check-config` validates the file and prints the resolved config hash. It
 exits with code `2` on a configuration error.
 
-Engines are libraries at this phase:
+Engines are libraries in Python (with `scripts/run_vertical_slice_demo.py` demonstrating the synthetic E01–E08 pipeline):
 
 ```python
-from saridpol_vista.core.engines import candle, value, structure, regime, location
+from saridpol_vista.core.engines import candle, value, structure, regime, location, entry, objective
 from saridpol_vista.config import load_config
 ```
 
 ## 11. Test Instructions
 
-The full plan is `docs/test-plan.md`. Implemented: tests T01-T06 plus
-config-loader, indicator, determinism, CLI and regression tests.
+The full plan is `docs/test-plan.md`. Implemented: tests T01-T11 (Engines 01-08,
+`SymbolSpec` cost precedence, architecture isolation, `OrderIntent` persistence,
+idempotency, `FakeBroker`, restart reconciliation, CLI, determinism, and supply-chain hygiene).
 
 ```bash
 pytest -q
-pytest -q --cov=src/saridpol_vista/core --cov-report=term-missing
+pytest -q --cov=saridpol_vista --cov-report=term-missing
+python scripts/run_vertical_slice_demo.py
 ```
 
-Real clean-clone result on 2026-12-12T16:17+07:00 (Windows, Python 3.11.9, clean clone at `c47cd1d`):
+Local R08.1 verification on `2026-12-12` (Windows, Python 3.11.9, `.venv` on `d495613`):
 
+```text
+170 passed in 3.02s
+all layers coverage: 86% (2863 statements, 396 missed)
 ```
-150 passed in 2.67s
-all layers coverage: 91% (1853 statements, 170 missed)
-```
 
-Local working-tree sanity check on `2026-12-12T19:18:28+07:00` (at `05b2346` before R07 doc edits):
-`pytest` -> `150 passed in 0.71s`; `vista --version` and `vista --check-config configs/default.yaml` exit `0`.
+R08 GitHub Actions CI run `48976974223` on `d495613ac2eb1ad6e8868565e5f65a8cdb10fe48`: **`success`** (`37s`).
 
-T07-T15 are **NOT RUN** because Engines 06-08 and the backtest do not exist
-yet. No test result in this project is estimated.
+T12-T15 (PHASE 4 backtest/validation) and **MT5 Strategy Tester / Demo Forward Test**
+are **NOT RUN**. No test result in this project is estimated.
 
 The same suite runs in CI (`.github/workflows/ci.yml`): install dependencies,
 install the package, `pytest` with coverage, then `vista --version` and
@@ -323,11 +353,14 @@ Read `docs/dev-environment.md` for details and for the fresh-clone test record.
 
 ## 14. Known Limitations
 
-- PHASE 2 is complete, but only through Engine 05. Engines 06-08 do not exist
-  yet, so no trade setup, no order and no risk decision can be produced.
-- The bar store is in memory only. SQLite persistence arrives in PHASE 3.
-- Formula weights (VAS, regime thresholds) are proposals. They need
-  out-of-sample validation in PHASE 4.
+- PHASE 3 is in progress: Python Engines 01–08, SQLite `OrderIntent`
+  persistence, and test-only `FakeBroker` pass synthetic tests, **but the
+  Python-to-MQL5 bridge is not yet implemented**.
+- `mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}` is a compiled non-executing
+  prototype (`VISTA_MODE_SIGNAL_ONLY`, `InpEnableExecution = false`); **MT5
+  Strategy Tester, chart attach, and Demo Forward Test have NOT RUN**.
+- Formula weights and Engine 06/07 thresholds (`VAS`, regime, entry triggers)
+  are provisional proposals (`PROPOSAL`). They need out-of-sample validation in PHASE 4.
 - Resource targets (idle RAM <= 150 MB, normal <= 350 MB, peak <= 500 MB, CPU
   <= 30% of one vCPU) are design targets. No measurement exists.
 - MT5 is Windows-only, so live execution is limited to Windows.
@@ -390,6 +423,7 @@ Read `docs/dev-environment.md` for details and for the fresh-clone test record.
 | `docs/delivery-acceleration-plan-r07-1.md` | R07.1 Delivery Acceleration Plan (Milestones A–E to MT5 EA) |
 | `docs/handover-r07-1.md` | R07.1 Handover & Next Coding Increment |
 | `docs/handover-r08.md` | R08 Handover (Python vertical slice + compiled MT5 EA prototype) |
+| `docs/handover-r08-1.md` | R08.1 Documentation consistency & repository integrity audit |
 | `mt5/README.md` | MT5 EA prototype build record, MetaEditor command & SHA-256 hashes |
 | `README.th.md` | Thai translation of project front page (`ภาษาไทย`) |
 

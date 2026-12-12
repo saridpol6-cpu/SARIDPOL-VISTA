@@ -8,6 +8,41 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-r08-1] - 2026-12-12T20:38:51+07:00
+
+R08.1 — Documentation Consistency & Repository Integrity Audit (docs-only).
+No Python runtime logic, risk rules, SQLite behaviour, `.mq5` source, `.ex5`
+binary, dependencies, or CI workflow semantics were changed.
+
+### Changed
+
+- `README.md`, `README.th.md`: reconciled current status, implemented feature
+  lists, directory trees, test instructions, and known limitations with R08
+  (`d495613`); explicitly preserved limitations (no Python-to-MQL5 bridge yet,
+  MT5 Strategy Tester / Demo Forward Test **NOT RUN**, `InpEnableExecution = false`).
+- `ARCHITECTURE.md`: updated §6 Layer Status table to reflect R08 Engines 06–08,
+  SQLite `OrderIntent` persistence, test-only `FakeBroker`, and compiled MT5
+  prototype (`Strategy Tester NOT RUN`).
+- `docs/roadmap.md`: updated PHASE 3 heading and Milestone summary table to
+  `IN PROGRESS (R08)`.
+
+### Added
+
+- `docs/handover-r08-1.md`: R08.1 integrity audit record, SHA-256 verification,
+  and pre-R09 status.
+
+### Verification (2026-12-12, Windows, Python 3.11.9)
+
+- R08 CI verified on `d495613ac2eb1ad6e8868565e5f65a8cdb10fe48`: run
+  `48976974223` (`success`, `37s`).
+- Artifact SHA-256 verified against `mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}`.
+- Local tests: `.\.venv\Scripts\python.exe -m pytest --cov=saridpol_vista --cov-report=term-missing`
+  -> **`170 passed in 3.02s`**, **86%** coverage (`2863` stmts, `396` missed);
+  `scripts\run_vertical_slice_demo.py`, `vista --version`, and
+  `vista --check-config configs\default.yaml` -> exit `0`.
+
+---
+
 ## [0.3.1-r08] - 2026-12-12T19:56:50+07:00
 
 R08 — First Executable Vertical Slice & Compiled MT5 EA Prototype.
