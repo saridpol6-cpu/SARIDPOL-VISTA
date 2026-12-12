@@ -29,21 +29,39 @@ must carry a written reason, a timestamp and an audit trail.
 
 | Item | Value |
 |---|---|
-| Version | `0.1.0` (specification build) |
-| Development phase | **PHASE 1 — Research & Specification (COMPLETE)** |
-| Next phase | PHASE 2 — Core Intelligence (not started) |
+| Version | `0.2.0` (PHASE 2, part 1) |
+| Development phase | **PHASE 2 — Core Intelligence (IN PROGRESS)** |
+| Next phase step | Engines 05, 02, 03, 01, 04 |
 | Branch | `main` |
-| Executable code | **None yet** |
+| Executable code | Data models, config loader, bar store, Indicator Core |
 | Live trading | **Not implemented. Not planned before PHASE 6.** |
-| Last updated | 2026-12-12T12:00:19+07:00 (Asia/Bangkok) |
+| Last updated | 2026-12-12T12:26:07+07:00 (Asia/Bangkok) |
 
-> This is a specification-only build. No engine, no broker adapter and no
-> dashboard exist yet. This README does not describe any behaviour that is not
-> implemented.
+> Engines 01-08 do not exist yet. Only the data layer, the configuration
+> loader and the Indicator Core are implemented. Every behaviour described
+> below has a test in `tests/unit/`.
 
 ## 3. Implemented Features
 
-Implemented and delivered in PHASE 1 (documents only):
+Implemented in PHASE 2 (part 1) with unit tests:
+
+- Shared errors: `ConfigError`, `DataIntegrityError` (`src/saridpol_vista/errors.py`).
+- Market data models: `Bar`, `Session`, `SymbolSpec` with strict OHLC and time
+  validation (`src/saridpol_vista/data/models.py`).
+- Bar sequence validation: duplicate, gap, ordering and mixed-series checks
+  (`src/saridpol_vista/data/validation.py`).
+- Symbol specification loader from YAML, no broker value in code
+  (`src/saridpol_vista/data/symbols.py`).
+- Closed-bar store with duplicate policy, gap guard and size limit
+  (`src/saridpol_vista/store/bar_store.py`).
+- Strict configuration loader: unknown key is an error, type and range checks,
+  cross-field checks, live mode blocked, SHA-256 config hash
+  (`src/saridpol_vista/config/loader.py`).
+- Indicator Core: ATR (Wilder), EMA (incremental), session VWAP, anchored
+  VWAP, VWAP slope, Heikin-Ashi with both seeds, momentum and persistence
+  (`src/saridpol_vista/core/indicators/`).
+
+Delivered in PHASE 1 (documents only):
 
 - Architecture specification: `docs/SARIDPOL_VISTA_SPEC_V1.md`
 - System component diagram: `docs/architecture/components.md`
@@ -60,7 +78,6 @@ Implemented and delivered in PHASE 1 (documents only):
 
 Not implemented (planned in later phases):
 
-- Heikin-Ashi calculator, VWAP / AVWAP
 - Market Regime, Market Value, Structure, Location engines
 - Entry, Objective, Trade Management engines
 - Portfolio Risk Supervisor
@@ -108,8 +125,8 @@ SARIDPOL-VISTA/
 ├── docs/                  Specifications and plans
 │   └── architecture/      Diagrams
 ├── configs/               Reference configuration files
-├── src/saridpol_vista/    Source code (empty in PHASE 1)
-├── tests/                 Automated tests (empty in PHASE 1)
+├── src/saridpol_vista/    core/, data/, config/, store/
+├── tests/                 unit tests for the implemented layers
 ├── benchmarks/            Benchmark harness (planned)
 ├── research/              Research notes and data procedures
 ├── scripts/               Setup and maintenance scripts
@@ -165,22 +182,35 @@ issues, chat or commits. Variable names are listed in `.env.example`.
 
 ## 10. Run Instructions
 
-Not available. There is no entry point in PHASE 1. Planned entry point:
+No command-line entry point exists yet: engines arrive later in PHASE 2. The
+implemented layers are libraries:
 
-```bash
-python -m saridpol_vista --help        # PHASE 2+
+```python
+from saridpol_vista.config import load_config, config_hash
+from saridpol_vista.data import Bar
+from saridpol_vista.store import BarStore
 ```
 
 ## 11. Test Instructions
 
-The test suite is defined in `docs/test-plan.md`. It has no implementation yet.
+The full plan is `docs/test-plan.md`. Implemented now: tests T01-T03, plus
+config-loader and indicator tests.
 
 ```bash
-pytest -q                 # currently collects 0 tests
+pytest -q
+pytest -q --cov=src/saridpol_vista/core --cov-report=term-missing
 ```
 
-PHASE 1 test result: **NOT RUN — no test code exists in this phase.** Every
-future report must state real results only.
+Real result on 2026-12-12T12:26:07+07:00 (Windows, Python 3.11.9):
+
+```
+41 passed in 0.97s
+core/ coverage: 94.7% (322/340 statements)
+all layers coverage: 85%
+```
+
+T04-T15 are **NOT RUN** because those engines do not exist yet. No test result
+in this project is estimated.
 
 ## 12. Benchmark Instructions
 
@@ -211,15 +241,19 @@ Read `docs/dev-environment.md` for details and for the fresh-clone test record.
 
 ## 14. Known Limitations
 
-- PHASE 1 delivers documents only. Nothing executes.
+- PHASE 2 is not complete. Engines 01-08 do not exist yet, so no trade setup
+  can be produced.
+- The bar store is in memory only. SQLite persistence arrives in PHASE 3.
 - Formula weights (VAS, regime thresholds) are proposals. They need
   out-of-sample validation in PHASE 4.
 - Resource targets (idle RAM <= 150 MB, normal <= 350 MB, peak <= 500 MB, CPU
   <= 30% of one vCPU) are design targets. No measurement exists.
 - MT5 is Windows-only, so live execution is limited to Windows.
 - BTCUSD only for the first research scope.
-- Fresh-clone portability is **not yet verified**. Record it after the first
-  install test in PHASE 2.
+- Fresh-clone portability is verified per push and recorded in
+  `docs/dev-environment.md`.
+- Heikin-Ashi values are features, never fill prices. A static source check for
+  that rule is still missing (see `docs/test-plan.md`, T02).
 
 ## 15. Security Notes
 

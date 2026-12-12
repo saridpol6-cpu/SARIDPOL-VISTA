@@ -28,20 +28,20 @@ Exit criteria: documents reviewed by the owner; repository committed and pushed.
 
 ---
 
-## PHASE 2 — Core Intelligence (next)
+## PHASE 2 — Core Intelligence — **IN PROGRESS (part 1 done 2026-12-12)**
 
 Scope, in order:
 
-1. Package skeleton `src/saridpol_vista/` with layers: `core/`, `data/`,
+1. [DONE] Package skeleton `src/saridpol_vista/` with layers: `core/`, `data/`,
    `config/`, `store/`.
-2. Config loader with strict validation and config hash.
-3. `Bar` validation and bar store (closed bars only).
-4. Indicator Core: ATR, EMA (incremental), VWAP, AVWAP, HA.
-5. Engine 05 Candle & Momentum.
-6. Engine 02 Market Value (VAS).
-7. Engine 03 Structural Intelligence (state machine).
-8. Engine 01 Market Regime.
-9. Engine 04 Location Intelligence.
+2. [DONE] Config loader with strict validation and config hash.
+3. [DONE] `Bar` validation and bar store (closed bars only).
+4. [DONE] Indicator Core: ATR, EMA (incremental), VWAP, AVWAP, HA.
+5. [NEXT] Engine 05 Candle & Momentum.
+6. [NEXT] Engine 02 Market Value (VAS).
+7. [NEXT] Engine 03 Structural Intelligence (state machine).
+8. [NEXT] Engine 01 Market Regime.
+9. [NEXT] Engine 04 Location Intelligence.
 
 Exit criteria:
 
@@ -117,7 +117,7 @@ Exit criteria:
 | Phase | Status | Confidence |
 |---|---|---|
 | 1 Specification | COMPLETE | high |
-| 2 Core intelligence | Next | — |
+| 2 Core intelligence | IN PROGRESS (items 1-4 of 9) | high |
 | 3 Entry and risk | Planned | — |
 | 4 Backtest | Planned | — |
 | 5 Dashboard | Planned | — |

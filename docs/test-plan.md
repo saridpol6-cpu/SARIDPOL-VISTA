@@ -1,8 +1,8 @@
 # Functional Test Plan
 
-Version 1.0 — 2026-12-12T12:00:19+07:00 — PHASE 1 plan. **No test code exists.**
-Nothing in this document has been executed. Every PHASE 1 report must say
-`NOT RUN`.
+Version 1.1 — 2026-12-12T12:26:07+07:00. Plan from PHASE 1; T01-T03 are now
+implemented and were executed. Cases T04-T15 are **NOT RUN** because those
+engines do not exist yet.
 
 ## 1. Test levels
 
@@ -142,9 +142,9 @@ pytest -q --cov=src/saridpol_vista --cov-report=term-missing
 
 | Category | Cases designed | Implemented | Run | Result |
 |---|---|---|---|---|
-| T01 | 5 | 0 | 0 | NOT RUN |
-| T02 | 5 | 0 | 0 | NOT RUN |
-| T03 | 5 | 0 | 0 | NOT RUN |
+| T01 | 5 | 5 | 5 | PASS (duplicate, gap, bad OHLC, order, available_time) |
+| T02 | 6 | 5 | 5 | PASS (static fill-price rule not implemented) |
+| T03 | 5 | 7 | 7 | PASS (plus slope and out-of-session cases) |
 | T04 | 5 | 0 | 0 | NOT RUN |
 | T05 | 6 | 0 | 0 | NOT RUN |
 | T06 | 5 | 0 | 0 | NOT RUN |
@@ -158,4 +158,11 @@ pytest -q --cov=src/saridpol_vista --cov-report=term-missing
 | T14 | 3 | 0 | 0 | NOT RUN |
 | T15 | 3 | 0 | 0 | NOT RUN |
 
-Total designed: 71. Implemented: 0.
+Total designed: 71. Implemented: 17 cases in 41 test functions.
+
+Supporting tests outside T01-T15: 9 config-loader tests (strict keys, types,
+ranges, paths, live-mode block, config hash, symbol spec) and 4 indicator
+basics (EMA, ATR, clamp).
+
+Last real run: 2026-12-12T12:26:07+07:00, Windows, Python 3.11.9 —
+`41 passed in 0.97s`; `core/` line coverage 94.7% (322/340), all layers 85%.

@@ -8,6 +8,83 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.2.0] - 2026-12-12T12:26:07+07:00
+
+PHASE 2, part 1 — core data, strict configuration and the Indicator Core.
+No engine is implemented yet.
+
+### Added
+
+- `src/saridpol_vista/errors.py` — `SaridpolError`, `ConfigError`,
+  `DataIntegrityError` (error contract from `docs/engine-interfaces.md`).
+- `src/saridpol_vista/timeutil.py` — `resolve_timezone` with a fixed +07:00
+  fallback for Asia/Bangkok, so results do not depend on a tz database.
+- `src/saridpol_vista/data/models.py` — frozen `Bar`, `Session` and
+  `SymbolSpec`; `Bar` rejects bad OHLC, non-aware times and
+  `available_time < close_time`.
+- `src/saridpol_vista/data/validation.py` — `check_sequence` (duplicate, gap,
+  ordering, mixed series) and closed-bar guard.
+- `src/saridpol_vista/data/symbols.py` — symbol specification loader (YAML,
+  unknown key is an error, no broker value in code).
+- `src/saridpol_vista/store/bar_store.py` — `BarStore`: closed bars only,
+  duplicate policy `error`/`drop`, gap guard, size limit, `window()`.
+- `src/saridpol_vista/config/schema.py` — field tables from
+  `docs/config-schema.md`; frozen section classes are built from them.
+- `src/saridpol_vista/config/loader.py` — `load_config`, `parse_config`,
+  `config_hash`: unknown keys, types, ranges, cross-field checks, relative
+  paths only, live mode blocked, SHA-256 of the resolved configuration.
+- `src/saridpol_vista/core/types.py` — `BarLike`/`SessionLike` protocols and
+  `EPS`, so the core domain does not import the data layer.
+- `src/saridpol_vista/core/indicators/` — `EMA`, `ATR` (Wilder), `SessionVWAP`
+  (session/day/no reset, zero-volume bars skipped), `anchored_vwap`,
+  `vwap_slope_atr`, `HeikinAshi` with both seeds, momentum and persistence.
+- `tests/conftest.py`, `tests/unit/` — 41 tests: T01 data integrity, T02
+  Heikin-Ashi, T03 VWAP/AVWAP, config loader, EMA/ATR.
+
+### Changed
+
+- Package version `0.1.0` -> `0.2.0`; `__phase__` now reports PHASE 2.
+- `pyproject.toml`: pytest `pythonpath = ["src"]`, coverage settings.
+- `README.md`: real status, implemented list, real test result, limitations.
+- `docs/roadmap.md`: PHASE 2 marked IN PROGRESS, items 1-4 done.
+- `docs/test-plan.md`: status table updated with the executed T01-T03.
+- `tests/README.md`: describes the current suite instead of an empty folder.
+
+### Fixed
+
+- `BarStore.window()` used deque slicing, which raises `TypeError`; it now
+  copies the deque before slicing. Found by `test_store_rejects_other_symbol_and_trims`.
+
+### Tests
+
+Command: `.venv/Scripts/python -m pytest --cov=src/saridpol_vista/core
+--cov=src/saridpol_vista/config --cov=src/saridpol_vista/data
+--cov=src/saridpol_vista/store --cov-report=term-missing`
+
+Result (2026-12-12T12:26:07+07:00, Windows, Python 3.11.9):
+
+```
+41 passed in 0.97s
+core/ coverage: 94.7% (322/340 statements)
+all layers coverage: 85%
+```
+
+- T04-T15: **NOT RUN** — Engine 01-08 do not exist yet.
+- Determinism: the Heikin-Ashi history test and the config-hash test pass.
+- Fresh-clone test: recorded in `docs/dev-environment.md`.
+
+### Notes
+
+- The bar store is in memory only. SQLite persistence is PHASE 3.
+- No benchmark has been run. Resource targets remain design targets.
+- Live execution is still blocked in the loader, by test.
+
+### Commit
+
+- Pending: this entry is written in the commit that contains the code.
+
+---
+
 ## [0.1.0] - 2026-12-12T12:00:19+07:00
 
 PHASE 1 — Research & Specification. First commit of the repository.

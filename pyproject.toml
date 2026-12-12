@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "saridpol-vista"
-version = "0.1.0"
+version = "0.2.0"
 description = "SARIDPOL VISTA - Value Intelligence, Structure, Timing & Allocation. Specification build."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -40,6 +40,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 addopts = "-q --strict-markers"
 markers = [
     "slow: long-running or resource stress test",
@@ -50,6 +51,13 @@ markers = [
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.coverage.run]
+source = ["src/saridpol_vista"]
+branch = false
+
+[tool.coverage.report]
+exclude_lines = ["pragma: no cover", "raise NotImplementedError"]
 
 [tool.mypy]
 python_version = "3.11"
