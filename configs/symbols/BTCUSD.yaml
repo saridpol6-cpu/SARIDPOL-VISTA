@@ -29,19 +29,19 @@ swap:
   long_per_lot: 0.0
   short_per_lot: 0.0
 
-# Trading sessions in the project timezone Asia/Bangkok.
-# day is 1 = Monday ... 7 = Sunday.
+# Trading sessions. Day 1 = Monday ... 7 = Sunday.
+# BTC trades 24/7, so it uses one continuous session that covers every day.
+# The session VWAP resets once per day at 00:00 UTC (07:00 Asia/Bangkok).
+# Exchange instruments keep the windowed form (day_from/day_to with start/end).
 sessions:
-  - name: main
+  - name: crypto_24_7
     day_from: 1
-    day_to: 5
-    start: "07:00"
-    end: "23:59"
-  - name: late
-    day_from: 1
-    day_to: 5
+    day_to: 7
     start: "00:00"
-    end: "04:59"
+    end: "23:59"
+    continuous: true
+    reset_time: "00:00"
+    timezone: UTC
 
 # Research scope
 research:

@@ -8,6 +8,99 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1] - 2026-12-12T13:19:43+07:00
+
+PHASE 2 audit remediation (F-01 to F-06 plus the unused EMA 200). No PHASE 3
+work is included: Engine 06-08, the backtest, the dashboard and the broker
+adapter still do not exist.
+
+### Added
+
+- `Session.continuous`, `Session.reset_time` and `Session.timezone`; a
+  continuous session covers every weekday and resets once per day in its own
+  timezone (F-01). `configs/symbols/BTCUSD.yaml` now declares one `crypto_24_7`
+  session with a 00:00 UTC daily reset.
+- `Zone.role` and the location result fields `entry_zones`, `target_zones`,
+  `invalidation_zones`, `price_in_entry_zone`, `price_in_invalidation_zone`
+  and `entry_eligible` (F-02).
+- `ImpulseLeg` and `StructureResult.parent_leg` (F-04); `StructureEvent` now
+  carries `parent_structure_id` and `swing_id` (F-03).
+- `SpreadSnapshot` and `MarketContext.spread` (F-05); `RegimeResult` now
+  carries `spread_state`, `spread_ratio`, `spread_median`, `macro_trend` and
+  `macro_ema`.
+- `ValueResult.acceptance`, `directional_bias`, `component_scores` and
+  `weights_applied` (F-06); `value.normalized_weights()` validates weights.
+- `regime.macro_conflict()` and the `regime.macro_trend_filter` switch.
+- Config fields: `regime.spread_baseline_bars`, `regime.spread_baseline_min_samples`,
+  `regime.macro_trend_filter`, `location.max_leg_age_bars`.
+- Tests: `tests/unit/test_sessions_crypto.py`, `tests/regression/test_regression_phase2_audit.py`
+  and new cases in the engine test modules (145 tests in total).
+
+### Changed
+
+- Engine 03 confirms `STRUCTURE_CONFIRMED` only when the current swing pair and
+  the last close-confirmed break agree. A confirmed break with a mixed current
+  sequence stays `CLOSE_CONFIRMED` and reports
+  `STRUCTURE_SEQUENCE_INCOMPLETE`.
+- Engine 03 rejects a parent leg that contradicts the last labels and uses the
+  nearest opposite swing before the leg end, not the first one in history.
+- Engine 04 accepts only `structure.parent_leg`; a missing leg is a block, a
+  stale or unconfirmed leg is a block, and an invalidated leg returns inactive
+  zones with `entry_eligible = False`.
+- Engine 01 classifies `abnormal` from ATR or spread, keeps the two tests
+  independent, and always states whether spread data was missing.
+- Engine 02 reports `balanced` when price sits inside the value band and flips
+  sides repeatedly, instead of reporting a directional acceptance.
+- Package version `0.3.0` -> `0.3.1`; `__phase__` notes the remediation.
+- `configs/default.yaml`, `docs/formula-specification.md`,
+  `docs/engine-interfaces.md`, `docs/state-machines.md`,
+  `docs/config-schema.md`, `docs/test-plan.md`, `README.md` and `tests/README.md`.
+
+### Fixed
+
+- Crypto VWAP reset at every weekday gap because BTCUSD used exchange sessions.
+- `price_in_zone` counted an invalidation zone as a price zone.
+- Historical HH/HL labels could confirm a structure whose current sequence was
+  already mixed.
+- Engine 04 inferred a Fibonacci leg from bar order and could anchor on a stale
+  or unrelated swing pair.
+- `abnormal_spread_multiple` was declared but never evaluated; missing spread
+  data was silently treated as normal.
+- `indicators.ema_trend` was declared but never consumed.
+- `parse_symbol_spec` leaked `DataIntegrityError` instead of `ConfigError` for
+  an invalid session block.
+
+### Tests
+
+Command: `.venv/Scripts/python -m pytest --cov=src/saridpol_vista/core
+--cov=src/saridpol_vista/config --cov=src/saridpol_vista/data
+--cov=src/saridpol_vista/store --cov-report=term-missing`
+
+Result (2026-12-12T13:19:43+07:00, Windows, Python 3.11.9):
+
+```
+145 passed in 1.80s
+core/ coverage: 95% (1241/1304 statements)
+all layers coverage: 91%
+```
+
+- T01-T06: PASS, including the new audit cases.
+- Audit cases: crypto weekday/weekend/midnight/reset boundary, invalidation
+  zone never an entry, incomplete current sequence, stale/unknown/future parent
+  leg, spread normal/spike/missing/recovery/short baseline, VAS scenarios and
+  invalid weights, EMA 200 macro trend.
+- T07-T15: **NOT RUN** — engines 06-08, backtest and broker adapters do not
+  exist.
+
+### Notes
+
+- No dependency was added, so the SBOM and `docs/license-report.md` are
+  unchanged.
+- Live execution stays blocked in the configuration loader, by test.
+- Formula weights and thresholds remain proposals; no backtest exists.
+
+---
+
 ## [0.3.0] - 2026-12-12T12:44:51+07:00
 
 PHASE 2 complete — engines 01-05, shared engine models and a working CLI.

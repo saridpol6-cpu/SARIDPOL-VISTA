@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "saridpol-vista"
-version = "0.3.0"
+version = "0.3.1"
 description = "SARIDPOL VISTA - Value Intelligence, Structure, Timing & Allocation. PHASE 2 core intelligence."
 readme = "README.md"
 requires-python = ">=3.11"

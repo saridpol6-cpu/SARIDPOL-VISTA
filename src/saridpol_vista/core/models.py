@@ -40,6 +40,27 @@ class TimeframeView:
 
 
 @dataclass(frozen=True)
+class SpreadSnapshot:
+    """Spread data for one decision time, in price units.
+
+    ``current`` is None when the feed did not publish a spread; missing data is
+    never treated as a normal spread (audit F-05). ``history`` holds the spread
+    of earlier closed bars and is the baseline for the anomaly test.
+    """
+
+    current: float | None
+    history: tuple[float | None, ...] = ()
+    unit: str = "price"
+    source: str = "unknown"
+
+    def __post_init__(self) -> None:
+        if self.current is not None and self.current < 0:
+            raise ValueError("spread.current must be >= 0 or None")
+        if any(value is not None and value < 0 for value in self.history):
+            raise ValueError("spread.history values must be >= 0 or None")
+
+
+@dataclass(frozen=True)
 class MarketContext:
     """Immutable input for one symbol at one decision time."""
 
@@ -49,6 +70,7 @@ class MarketContext:
     spec: object
     timeframes: Mapping[str, TimeframeView]
     timezone: tzinfo = timezone.utc
+    spread: SpreadSnapshot | None = None
 
 
 @dataclass(frozen=True)
@@ -86,6 +108,31 @@ class StructureEvent:
     confirmation_time: datetime
     invalidated_at: datetime | None = None
     direction: str = "none"
+    parent_structure_id: str | None = None
+    swing_id: str | None = None
+
+
+@dataclass(frozen=True)
+class ImpulseLeg:
+    """A confirmed parent impulse leg: two swing IDs and their timestamps.
+
+    Engine 04 accepts only this object as its Fibonacci anchor, so a pair of
+    swings is never inferred from bar order alone (audit F-04).
+    """
+
+    leg_id: str
+    direction: str
+    start_swing_id: str
+    end_swing_id: str
+    start_price: float
+    end_price: float
+    start_bar_index: int
+    end_bar_index: int
+    start_time: datetime
+    end_time: datetime
+    confirmation_time: datetime
+    valid: bool = True
+    invalidated_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -99,6 +146,7 @@ class Zone:
     creation_timestamp: datetime
     invalidation_condition: str
     active: bool
+    role: str = "reference"  # entry_candidate | target_projection | invalidation_risk | reference
 
 
 @dataclass(frozen=True)
@@ -126,7 +174,7 @@ class CandleResult(EngineResult):
 @dataclass(frozen=True)
 class ValueResult(EngineResult):
     timeframe: str
-    vas: float
+    vas: float  # signed directional acceptance, -1..+1
     reference_vwap: float | None
     anchored_vwap: float | None
     vwap_slope_atr: float | None
@@ -136,6 +184,10 @@ class ValueResult(EngineResult):
     state: str
     value_zones: tuple[tuple[float, float], ...]
     migration: str
+    acceptance: float = 0.0  # unsigned acceptance strength, 0..1
+    directional_bias: str = "none"  # above | below | none
+    component_scores: tuple[tuple[str, float], ...] = ()
+    weights_applied: tuple[tuple[str, float], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -149,6 +201,7 @@ class StructureResult(EngineResult):
     parent_structure_id: str | None
     invalidation_rule: str
     atr: float | None
+    parent_leg: ImpulseLeg | None = None
 
 
 @dataclass(frozen=True)
@@ -161,6 +214,11 @@ class RegimeResult(EngineResult):
     confidence: float
     evidence: tuple[RegimeEvidence, ...]
     invalidation_conditions: tuple[str, ...]
+    macro_trend: str = "unknown"  # up | down | flat | unknown (from ema_trend)
+    macro_ema: float | None = None
+    spread_state: str = "missing"  # normal | abnormal | missing | no_baseline
+    spread_ratio: float | None = None
+    spread_median: float | None = None
 
 
 @dataclass(frozen=True)
@@ -172,6 +230,12 @@ class LocationResult(EngineResult):
     nearest_zone_id: str | None
     invalidation_rule: str
     source_structure_id: str | None
+    entry_zones: tuple[Zone, ...] = ()
+    target_zones: tuple[Zone, ...] = ()
+    invalidation_zones: tuple[Zone, ...] = ()
+    price_in_entry_zone: bool = False
+    price_in_invalidation_zone: bool = False
+    entry_eligible: bool = False
 
 
 # -- context helpers -------------------------------------------------------

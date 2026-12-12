@@ -322,3 +322,82 @@ additive: no field of the PHASE 1 contract changed shape.
   `close_time` or `available_time` is after `decision_time`.
 
 Reason codes are stable. A code is never renamed without a CHANGELOG entry.
+
+---
+
+## 13. PHASE 2 audit additions (version 0.3.1)
+
+Additive contract changes from the PHASE 2 audit. Every new field has a default,
+so a PHASE 2 caller keeps working.
+
+### 13.1 Input
+
+```python
+@dataclass(frozen=True)
+class SpreadSnapshot:
+    current: float | None                  # None = the feed published no spread
+    history: tuple[float | None, ...] = () # earlier closed bars, baseline samples
+    unit: str = "price"
+    source: str = "unknown"                # documented data source name
+
+@dataclass(frozen=True)
+class MarketContext:
+    ...
+    spread: SpreadSnapshot | None = None   # audit F-05
+```
+
+### 13.2 Engine 01 — Market Regime
+
+New result fields: `macro_trend` (`up`/`down`/`flat`/`unknown`), `macro_ema`,
+`spread_state` (`normal`/`abnormal`/`missing`/`no_baseline`), `spread_ratio`,
+`spread_median`. `regime.macro_conflict(macro_trend, direction)` returns True
+when a trend claim opposes a known macro trend.
+
+### 13.3 Engine 02 — Market Value
+
+New result fields: `acceptance` (0..1, unsigned), `directional_bias`
+(`above`/`below`/`none`), `component_scores` (tuple of `(name, score)` in
+`accept, distance, slope, continuity, zone` order) and `weights_applied`
+(normalized weights). `vas` keeps its meaning: signed acceptance in `[-1, +1]`.
+
+### 13.4 Engine 03 — Structural Intelligence
+
+```python
+@dataclass(frozen=True)
+class StructureEvent:
+    ...
+    parent_structure_id: str | None = None   # LEG-<start>-<end>
+    swing_id: str | None = None              # swing whose level was broken
+
+@dataclass(frozen=True)
+class ImpulseLeg:
+    leg_id: str
+    direction: str                # up | down
+    start_swing_id: str
+    end_swing_id: str
+    start_price: float
+    end_price: float
+    start_bar_index: int
+    end_bar_index: int
+    start_time: datetime
+    end_time: datetime
+    confirmation_time: datetime
+    valid: bool = True
+    invalidated_at: datetime | None = None
+```
+
+`StructureResult.parent_leg` carries the current leg (or None).
+`parent_structure_id` is None when no validated leg exists. Engine version is
+`1.1.0`.
+
+### 13.5 Engine 04 — Location Intelligence
+
+`Zone.role` is one of `entry_candidate`, `target_projection`,
+`invalidation_risk`, `reference`. New result fields: `entry_zones`,
+`target_zones`, `invalidation_zones`, `price_in_entry_zone`,
+`price_in_invalidation_zone`, `entry_eligible`. `price_in_zone` covers entry
+and target zones only; an invalidation zone never makes it true. Engine version
+is `1.1.0`.
+
+Downstream entry logic (PHASE 3) must use `entry_eligible` and
+`price_in_entry_zone`, never `price_in_zone` alone.

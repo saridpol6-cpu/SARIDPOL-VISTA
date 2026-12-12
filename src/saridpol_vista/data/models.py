@@ -40,13 +40,23 @@ def _require_aware(value: datetime, field_name: str) -> None:
 
 @dataclass(frozen=True)
 class Session:
-    """A trading session in the project timezone. day 1 = Monday, 7 = Sunday."""
+    """A trading session. day 1 = Monday, 7 = Sunday.
+
+    An exchange session is defined by weekdays and a start/end time. A
+    ``continuous`` session (crypto 24/7) has no closed window: it covers every
+    weekday and resets once per day at ``reset_time`` in ``timezone`` (audit
+    F-01). ``timezone`` is an IANA name such as ``UTC``; when it is empty the
+    project timezone is used, as before for exchange sessions.
+    """
 
     name: str
     day_from: int
     day_to: int
     start: time
     end: time
+    continuous: bool = False
+    reset_time: time = time(0, 0)
+    timezone: str = ""
 
     def __post_init__(self) -> None:
         if not self.name:
@@ -55,6 +65,19 @@ class Session:
             raise DataIntegrityError(f"session {self.name}: day must be 1..7")
         if not (isinstance(self.start, time) and isinstance(self.end, time)):
             raise DataIntegrityError(f"session {self.name}: start and end must be time values")
+        if self.continuous:
+            if (self.day_from, self.day_to) != (1, 7):
+                raise DataIntegrityError(
+                    f"session {self.name}: a continuous session must cover every day (1..7)"
+                )
+            if not isinstance(self.reset_time, time):
+                raise DataIntegrityError(
+                    f"session {self.name}: reset_time must be a time value"
+                )
+        if self.timezone:
+            from ..timeutil import resolve_timezone
+
+            resolve_timezone(self.timezone)
 
 
 @dataclass(frozen=True)

@@ -29,13 +29,13 @@ must carry a written reason, a timestamp and an audit trail.
 
 | Item | Value |
 |---|---|
-| Version | `0.3.0` (PHASE 2 complete) |
-| Development phase | **PHASE 2 — Core Intelligence (COMPLETE)** |
+| Version | `0.3.1` (PHASE 2 + audit remediation) |
+| Development phase | **PHASE 2 — Core Intelligence (COMPLETE, remediation done)** |
 | Next phase | PHASE 3 — Entry & Risk (not started) |
 | Branch | `main` |
 | Executable code | Engines 01-05, config loader, bar store, CLI |
 | Live trading | **Not implemented. Not planned before PHASE 6.** |
-| Last updated | 2026-12-12T12:44:51+07:00 (Asia/Bangkok) |
+| Last updated | 2026-12-12T13:19:43+07:00 (Asia/Bangkok) |
 
 > Engines 01-05 exist and have tests. Engines 06-08, the backtest engine, the
 > dashboard and the broker adapter do not exist yet. This README describes only
@@ -58,17 +58,40 @@ Implemented with unit tests:
 - **Engine 05 Candle & Momentum**: HA features, body/wick ratios, momentum,
   consecutive direction, persistence.
 - **Engine 02 Market Value**: session and anchored VWAP, VWAP slope, value
-  acceptance/rejection, migration, VAS in `[-1, +1]`.
+  acceptance/rejection, migration, VAS in `[-1, +1]`, plus a separate unsigned
+  acceptance score and a directional bias label. Component weights are
+  normalized and validated.
 - **Engine 03 Structural Intelligence**: confirmed swings with confirmation
   time, HH/HL/LH/LL, BOS, CHOCH, sweep, wick break, failed break, parent
-  structure, invalidation, structure state machine. No look-ahead.
+  structure and parent impulse leg with swing IDs, invalidation, structure
+  state machine. The state is confirmed from the current swing sequence only.
+  No look-ahead.
 - **Engine 01 Market Regime**: trend up/down, range, transition, volatility
   expansion, abnormal market. At least three evidence families must agree.
+  EMA 200 gives a macro-trend reading and filters counter-macro trends. Spread
+  anomalies are detected against a median baseline, separately from ATR.
 - **Engine 04 Location Intelligence**: Fibonacci retracement and extension,
   adaptive pullback zone, structure zone, invalidation zone and invalidation
-  rule per zone. Anchors are confirmed swings only.
+  rule per zone. Zones are split into entry candidates, target projections and
+  invalidation/risk zones. Anchors come only from a validated parent impulse
+  leg.
+- Considered a market data session model for crypto 24/7 instruments: one
+  continuous session, daily reset at an explicit timezone (BTCUSD uses 00:00
+  UTC). Exchange sessions keep their windowed behaviour.
 - Every engine returns reasons in Thai and English plus an input snapshot hash.
 - CLI: `vista --version`, `vista --check-config PATH`.
+
+PHASE 2 audit remediation (`0.3.1`):
+
+| Finding | Status | What changed |
+|---|---|---|
+| F-01 BTC 24/7 session VWAP | Fixed | Continuous session profile, explicit reset time zone/time, no weekend gap |
+| F-02 Invalidation zone classification | Fixed | `Zone.role`, entry whitelist, `entry_eligible`, invalidation never counts as entry |
+| F-03 Structure confirmation integrity | Fixed | Confirmation uses the current swing pair, BOS/CHOCH carry parent id and swing id |
+| F-04 Fibonacci parent leg integrity | Fixed | `ImpulseLeg` from Engine 03, validated IDs, direction, time, age, invalidation |
+| F-05 Abnormal spread detection | Fixed | `SpreadSnapshot` input, median baseline, missing spread reported as missing |
+| F-06 VAS semantics | Fixed | Acceptance and directional bias separated, weights validated and normalized, scenario tests |
+| EMA 200 | Fixed | Consumed as macro-trend evidence and a counter-trend filter with tests |
 
 Delivered in PHASE 1 (documents only):
 
@@ -221,12 +244,12 @@ pytest -q
 pytest -q --cov=src/saridpol_vista/core --cov-report=term-missing
 ```
 
-Real result on 2026-12-12T12:44:51+07:00 (Windows, Python 3.11.9):
+Real result on 2026-12-12T13:19:43+07:00 (Windows, Python 3.11.9):
 
 ```
-91 passed in 0.42s
-core/ coverage: 95.8% (1019/1064 statements)
-all layers coverage: 90%
+145 passed in 1.80s
+core/ coverage: 95% (1241/1304 statements)
+all layers coverage: 91%
 ```
 
 T07-T15 are **NOT RUN** because Engines 06-08 and the backtest do not exist
@@ -277,6 +300,15 @@ Read `docs/dev-environment.md` for details and for the fresh-clone test record.
   entry, fill or stop field (`tests/unit/test_engine_candle.py`).
 - The Fibonacci and regime parameters are unvalidated proposals. No backtest
   exists, so no performance claim is made.
+- No spread feed exists yet. Engines read `MarketContext.spread`; without it
+  Engine 01 reports `spread_state = "missing"` and skips the spread test. It
+  never treats missing spread as normal.
+- The EMA 200 macro filter needs at least 200 closed bars. Below that the result
+  says `macro_trend = "unknown"` and no filter is applied.
+- Invalidation zones are display and risk information only. `entry_eligible` is
+  the only field downstream entry logic may use.
+- A parent impulse leg older than `location.max_leg_age_bars` (200) is rejected,
+  so a very long trend run can temporarily have no Fibonacci anchors.
 
 ## 15. Security Notes
 

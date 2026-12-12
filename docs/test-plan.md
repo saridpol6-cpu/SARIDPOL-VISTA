@@ -158,12 +158,27 @@ pytest -q --cov=src/saridpol_vista --cov-report=term-missing
 | T14 | 3 | 0 | 0 | NOT RUN |
 | T15 | 3 | 0 | 0 | NOT RUN |
 
-Total designed: 71. Implemented: 37 cases in 91 test functions.
+### Audit cases (PHASE 2 remediation, `0.3.1`)
+
+| Finding | Case | Result |
+|---|---|---|
+| F-01 | crypto weekday, weekend, midnight, daily reset boundary, non-midnight reset, VWAP/VAS over a weekend | PASS |
+| F-02 | zone roles separated; price inside an invalidation zone is not an entry; type whitelist | PASS |
+| F-03 | old HH/HL cannot confirm a mixed current sequence; BOS parent id and swing id; swing replacement; no repaint | PASS |
+| F-04 | leg anchors match swings; unknown swing, wrong direction, future confirmation, stale leg rejected; sideways leg uses the newest pair; invalidated leg disables entry | PASS |
+| F-05 | spread normal, spike, missing, recovery, short baseline, window, independence from ATR | PASS |
+| F-06 | acceptance vs bias, component and weight exposure, invalid weight sets, trend/range/pullback/rejection scenarios | PASS |
+| EMA 200 | macro trend up, unknown below 200 bars, conflict rule, filter wiring | PASS |
+
+Total designed: 71 T-cases. Implemented: 37 T-cases plus 54 audit and regression
+cases in 145 test functions.
 
 Supporting tests outside T01-T15: 9 config-loader tests (strict keys, types,
 ranges, paths, live-mode block, config hash, symbol spec), 4 indicator basics
-(EMA, ATR, clamp), 3 determinism tests, 6 CLI tests and 2 regression tests
-(`BarStore.window` slicing, `.gitignore` hiding the data package).
+(EMA, ATR, clamp), 3 determinism tests, 6 CLI tests, 2 PHASE 2 regression tests
+(`BarStore.window` slicing, `.gitignore` hiding the data package), 10 audit
+regression tests (`tests/regression/test_regression_phase2_audit.py`) and the
+crypto session suite (`tests/unit/test_sessions_crypto.py`).
 
-Last real run: 2026-12-12T12:44:51+07:00, Windows, Python 3.11.9 —
-`91 passed in 0.42s`; `core/` line coverage 95.8% (1019/1064), all layers 90%.
+Last real run: 2026-12-12T13:19:43+07:00, Windows, Python 3.11.9 —
+`145 passed in 1.80s`; `core/` line coverage 95% (1241/1304), all layers 91%.

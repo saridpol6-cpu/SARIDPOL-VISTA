@@ -146,6 +146,10 @@ def test_symbol_spec_loads_without_hardcoded_broker_values():
     spec = load_symbol_spec(SYMBOL_FILE)
     assert spec.symbol == "BTCUSD"
     assert spec.aliases == ("BTCUSDm",)
-    assert len(spec.sessions) == 2
-    assert spec.sessions[0].name == "main"
+    # Audit F-01: BTC trades 24/7, so the spec carries one continuous session
+    # with an explicit daily reset timezone instead of exchange windows.
+    assert len(spec.sessions) == 1
+    assert spec.sessions[0].name == "crypto_24_7"
+    assert spec.sessions[0].continuous is True
+    assert spec.sessions[0].timezone == "UTC"
     assert spec.value_per_price_unit == pytest.approx(1.0)

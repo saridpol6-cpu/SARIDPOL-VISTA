@@ -82,6 +82,9 @@ SECTIONS: dict[str, dict[str, FieldSpec]] = {
         "transition_lookback": FieldSpec("int", 5, 1, 100),
         "abnormal_atr_multiple": FieldSpec("float", 4.0, 0.1, 50.0),
         "abnormal_spread_multiple": FieldSpec("float", 5.0, 0.1, 50.0),
+        "spread_baseline_bars": FieldSpec("int", 60, 2, 5000),
+        "spread_baseline_min_samples": FieldSpec("int", 20, 1, 5000),
+        "macro_trend_filter": FieldSpec("bool", True),
         "weights": FieldSpec("map_float", {"ema": 0.30, "slope": 0.25, "struct": 0.30, "ha": 0.15}),
     },
     "value": {
@@ -109,6 +112,7 @@ SECTIONS: dict[str, dict[str, FieldSpec]] = {
         "zone_width_atr": FieldSpec("float", 0.25, 0.01, 5.0),
         "zone_width_max_atr": FieldSpec("float", 0.75, 0.01, 10.0),
         "require_confirmed_structure": FieldSpec("bool", True),
+        "max_leg_age_bars": FieldSpec("int", 200, 1, 100000),
     },
     "entry": {
         "allowed_modes": FieldSpec("list_str", ["A_proactive", "B_confirmed"]),

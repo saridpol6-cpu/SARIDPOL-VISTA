@@ -2,8 +2,14 @@
 
 Automated tests. Plan: `docs/test-plan.md`.
 
-Current state: T01-T06 implemented and passing (91 tests). T07-T15 are NOT RUN
-because Engines 06-08 and the backtest do not exist yet.
+Current state: T01-T06 implemented and passing, plus the PHASE 2 audit suite
+(145 tests). T07-T15 are NOT RUN because Engines 06-08 and the backtest do not
+exist yet.
+
+Audit suites: `unit/test_sessions_crypto.py` (crypto 24/7 sessions),
+`regression/test_regression_phase2_audit.py` (config validation, no look-ahead,
+determinism) and new cases inside the engine test modules for F-02 to F-06 and
+EMA 200.
 
 Layout:
 

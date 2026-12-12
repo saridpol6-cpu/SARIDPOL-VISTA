@@ -178,6 +178,9 @@ def _check_weights(weights: Mapping[str, float], expected: tuple[str, ...], path
         raise ConfigError(f"{path}: missing weights: {', '.join(missing)}")
     if extra:
         raise ConfigError(f"{path}: unknown weights: {', '.join(extra)}")
+    negative = [key for key, value in weights.items() if value < 0]
+    if negative:
+        raise ConfigError(f"{path}: weights must be >= 0: {', '.join(negative)}")
     if sum(weights.values()) <= 0:
         raise ConfigError(f"{path}: weights must sum to more than zero")
 
@@ -212,6 +215,11 @@ def _check_common(cfg: AppConfig) -> None:
     if cfg.location.zone_width_max_atr < cfg.location.zone_width_atr:
         raise ConfigError(
             "location.zone_width_max_atr must be greater than or equal to zone_width_atr"
+        )
+
+    if cfg.regime.spread_baseline_min_samples > cfg.regime.spread_baseline_bars:
+        raise ConfigError(
+            "regime.spread_baseline_min_samples must not exceed spread_baseline_bars"
         )
 
     for level in cfg.objective.risk_multiples:

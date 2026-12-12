@@ -99,7 +99,13 @@ dashboard: Dashboard         # optional
 | `transition_lookback` | int | 5 |
 | `abnormal_atr_multiple` | float | 4.0 |
 | `abnormal_spread_multiple` | float | 5.0 |
+| `spread_baseline_bars` | int | 60 (2-5000) |
+| `spread_baseline_min_samples` | int | 20 (1-5000, <= `spread_baseline_bars`) |
+| `macro_trend_filter` | bool | true |
 | `weights` | map[str,float] | `{ema:0.30, slope:0.25, struct:0.30, ha:0.15}` |
+
+Weights must be present, finite and `>= 0`, and must sum to more than zero.
+`indicators.ema_trend` (200) is consumed by this section as the macro trend.
 
 ### Value
 | Field | Type | Default |
@@ -111,6 +117,9 @@ dashboard: Dashboard         # optional
 | `accept_threshold` | float | 0.55 |
 | `balanced_band` | float | 0.20 |
 | `weights` | map[str,float] | `{accept:0.30, distance:0.20, slope:0.20, continuity:0.15, zone:0.15}` |
+
+Weights must be present, finite and `>= 0`, and must sum to more than zero. They
+are normalized before use (`docs/formula-specification.md` section 7.1).
 
 ### Structure
 | Field | Type | Default |
@@ -129,6 +138,7 @@ dashboard: Dashboard         # optional
 | `zone_width_atr` | float | 0.25 |
 | `zone_width_max_atr` | float | 0.75 |
 | `require_confirmed_structure` | bool | true |
+| `max_leg_age_bars` | int | 200 (1-100000) |
 
 ### Entry
 | Field | Type | Default |

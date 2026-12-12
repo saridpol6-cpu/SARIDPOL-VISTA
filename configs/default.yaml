@@ -37,7 +37,7 @@ indicators:
   atr_period: 14
   ema_fast: 20
   ema_slow: 50
-  ema_trend: 200
+  ema_trend: 200               # macro-trend filter, see docs/formula-specification.md section 10
   vwap_session_reset: session
   vwap_slope_lookback: 10
 
@@ -53,6 +53,9 @@ regime:
   transition_lookback: 5
   abnormal_atr_multiple: 4.0
   abnormal_spread_multiple: 5.0
+  spread_baseline_bars: 60     # median window for the spread anomaly test
+  spread_baseline_min_samples: 20
+  macro_trend_filter: true     # a trend against EMA200 drops to transition
   weights:
     ema: 0.30
     slope: 0.25
@@ -86,6 +89,7 @@ location:
   zone_width_atr: 0.25
   zone_width_max_atr: 0.75
   require_confirmed_structure: true
+  max_leg_age_bars: 200        # reject a stale parent impulse leg
 
 entry:
   allowed_modes: [A_proactive, B_confirmed]

@@ -24,10 +24,38 @@ ENGINE_VERSION = "1.0.0"
 SLOPE_FLAT_THRESHOLD = 0.05
 NEUTRAL_COMPONENT = 0.5
 VALUE_BAND_ATR = 0.5
+COMPONENT_ORDER = ("accept", "distance", "slope", "continuity", "zone")
 
 
 def _rounded(value: float) -> float:
     return round(value, 6)
+
+
+def normalized_weights(weights) -> tuple[dict[str, float], float]:
+    """Normalize component weights and reject invalid configurations.
+
+    Audit F-06: every component weight must be present, finite and not
+    negative, and the total must be above zero. The engine normalizes them so
+    the score stays in [0, 1] for any valid weight set.
+    """
+
+    values = dict(weights or {})
+    missing = [key for key in COMPONENT_ORDER if key not in values]
+    if missing:
+        raise ValueError(f"value.weights is missing: {', '.join(missing)}")
+    for key in COMPONENT_ORDER:
+        weight = values[key]
+        if isinstance(weight, bool) or not isinstance(weight, (int, float)):
+            raise ValueError(f"value.weights.{key} must be a number")
+        if weight != weight or weight in (float("inf"), float("-inf")):
+            raise ValueError(f"value.weights.{key} must be finite")
+        if weight < 0:
+            raise ValueError(f"value.weights.{key} must be >= 0")
+    total = sum(float(values[key]) for key in COMPONENT_ORDER)
+    if total <= 0:
+        raise ValueError("value.weights must sum to more than zero")
+    normalized = {key: float(values[key]) / total for key in COMPONENT_ORDER}
+    return normalized, total
 
 
 def evaluate(ctx: MarketContext, cfg, indicators=None) -> ValueResult:
@@ -41,7 +69,7 @@ def evaluate(ctx: MarketContext, cfg, indicators=None) -> ValueResult:
     accept_threshold = float(getattr(cfg, "accept_threshold", 0.55))
     balanced_band = float(getattr(cfg, "balanced_band", 0.20))
     weights = dict(getattr(cfg, "weights", {}) or {})
-    weight_total = sum(weights.values()) or 1.0
+    normalized, weight_total = normalized_weights(weights)
 
     sessions = tuple(getattr(ctx.spec, "sessions", ()) or ())
     view = select_view(ctx, ("entry", "setup", "context"))
@@ -156,21 +184,31 @@ def evaluate(ctx: MarketContext, cfg, indicators=None) -> ValueResult:
     )
     c_zone = 1.0 - min(transitions / max(zone_cap, 1), 1.0)
 
-    vas_side = (
-        weights.get("accept", 0.30) * c_accept
-        + weights.get("distance", 0.20) * c_distance
-        + weights.get("slope", 0.20) * c_slope
-        + weights.get("continuity", 0.15) * c_continuity
-        + weights.get("zone", 0.15) * c_zone
-    ) / weight_total
+    component_scores = (
+        ("accept", _rounded(c_accept)),
+        ("distance", _rounded(c_distance)),
+        ("slope", _rounded(c_slope)),
+        ("continuity", _rounded(c_continuity)),
+        ("zone", _rounded(c_zone)),
+    )
+    components = dict(component_scores)
+    vas_side = sum(normalized[key] * components[key] for key in COMPONENT_ORDER)
+    # Acceptance is the unsigned strength; VAS keeps the direction (audit F-06).
+    acceptance = _rounded(clamp(vas_side, 0.0, 1.0))
     vas = _rounded(clamp(vas_side * side, -1.0, 1.0))
+    directional_bias = "above" if side > 0 else ("below" if side < 0 else "none")
 
-    if vas >= accept_threshold:
+    # Price that sits inside the value band and flips sides repeatedly has no
+    # directional acceptance behind it, so it is balanced, not accepted
+    # (audit F-06). Acceptance and direction are separate scores.
+    at_value_without_persistence = abs(distance_atr) <= VALUE_BAND_ATR and c_zone <= 0.0
+
+    if abs(vas) <= balanced_band or at_value_without_persistence:
+        state = "balanced"
+    elif vas >= accept_threshold:
         state = "accepted_above"
     elif vas <= -accept_threshold:
         state = "accepted_below"
-    elif abs(vas) <= balanced_band:
-        state = "balanced"
     else:
         state = "rejected_above" if side > 0 else "rejected_below"
 
@@ -270,4 +308,8 @@ def evaluate(ctx: MarketContext, cfg, indicators=None) -> ValueResult:
         state=state,
         value_zones=value_zones,
         migration=migration,
+        acceptance=acceptance,
+        directional_bias=directional_bias,
+        component_scores=tuple(component_scores),
+        weights_applied=tuple((key, _rounded(normalized[key])) for key in COMPONENT_ORDER),
     )

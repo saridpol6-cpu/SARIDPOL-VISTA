@@ -6,5 +6,5 @@ backtesting, the dashboard and the broker adapter do not exist yet.
 See docs/SARIDPOL_VISTA_SPEC_V1.md for the specification.
 """
 
-__version__ = "0.3.0"
-__phase__ = "PHASE 2 - core intelligence"
+__version__ = "0.3.1"
+__phase__ = "PHASE 2 - core intelligence (audit remediation)"

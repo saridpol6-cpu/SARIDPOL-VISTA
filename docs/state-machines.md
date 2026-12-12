@@ -91,6 +91,33 @@ Notes:
 - Maximum backtrack: `max_backtrack_bars` (default 200). Older structures are
   archived, not deleted.
 
+### 2.1 Confirmation integrity (audit F-03)
+
+`STRUCTURE_CONFIRMED` needs both conditions on the latest closed bar:
+
+1. a close-confirmed `BOS` or `CHOCH` exists, and
+2. its `direction` equals the direction of the current parent impulse leg, and
+3. that leg exists and does not contradict the last labels.
+
+Older `HH`/`HL` labels in the swing list are **not** evidence. A break whose
+current swing pair is mixed stays `CLOSE_CONFIRMED` and reports
+`STRUCTURE_SEQUENCE_INCOMPLETE` with severity `warn`.
+
+Every `BOS`, `CHOCH`, `SWEEP`, `WICK_BREAK`, `FAILED_BREAK` and `INVALIDATION`
+event carries:
+
+- `parent_structure_id`: the `LEG-<start>-<end>` id of the structure it belongs to;
+- `swing_id`: the swing whose level was broken or invalidated.
+
+### 2.2 Parent impulse leg (audit F-04)
+
+`StructureResult.parent_leg` is the only Fibonacci anchor Engine 04 accepts.
+The leg is built from the newest swing and the nearest opposite swing before it
+(i.e. the impulse that the newest swing completed). A leg that a close has
+traded beyond its origin is `valid = False` with `invalidated_at` set. An old
+leg is never reused after a swing replacement: the new swing becomes the leg end
+and the leg id changes.
+
 ---
 
 ## 3. Position lifecycle (Engine 07 with Engine 08)

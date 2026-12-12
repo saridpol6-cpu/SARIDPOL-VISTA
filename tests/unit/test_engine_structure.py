@@ -133,6 +133,88 @@ def test_single_bar_confirmation_setting(make_closes, make_context, app_config):
     assert confirmed and confirmed[0].kind in ("BOS", "CHOCH")
 
 
+def test_historical_hh_hl_cannot_confirm_the_current_sequence(
+    make_closes, make_context, app_config
+):
+    # Zigzag up (HH/HL), then a lower high forms: the old HH/HL pair is still in
+    # the label list, but the current sequence is mixed (audit F-03).
+    closes = zigzag_closes() + [106.5, 105.8, 105.2, 105.6, 106.0, 105.4, 104.6, 104.2, 104.0]
+    result = structure.evaluate(
+        make_context(make_closes(closes)), app_config.structure, app_config.indicators
+    )
+
+    labels = {swing.label for swing in result.swings}
+    assert {"HH", "HL"} <= labels
+    assert result.state == "CLOSE_CONFIRMED"
+    assert result.direction == "none"
+    assert result.parent_leg is None
+    assert result.parent_structure_id is None
+    codes = {reason.code for reason in result.reasons}
+    assert "STRUCTURE_SEQUENCE_INCOMPLETE" in codes
+    incomplete = [r for r in result.reasons if r.code == "STRUCTURE_SEQUENCE_INCOMPLETE"]
+    assert incomplete[0].severity == "warn"
+
+
+def test_breaks_carry_the_parent_structure_and_the_broken_swing(
+    make_closes, make_context, app_config
+):
+    result = structure.evaluate(
+        make_context(make_closes(zigzag_closes())), app_config.structure, app_config.indicators
+    )
+    by_id = {swing.swing_id: swing for swing in result.swings}
+    confirmed = [
+        event for event in result.events if event.kind in ("BOS", "CHOCH") and event.close_confirmed
+    ]
+
+    assert confirmed
+    for event in confirmed:
+        assert event.parent_structure_id is not None
+        assert event.parent_structure_id.startswith("LEG-")
+        assert event.swing_id in by_id
+        assert event.level == pytest.approx(by_id[event.swing_id].price)
+
+
+def test_a_new_swing_replaces_the_parent_leg(make_closes, make_context, app_config):
+    closes = zigzag_closes()
+    early = structure.evaluate(
+        make_context(make_closes(closes)), app_config.structure, app_config.indicators
+    )
+    extended = structure.evaluate(
+        make_context(make_closes(closes + [109.5, 110.0, 110.5, 110.2, 109.8, 109.4])),
+        app_config.structure,
+        app_config.indicators,
+    )
+
+    assert early.parent_leg is not None and extended.parent_leg is not None
+    assert extended.parent_leg.end_price > early.parent_leg.end_price
+    assert extended.parent_leg.end_swing_id != early.parent_leg.end_swing_id
+    assert extended.parent_structure_id == extended.parent_leg.leg_id
+    assert early.parent_structure_id == early.parent_leg.leg_id
+
+
+def test_past_structure_does_not_repaint(make_closes, make_context, app_config):
+    bars = make_closes(zigzag_closes())
+    early_context = make_context(bars[:30])
+    early = structure.evaluate(early_context, app_config.structure, app_config.indicators)
+    full = structure.evaluate(make_context(bars), app_config.structure, app_config.indicators)
+
+    early_events = [
+        (event.event_id, event.kind, event.level, event.confirmation_time)
+        for event in early.events
+    ]
+    replay = [
+        (event.event_id, event.kind, event.level, event.confirmation_time)
+        for event in full.events
+        if event.confirmation_time <= early_context.decision_time
+    ]
+
+    assert early_events == replay
+    assert all(
+        swing.confirmation_time <= early_context.decision_time for swing in early.swings
+    )
+    assert all(event.confirmation_time <= early_context.decision_time for event in early.events)
+
+
 def test_swing_noise_filter_keeps_significant_swings(make_closes, make_context, app_config):
     default = structure.evaluate(
         make_context(make_closes(zigzag_closes())),

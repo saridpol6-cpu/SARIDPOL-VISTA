@@ -97,6 +97,7 @@ def make_context():
         timeframe: str = "M5",
         sessions=(),
         spec=None,
+        spread=None,
     ) -> MarketContext:
         view = TimeframeView(timeframe=timeframe, closed_bars=tuple(bars))
         if spec is None:
@@ -108,6 +109,7 @@ def make_context():
             spec=spec,
             timeframes={role: view},
             timezone=BKK,
+            spread=spread,
         )
 
     return _make
