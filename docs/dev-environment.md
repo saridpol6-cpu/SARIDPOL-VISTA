@@ -73,6 +73,7 @@ expected file format.
 | 2026-12-12T13:23+07:00 | Windows, Python 3.11.9, clean clone of `main` at `96829e3` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest -q` (junit) -> coverage -> `--version` -> `--check-config` | PASS: 145 tests, 0 failures, 0 errors, 0 skipped, 2.47 s; `core/` 95%; `SARIDPOL VISTA 0.3.1`; `config OK` |
 | 2026-12-12T14:03+07:00 | Windows, Python 3.11.9, clean clone of `main` at `233e7b7` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest` (junit) -> coverage on all layers -> `--version` -> `--check-config` -> check that `sbom/` and the workflow arrived | PASS: 145 tests, 0 failures, 0 errors, 0 skipped, 2.57 s; total coverage 91% (1853 statements, 170 missed); `SARIDPOL VISTA 0.3.1`; `config OK`; `sbom/` has 2 files; `.github/workflows/ci.yml` present; every step exit code 0 |
 | 2026-12-12T16:17+07:00 | Windows, Python 3.11.9, Git 2.56.1.windows.1, clean clone of `main` at `c47cd1def69a5469a4534426d72fb8ca81b9531e` in a temporary folder | `git clone` -> venv -> `pip install -r requirements.txt` -> `pip install -e .` -> `pytest` with coverage on all layers -> `--version` -> `--check-config` -> `scripts/sanitize_sbom.py --check` | PASS: 150 tests, 0 failures, 0 errors, 0 skipped, 2.67 s; total coverage 91% (1853 statements, 170 missed); `SARIDPOL VISTA 0.3.1`; `config OK`; both SBOM files free of forbidden local paths; every step exit code 0 |
+| 2026-12-12T16:24+07:00 | Windows, Python 3.11.9, working tree at docs checkpoint `22aad8938c619bbb780ee2b768b131ba4cb8b05b` (R03 docs finalization) | `scripts/sanitize_sbom.py --check` -> `pytest` -> `--version` -> `--check-config` -> SBOM secret/path scan | PASS: 150 passed in 0.72 s; sanitizer exit 0; CLI exit 0; SBOM files clean. Clean clone not re-run (docs-only since `c47cd1d`). GitHub Actions CI run `48956967949` on `22aad89`: `completed` / `success`. |
 
 The first clean clone failed with `ModuleNotFoundError: No module named
 'saridpol_vista.data'` because `.gitignore` hid the data package. Commit
@@ -108,6 +109,12 @@ gh run view <run-id> --repo saridpol6-cpu/SARIDPOL-VISTA
 First run after the workflow was added: `48944783128` on commit `233e7b7`,
 conclusion success, all 8 steps success
 (https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48944783128).
+Cleanup R02 implementation run: `48956842212` on commit `c47cd1d`, conclusion
+success
+(https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48956842212).
+Previous R02 docs checkpoint run: `48956967949` on commit `22aad89`, conclusion
+success
+(https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48956967949).
 `main` has no branch protection yet; the recommended settings are reported to
 the owner and are not applied without approval.
 

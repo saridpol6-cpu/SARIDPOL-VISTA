@@ -35,12 +35,14 @@ must carry a written reason, a timestamp and an audit trail.
 | Branch | `main` |
 | Executable code | Engines 01-05, config loader, bar store, CLI |
 | Live trading | **Not implemented. Not planned before PHASE 6.** |
-| Latest commit verified | `c47cd1def69a5469a4534426d72fb8ca81b9531e` (cleanup R02 F-07, on `origin/main`; docs follow-up updates this record) |
-| CI | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48956842212` **PASS** on `c47cd1d` |
+| Latest verified implementation/cleanup commit | `c47cd1def69a5469a4534426d72fb8ca81b9531e` (R02 F-07 sanitizer and tests; no `src/` changes) |
+| Previous documentation checkpoint | `22aad8938c619bbb780ee2b768b131ba4cb8b05b` (R02 docs record on `origin/main` before R03 finalization; a commit cannot embed its own SHA) |
+| CI (implementation commit) | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48956842212` **PASS** on `c47cd1d` |
+| CI (previous docs checkpoint) | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48956967949` **PASS** on `22aad89` |
 | SBOM | CycloneDX 1.6 JSON, `sbom/saridpol-vista.cdx.json`; sanitized license inventory `sbom/dependency-licenses.json` (`scripts/sanitize_sbom.py`) |
-| Fresh clone test | PASS at `c47cd1d` (150 tests, 0 failures, 91% coverage); record in `docs/dev-environment.md` |
+| Fresh clone test | PASS at `c47cd1def69a5469a4534426d72fb8ca81b9531e` (150 tests, 0 failures, 91% coverage); not re-run on docs-only commits; record in `docs/dev-environment.md` |
 | Branch protection | Not configured (`404 Branch not protected`). Settings are recommended in `CHANGELOG.md` and wait for the owner. |
-| Last updated | 2026-12-12T16:18:21+07:00 (Asia/Bangkok) |
+| Last updated | 2026-12-12T16:24:28+07:00 (Asia/Bangkok) |
 
 > Engines 01-05 exist and have tests. Engines 06-08, the backtest engine, the
 > dashboard and the broker adapter do not exist yet. This README describes only

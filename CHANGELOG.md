@@ -8,6 +8,61 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-cleanup-r03] - 2026-12-12T16:24:28+07:00
+
+Cleanup R02 Documentation Finalization (Revision 03): documentation consistency
+and evidence verification only. No file under `src/` was modified, no dependency
+changed, and the package version stays `0.3.1`.
+
+### Changed
+
+- `README.md` (F-08 finalization): replaced ambiguous “Latest commit verified”
+  label with separate non-self-referential fields for the latest verified
+  implementation/cleanup commit (`c47cd1def69a5469a4534426d72fb8ca81b9531e`),
+  the previous documentation checkpoint (`22aad8938c619bbb780ee2b768b131ba4cb8b05b`),
+  their respective GitHub Actions CI runs (`48956842212` and `48956967949`),
+  and the exact commit tested by the clean clone (`c47cd1d`). Note: a commit
+  cannot contain its own SHA in its committed file contents.
+- `CHANGELOG.md`: added this R03 entry and clarified the R02 commit and CI
+  provenance without rewriting historical entries.
+- `docs/dev-environment.md`: distinguished the clean-clone target (`c47cd1d`) from
+  the later docs-only checkpoint (`22aad89`) and recorded verified CI run
+  `48956967949`.
+
+### Verification (working tree before commit)
+
+- `python scripts/sanitize_sbom.py --check` -> `OK` for both `sbom/` files (exit `0`).
+- Deep SBOM scan (Windows/Unix paths, `file:///`, `.venv`, `site-packages`,
+  `Antigravity`, token/key patterns) -> `CLEAN` for both `sbom/` files.
+- `python -m pytest` -> `150 passed in 0.72s` (exit `0`).
+- `vista --version` -> `SARIDPOL VISTA 0.3.1 (PHASE 2 - core intelligence (audit remediation))` (exit `0`).
+- `vista --check-config configs/default.yaml` -> `config OK: configs/default.yaml` (exit `0`).
+- `git diff -- src/` -> empty (Engines 01-05 unchanged).
+- Clean-clone test was **not** re-run for this docs-only commit; the latest
+  clean-clone evidence remains `c47cd1def69a5469a4534426d72fb8ca81b9531e`
+  (150 passed, 91% coverage, exit `0`).
+
+### CI Evidence (verified from GitHub)
+
+- Implementation/cleanup commit `c47cd1def69a5469a4534426d72fb8ca81b9531e`:
+  run `48956842212` (`test (Python 3.11)`) -> `completed` / **`success`**.
+  https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48956842212
+- Previous documentation checkpoint `22aad8938c619bbb780ee2b768b131ba4cb8b05b`:
+  run `48956967949` (`test (Python 3.11)`) -> `completed` / **`success`**
+  (all 11 steps succeeded, finished `2026-12-12T09:19:19Z` / `16:19:19+07:00`).
+  https://github.com/saridpol6-cpu/SARIDPOL-VISTA/actions/runs/48956967949
+
+### Commit
+
+- Parent / previous documentation checkpoint: `22aad8938c619bbb780ee2b768b131ba4cb8b05b`
+- Latest verified implementation/cleanup commit: `c47cd1def69a5469a4534426d72fb8ca81b9531e`
+- Branch: `main`, repository: `https://github.com/saridpol6-cpu/SARIDPOL-VISTA`
+- This R03 commit records the verified parent/checkpoint SHAs only; it does not
+  embed its own SHA.
+- PHASE 3 has **not** started. Live trading is **not** enabled.
+
+---
+
 ## [0.3.1-cleanup-r02] - 2026-12-12T16:18:21+07:00
 
 Repository cleanup R02 (F-07, F-08, F-09): supply-chain sanitization, automated
