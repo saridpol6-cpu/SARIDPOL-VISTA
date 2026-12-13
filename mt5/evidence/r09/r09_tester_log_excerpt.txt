@@ -1,0 +1,34 @@
+﻿# Sanitized MT5 Strategy Tester Log Excerpt (R09 - 2026-12-13)
+# Server: Exness-MT5Trial6 | Symbol: BTCUSDm | Period: M5 | Model: 1-minute OHLC
+# Account IDs masked if present; no credentials or trades.
+
+## Run 2: HP	0	17:52:42.082	Core 1	BTCUSDm,M5: testing of Experts\SARIDPOL_VISTA_R08.ex5 from 2026.11.11 00:00 to 2026.12.11 00:00 started with inputs:
+ND	0	17:52:42.082	Core 1	2026.11.11 00:00:00   [2026.11.11 00:00:00] [VISTA_R08] [INFO] Initialized symbol=BTCUSDm digits=2 point=0.<MASKED_ID> tick_size=0.<MASKED_ID> tick_value=0.0100 vol=[0.0100,200.0000,step=0.0100]
+RI	0	17:52:42.082	Core 1	2026.11.11 00:00:00   [2026.11.11 00:00:00] [VISTA_R08] [WARN] BLOCKED: spread 640 > max 100 pts
+HJ	0	17:52:42.082	Core 1	2026.11.11 00:05:00   [2026.11.11 00:05:00] [VISTA_R08] [WARN] BLOCKED: spread 640 > max 100 pts
+FK	0	17:52:42.082	Core 1	2026.11.11 00:10:00   [2026.11.11 00:10:00] [VISTA_R08] [WARN] BLOCKED: spread 640 > max 100 pts
+... (8640 total [VISTA_R08] lines) ...
+FF	0	17:52:42.082	Core 1	2026.12.10 23:50:00   [2026.12.10 23:50:00] [VISTA_R08] [WARN] BLOCKED: spread 640 > max 100 pts
+LF	0	17:52:42.082	Core 1	2026.12.10 23:55:00   [2026.12.10 23:55:00] [VISTA_R08] [WARN] BLOCKED: spread 640 > max 100 pts
+GS	0	17:52:42.082	Core 1	2026.12.10 23:59:59   [2026.12.10 23:59:59] [VISTA_R08] [INFO] Deinitialized (reason=1)
+
+## Run 4: GG	0	17:53:35.736	Core 1	BTCUSDm,M5: testing of Experts\SARIDPOL_VISTA_R08.ex5 from 2026.11.11 00:00 to 2026.12.11 00:00 started with inputs:
+KG	0	17:53:35.736	Core 1	2026.11.11 00:00:00   [2026.11.11 00:00:00] [VISTA_R08] [INFO] Initialized symbol=BTCUSDm digits=2 point=0.<MASKED_ID> tick_size=0.<MASKED_ID> tick_value=0.0100 vol=[0.0100,200.0000,step=0.0100]
+HN	0	17:53:35.736	Core 1	2026.11.11 00:00:00   [2026.11.11 00:00:00] [VISTA_R08] [INFO] ClosedBar=2026.11.10 23:55 symbol=BTCUSDm signal=BULL_CONTEXT_ONLY ema_fast=73664.63 ema_slow=73633.14 spread=640 pts | OK: pre-trade checks passed (no execution in R08)
+MI	0	17:53:35.736	Core 1	2026.11.11 00:05:00   [2026.11.11 00:05:00] [VISTA_R08] [INFO] ClosedBar=2026.11.11 00:00 symbol=BTCUSDm signal=BULL_CONTEXT_ONLY ema_fast=73667.66 ema_slow=73635.62 spread=640 pts | OK: pre-trade checks passed (no execution in R08)
+JD	0	17:53:35.736	Core 1	2026.11.11 00:10:00   [2026.11.11 00:10:00] [VISTA_R08] [INFO] ClosedBar=2026.11.11 00:05 symbol=BTCUSDm signal=WAIT ema_fast=73664.06 ema_slow=73635.40 spread=640 pts | OK: pre-trade checks passed (no execution in R08)
+... (8640 total [VISTA_R08] lines) ...
+QJ	0	17:53:35.736	Core 1	2026.12.10 23:50:00   [2026.12.10 23:50:00] [VISTA_R08] [INFO] ClosedBar=2026.12.10 23:45 symbol=BTCUSDm signal=BEAR_CONTEXT_ONLY ema_fast=47120.78 ema_slow=47254.87 spread=640 pts | OK: pre-trade checks passed (no execution in R08)
+IJ	0	17:53:35.736	Core 1	2026.12.10 23:55:00   [2026.12.10 23:55:00] [VISTA_R08] [INFO] ClosedBar=2026.12.10 23:50 symbol=BTCUSDm signal=BEAR_CONTEXT_ONLY ema_fast=47099.22 ema_slow=47240.73 spread=640 pts | OK: pre-trade checks passed (no execution in R08)
+FR	0	17:53:35.736	Core 1	2026.12.10 23:59:59   [2026.12.10 23:59:59] [VISTA_R08] [INFO] Deinitialized (reason=1)
+
+## Run 6: CI	0	17:53:58.252	Core 1	BTCUSDm,M5: testing of Experts\SARIDPOL_VISTA_R08.ex5 from 2026.09.12 00:00 to 2026.12.11 00:00 started with inputs:
+IM	0	17:53:58.252	Core 1	2026.09.12 00:00:00   [2026.09.12 00:00:00] [VISTA_R08] [INFO] Initialized symbol=BTCUSDm digits=2 point=0.<MASKED_ID> tick_size=0.<MASKED_ID> tick_value=0.0100 vol=[0.0100,200.0000,step=0.0100]
+DN	0	17:53:58.252	Core 1	2026.09.12 00:00:00   [2026.09.12 00:00:00] [VISTA_R08] [INFO] ClosedBar=2026.09.11 23:55 symbol=BTCUSDm signal=WAIT ema_fast=77167.24 ema_slow=77232.36 spread=1000 pts | OK: pre-trade checks passed (no execution in R08)
+JO	0	17:53:58.252	Core 1	2026.09.12 00:05:00   [2026.09.12 00:05:00] [VISTA_R08] [INFO] ClosedBar=2026.09.12 00:00 symbol=BTCUSDm signal=WAIT ema_fast=77178.08 ema_slow=77234.27 spread=1000 pts | OK: pre-trade checks passed (no execution in R08)
+DH	0	17:53:58.252	Core 1	2026.09.12 00:10:00   [2026.09.12 00:10:00] [VISTA_R08] [INFO] ClosedBar=2026.09.12 00:05 symbol=BTCUSDm signal=WAIT ema_fast=77187.03 ema_slow=77235.75 spread=1000 pts | OK: pre-trade checks passed (no execution in R08)
+... (25916 total [VISTA_R08] lines) ...
+MM	0	17:53:58.252	Core 1	2026.12.10 23:50:00   [2026.12.10 23:50:00] [VISTA_R08] [INFO] ClosedBar=2026.12.10 23:45 symbol=BTCUSDm signal=BEAR_CONTEXT_ONLY ema_fast=47120.78 ema_slow=47254.87 spread=640 pts | OK: pre-trade checks passed (no execution in R08)
+EL	0	17:53:58.252	Core 1	2026.12.10 23:55:00   [2026.12.10 23:55:00] [VISTA_R08] [INFO] ClosedBar=2026.12.10 23:50 symbol=BTCUSDm signal=BEAR_CONTEXT_ONLY ema_fast=47099.22 ema_slow=47240.73 spread=640 pts | OK: pre-trade checks passed (no execution in R08)
+JD	0	17:53:58.252	Core 1	2026.12.10 23:59:59   [2026.12.10 23:59:59] [VISTA_R08] [INFO] Deinitialized (reason=1)
+

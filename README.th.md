@@ -30,9 +30,9 @@
 | รายการ | สถานะปัจจุบัน |
 |---|---|
 | เวอร์ชัน (Version) | `0.3.1` (R08 ส่งมอบ Python vertical slice + ต้นแบบ MT5 EA ที่คอมไพล์แล้ว; ไม่ส่งออเดอร์จริง/Demo) |
-| เฟสการพัฒนา (Development phase) | **PHASE 3 — Entry & Risk (กำลังดำเนินการ: R08 vertical slice + ต้นแบบ `.mq5`/`.ex5` ที่คอมไพล์แล้ว)** |
-| เป้าหมายถัดไป | Milestone C/D — นำ `SARIDPOL_VISTA_R08.ex5` ไปทดสอบบน **MT5 Strategy Tester** (ยังไม่ได้รัน) |
-| เป้าหมายผลิตภัณฑ์สุดท้าย | **MT5 Expert Advisor (`.mq5` / `.ex5`)** ที่ส่งคำสั่งซื้อขายและบริหารสถานะได้จริง (**คอมไพล์ต้นแบบแล้ว; Strategy Tester ยังไม่ได้รัน**) |
+| เฟสการพัฒนา (Development phase) | **PHASE 3 — Entry & Risk (กำลังดำเนินการ: R08 vertical slice + R09 Strategy Tester prototype ผ่านแล้ว)** |
+| เป้าหมายถัดไป | Milestone D (เตรียมการ) — เชื่อม Python Engines 01–08 เข้ากับ MT5 (แก้ไข `R09-F01`–`F03` และรอ Demo Forward Test) |
+| เป้าหมายผลิตภัณฑ์สุดท้าย | **MT5 Expert Advisor (`.mq5` / `.ex5`)** ที่ส่งคำสั่งซื้อขายและบริหารสถานะได้จริง (**Strategy Tester ต้นแบบผ่านแบบไม่ส่งออเดอร์; ยังไม่เชื่อม E01–E08 bridge**) |
 | Branch หลัก | `main` |
 | โค้ดที่ใช้งานได้จริง | Engines 01-08, `SymbolSpec` metadata, SQLite `OrderIntent` store, `ExecutionPort`/`FakeBroker`, `vista` CLI, `mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}` |
 | Live trading | **ปิดและบล็อกเป็นค่าเริ่มต้น (`allow_live: false`, `InpEnableExecution = false`) ไม่มีการส่งออเดอร์จริง/Demo** |
@@ -42,12 +42,12 @@
 | ผลทดสอบที่บันทึกไว้ (รอบก่อนหน้า) | Clean clone `c47cd1d` (`150 passed`, 91% cov, `2026-12-12T16:17+07:00`); R08.1 local run (`170 passed in 3.02s`, 86% cov ครบ 8 layers; ไม่ได้รันซ้ำใน R08.2) |
 | GitHub Actions CI ล่าสุดที่ยืนยันแล้ว (R08.1) | `.github/workflows/ci.yml`, Python 3.11: run `48981795964` (#12) **`success`** บน `faf3cab` (R08 ก่อนหน้า: run `48976974223` **`success`** บน `d495613`) ทั้งนี้ CI ไม่ได้ยืนยัน MT5 Strategy Tester, การเชื่อมต่อโบรกเกอร์ หรือความสามารถทำกำไร |
 | การตัดสินใจของเจ้าของโครงการ | **`DEC-01`–`DEC-04`: อนุมัติแล้ว (Option A, R08)**; `DEC-05` (branch protection) และ `DEC-06` (`R-12`/`R-20`) ยังรอเจ้าของโครงการ |
-| เอกสารส่งมอบและ MT5 Build | `docs/handover-r08.md`, `docs/handover-r08-1.md`, `docs/handover-r08-2.md`, `mt5/README.md` (MetaEditor64 `5.0.0.6380`, `0 errors, 1 warning`) |
+| เอกสารส่งมอบและ MT5 Build | `docs/handover-r08.md`, `docs/handover-r08-1.md`, `docs/handover-r08-2.md`, `docs/handover-r09.md`, `docs/r09-strategy-tester-report.md`, `mt5/README.md` |
 | SBOM และ License Inventory | CycloneDX 1.6 JSON (`sbom/saridpol-vista.cdx.json`) และ License Inventory ที่ Sanitize แล้ว (`sbom/dependency-licenses.json` ผ่าน `scripts/sanitize_sbom.py`) |
 | Branch Protection บน `main` | ยังไม่ได้ตั้งค่า (`protected: false`, `HTTP 404: Branch not protected`, `rulesets: []` ตรวจสอบซ้ำเมื่อ `2026-12-13T16:33+07:00`) — มีคำแนะนำใน `CHANGELOG.md` และ `DEC-05` รอการตัดสินใจจากเจ้าของโครงการ |
-| อัปเดตล่าสุด | 2026-12-13T16:33:18+07:00 (Asia/Bangkok) |
+| อัปเดตล่าสุด | 2026-12-13T17:54:35+07:00 (Asia/Bangkok) |
 
-> ปัจจุบัน **Engines 01-08**, SQLite `OrderIntent` persistence, `ExecutionPort`/`FakeBroker` และต้นแบบ MT5 EA (`mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}`) พัฒนาและผ่านการทดสอบบนข้อมูลสังเคราะห์แล้ว ส่วน **Python-to-MQL5 bridge**, Backtest Engine, Dashboard, **MT5 Strategy Tester** และการส่งคำสั่งซื้อขายจริง/Demo **ยังไม่ได้พัฒนาหรือยังไม่ได้รัน** เอกสารนี้รายงานเฉพาะข้อเท็จจริงที่ตรวจสอบแล้วเท่านั้น
+> ปัจจุบัน **Engines 01-08**, SQLite `OrderIntent` persistence, `ExecutionPort`/`FakeBroker` และต้นแบบ MT5 EA (`mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}`) พัฒนาและผ่านการทดสอบบนข้อมูลสังเคราะห์แล้ว ในรอบ **R09** ต้นแบบ MT5 EA (โหมดไม่ส่งออเดอร์) **ผ่านการทดสอบบน MT5 Strategy Tester แล้ว** (30 วันและ 90 วัน, `BTCUSDm`, `M5`, คุณภาพข้อมูล `100%`, `0` errors, `0` trades; ดู `docs/r09-strategy-tester-report.md`) ส่วน **Python-to-MQL5 bridge**, Backtest Engine, Dashboard, การแนบกราฟจริง, Demo Forward Test และการส่งคำสั่งซื้อขายจริง/Demo **ยังไม่ได้พัฒนาหรือยังไม่ได้รัน**
 
 ## 3. ฟีเจอร์ที่พัฒนาและทดสอบแล้ว (Implemented Features)
 
@@ -340,6 +340,8 @@ python benchmarks/run_profile.py --profile LOW   # PHASE 4+
 | `docs/handover-r08.md` | R08 เอกสารส่งมอบ (Python vertical slice + ต้นแบบ MT5 EA ที่คอมไพล์แล้ว) |
 | `docs/handover-r08-1.md` | R08.1 รายงานตรวจความสอดคล้องของเอกสารและความสมบูรณ์ของ Repository |
 | `docs/handover-r08-2.md` | R08.2 สรุปปิดงานด้านเอกสารและสถานะ Repository ก่อนเข้าสู่ R09 |
+| `docs/r09-strategy-tester-report.md` | R09 รายงานผลทดสอบ MT5 Strategy Tester (`BTCUSDm`, `M5`, 30 วัน/90 วัน) |
+| `docs/handover-r09.md` | R09 เอกสารส่งมอบ ข้อค้นพบ (`R09-F01`–`F03`) และข้อเสนอเชื่อมต่อ E01–E08 |
 | `mt5/README.md` | บันทึกการคอมไพล์ MT5 EA ด้วย MetaEditor64 และค่า SHA-256 |
 | `README.md` | หน้าแรกของโครงการฉบับภาษาอังกฤษ (English) |
 

@@ -1,7 +1,7 @@
 # Development Roadmap
 
-Version 1.2 — 2026-12-13T16:33:18+07:00 — Aligned with R08.2 repository
-status closure (see `docs/handover-r08-2.md`).
+Version 1.3 — 2026-12-13T17:54:35+07:00 — Aligned with R09 MT5 Strategy
+Tester prototype validation (`docs/r09-strategy-tester-report.md`).
 
 **Final Product Objective:** A working, MetaEditor-compiled **MetaTrader 5
 Expert Advisor (`.mq5` / `.ex5`)** capable of executing, modifying, and closing
@@ -17,8 +17,8 @@ official repository. PHASE 2 does not start before PHASE 1 is reviewed.
 |---|---|---|---|
 | A — Decision Closure | Close `DEC-01`–`DEC-04` (all approved Option A in R08) | **PASS** | None (`DEC-01`–`DEC-04` approved) |
 | B — Executable Vertical Slice | Closed bars → E01–E05 → E06 (9 triggers) → E07 → E08 (12 gates) → SQLite → `FakeBroker` (`170 passed`) | **PASS (R08 synthetic)** | None (provisional thresholds need PH4 backtest) |
-| C — MT5 Test EA Prototype | `mt5/Experts/SARIDPOL_VISTA_R08.mq5` compiled via MetaEditor64 `5.0.0.6380` to `.ex5` (`0 errors, 1 warning`) | **IN PROGRESS (compiled; Tester NOT RUN)** | Local Strategy Tester run |
-| D — Strategy Tester & Demo | Reproducible Strategy Tester reports + Demo forward test (>= 20 trading days) | **NOT STARTED** | `DEC-06` (for external/live terms) |
+| C — MT5 Test EA Prototype | `mt5/Experts/SARIDPOL_VISTA_R08.mq5` compiled via MetaEditor64 `5.0.0.6380` + Strategy Tester 30D/90D (`BTCUSDm`, `M5`, `0` errors, `0` trades) | **PASS (R09 headless Tester; live chart attach NOT RUN)** | `R09-F01` default spread calibration |
+| D — Strategy Tester & Demo | Bridged E01–E08 Strategy Tester reports + Demo forward test (>= 20 trading days) | **NOT STARTED** | Python↔MT5 bridge + `DEC-06` (for external/live terms) |
 | E — Controlled Live Gate | Opt-in live config, risk limits, emergency stop, owner sign-off | **NOT STARTED** | Explicit owner authorization + `DEC-06` |
 
 ---

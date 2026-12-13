@@ -8,6 +8,40 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-r09] - 2026-12-13T17:54:35+07:00
+
+R09 — MT5 Strategy Tester Validation (non-executing prototype only).
+No Python runtime logic, risk rules, `.mq5` source, `.ex5` binary, dependencies,
+or safety defaults (`VISTA_MODE_SIGNAL_ONLY`, `InpEnableExecution=false`,
+`allow_live: false`) were modified. Zero live or demo orders were sent.
+
+### Added
+
+- `docs/r09-strategy-tester-report.md` — full R09 validation matrix, findings
+  (`R09-F01`–`F03`), and proposal to connect Python Engines 01–08.
+- `docs/handover-r09.md` — R09 handover and next bounded increment (R10).
+- `mt5/evidence/r09/` — sanitized Tester log excerpt (`r09_tester_log_excerpt.txt`)
+  and 3 MT5-generated PNG charts (`r09_30d_default.png`, `r09_30d_spread2500.png`,
+  `r09_90d_spread2500.png`).
+
+### Changed
+
+- `README.md`, `README.th.md`, `docs/roadmap.md`: updated Milestone C to
+  **PASS (R09 headless Strategy Tester; live chart attach NOT RUN)** and kept
+  explicit boundaries (no Python↔MT5 bridge, no strategy profitability claim).
+
+### Real Strategy Tester Evidence (`Exness-MT5Trial6`, `BTCUSDm`, `M5`, `100%` Quality)
+
+- MetaEditor64 `5.0.0.6380` compile check: `0 errors, 1 warnings` (`1124 ms`).
+- **30D Default (`InpMaxSpreadPoints=100`):** `8,638` bars, `WARN=8,638`
+  (spread `640–1,920` pts > `100`), `ERROR=0`, `0` trades (`22.22s`).
+- **30D (`InpMaxSpreadPoints=2500`):** `8,638` bars, `INFO=8,640`, `WARN=0`,
+  `ERROR=0`, `BULL=2,534 / BEAR=3,438 / WAIT=2,666`, `0` trades (`7.11s`).
+- **90D (`InpMaxSpreadPoints=2500`):** `25,914` bars, `INFO=25,916`, `WARN=0`,
+  `ERROR=0`, `BULL=8,594 / BEAR=9,151 / WAIT=8,169`, `0` trades (`7.12s`).
+
+---
+
 ## [0.3.1-r08-2] - 2026-12-13T16:33:18+07:00
 
 R08.2 — Final Documentation & Repository Status Closure (docs-only).

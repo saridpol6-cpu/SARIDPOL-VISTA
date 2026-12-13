@@ -37,9 +37,9 @@ must carry a written reason, a timestamp and an audit trail.
 | Item | Value |
 |---|---|
 | Version | `0.3.1` (R08 delivered Python vertical slice + compiled MT5 EA prototype; no live/demo orders) |
-| Development phase | **PHASE 3 — Entry & Risk (IN PROGRESS: R08 vertical slice + compiled `.mq5`/`.ex5` prototype)** |
-| Next milestone | Milestone C/D — Run `SARIDPOL_VISTA_R08.ex5` in **MT5 Strategy Tester** (not run yet) |
-| Final product target | Compiled **MT5 Expert Advisor (`.mq5` / `.ex5`)** with risk-gated order execution & management (**prototype compiled; Strategy Tester NOT RUN**) |
+| Development phase | **PHASE 3 — Entry & Risk (IN PROGRESS: R08 vertical slice + R09 Strategy Tester prototype validation passed)** |
+| Next milestone | Milestone D (prep) — Build Python Engines 01–08 ↔ MT5 replay/signal bridge (`R09-F01`–`F03` + Demo Forward Test pending) |
+| Final product target | Compiled **MT5 Expert Advisor (`.mq5` / `.ex5`)** with risk-gated order execution & management (**prototype Strategy Tester PASS (non-executing); E01–E08 bridge NOT IMPLEMENTED**) |
 | Branch | `main` |
 | Executable code | Engines 01-08, `SymbolSpec` metadata, SQLite `OrderIntent` store, `ExecutionPort`/`FakeBroker`, `vista` CLI, `mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}` |
 | Live trading | **Disabled and blocked by default (`allow_live: false`, `InpEnableExecution = false`). No live/demo orders sent.** |
@@ -49,17 +49,18 @@ must carry a written reason, a timestamp and an audit trail.
 | Recorded test evidence (prior runs) | Clean clone `c47cd1d` (`150 passed`, 91% cov, `2026-12-12T16:17+07:00`); R08.1 local run (`170 passed in 3.02s`, 86% cov across 8 layers; not re-run in R08.2) |
 | Latest verified CI run (R08.1) | GitHub Actions `.github/workflows/ci.yml`, Python 3.11: run `48981795964` (#12) **`success`** on `faf3cab` (prior R08 run `48976974223` **`success`** on `d495613`). CI does not prove MT5 Strategy Tester, broker connectivity, or profitability. |
 | Owner decisions | **`DEC-01`–`DEC-04`: APPROVED (Option A, R08)**; `DEC-05` (branch protection) & `DEC-06` (`R-12`/`R-20`) remain unresolved |
-| Handover & MT5 build | `docs/handover-r08.md`, `docs/handover-r08-1.md`, `docs/handover-r08-2.md`, `mt5/README.md` (MetaEditor64 `5.0.0.6380`, `0 errors, 1 warning`) |
+| Handover & MT5 build | `docs/handover-r08.md`, `docs/handover-r08-1.md`, `docs/handover-r08-2.md`, `docs/handover-r09.md`, `docs/r09-strategy-tester-report.md`, `mt5/README.md` |
 | SBOM | CycloneDX 1.6 JSON, `sbom/saridpol-vista.cdx.json`; sanitized license inventory `sbom/dependency-licenses.json` (`scripts/sanitize_sbom.py`) |
 | Branch protection | Not configured (`protected: false`, `HTTP 404: Branch not protected`, rulesets `[]` re-verified `2026-12-13T16:33+07:00`). Settings are recommended in `CHANGELOG.md` and `DEC-05`, awaiting owner action. |
-| Last updated | 2026-12-13T16:33:18+07:00 (Asia/Bangkok) |
+| Last updated | 2026-12-13T17:54:35+07:00 (Asia/Bangkok) |
 
 > Engines 01-08, SQLite `OrderIntent` persistence, `ExecutionPort`/`FakeBroker`,
 > and the compiled MT5 prototype (`mt5/Experts/SARIDPOL_VISTA_R08.{mq5,ex5}`)
-> exist and pass synthetic unit/integration tests. The Python-to-MQL5 bridge,
-> backtest engine, dashboard, MT5 Strategy Tester validation, and live/demo
-> broker execution are not yet implemented or run. This README describes only
-> verified behaviour.
+> exist and pass synthetic unit/integration tests. In **R09**, the non-executing
+> MT5 prototype passed headless **Strategy Tester** (30D & 90D, `BTCUSDm`, `M5`,
+> `100%` history quality, `0` errors, `0` trades; see `docs/r09-strategy-tester-report.md`).
+> The Python-to-MQL5 bridge, backtest engine, dashboard, interactive chart attach,
+> Demo Forward Test, and live/demo broker execution are not yet implemented or run.
 
 ## 3. Implemented Features
 
@@ -427,6 +428,8 @@ Read `docs/dev-environment.md` for details and for the fresh-clone test record.
 | `docs/handover-r08.md` | R08 Handover (Python vertical slice + compiled MT5 EA prototype) |
 | `docs/handover-r08-1.md` | R08.1 Documentation consistency & repository integrity audit |
 | `docs/handover-r08-2.md` | R08.2 Final documentation & repository status closure |
+| `docs/r09-strategy-tester-report.md` | R09 MT5 Strategy Tester validation report (`BTCUSDm`, `M5`, 30D/90D) |
+| `docs/handover-r09.md` | R09 Handover, findings (`R09-F01`–`F03`), and E01–E08 bridge proposal |
 | `mt5/README.md` | MT5 EA prototype build record, MetaEditor command & SHA-256 hashes |
 | `README.th.md` | Thai translation of project front page (`ภาษาไทย`) |
 
