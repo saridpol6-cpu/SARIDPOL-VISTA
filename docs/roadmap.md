@@ -1,7 +1,7 @@
 # Development Roadmap
 
-Version 1.1 — 2026-12-12T19:34:45+07:00 — Aligned with R07.1 Delivery
-Acceleration Plan (`docs/delivery-acceleration-plan-r07-1.md`).
+Version 1.2 — 2026-12-13T16:33:18+07:00 — Aligned with R08.2 repository
+status closure (see `docs/handover-r08-2.md`).
 
 **Final Product Objective:** A working, MetaEditor-compiled **MetaTrader 5
 Expert Advisor (`.mq5` / `.ex5`)** capable of executing, modifying, and closing

@@ -8,6 +8,47 @@ Timestamps are ISO 8601 in the project timezone `Asia/Bangkok` with offset
 
 ---
 
+## [0.3.1-r08-2] - 2026-12-13T16:33:18+07:00
+
+R08.2 — Final Documentation & Repository Status Closure (docs-only).
+No Python runtime logic, risk rules, configuration defaults, SQLite behaviour,
+`.mq5` source, `.ex5` binary, dependencies, or CI workflow semantics were changed.
+**R09 was not started.**
+
+### Changed
+
+- `README.md`, `README.th.md`: clearly separated latest repository HEAD
+  (tracked on GitHub `main`), R08 runtime baseline (`d495613`), and R08.1
+  documentation audit (`faf3cab`); added re-verified R08.1 CI run `48981795964`
+  (#12, `success`) and explicit note that CI does not prove MT5 Strategy Tester,
+  broker connectivity, or profitability; updated branch-protection observation
+  date to `2026-12-13T16:33+07:00`.
+- `docs/roadmap.md`: updated stale `Version 1.1` / `R07.1` header to
+  `Version 1.2 — 2026-12-13T16:33:18+07:00` aligned with R08.2.
+
+### Added
+
+- `docs/handover-r08-2.md`: R08.2 closure handover recording verified R08.1 CI
+  evidence, branch-protection API result, re-verified EA SHA-256 hashes, safety
+  defaults, remaining blockers, and next bounded task (R09).
+
+### Verification (2026-12-13T16:33+07:00, read-only)
+
+- R08.1 CI re-verified via `gh run view 48981795964`: workflow `CI` #12,
+  `status: completed`, `conclusion: success`, `headSha: faf3cab0ed47e8c42d2c5a6cf27ad4f7bbc14254`,
+  job `test (Python 3.11)` `completed / success` (`2026-12-12T13:49:31Z`).
+- Branch protection re-checked via `gh api`: `branches/main` ->
+  `protected: false`; `branches/main/protection` -> `HTTP 404: Branch not protected`;
+  `rulesets` -> `[]`. `DEC-05` remains open for owner action.
+- EA artifact SHA-256 re-verified via `Get-FileHash`: `.mq5` =
+  `93345FFD7D95858E6D0B74FBFA76DD3C44E19EFA34CFBAA235C6BFBC48E5C49D`, `.ex5` =
+  `3516054D9E2CA25B3802D7FA5D09A06D085DC4FC383754D1A873A3871023A704`.
+- Prior R08.1 local test record (`170 passed in 3.02s`, 86% coverage) preserved
+  as historical evidence (not re-run in R08.2). Final R08.2 CI verified on GitHub
+  Actions after push.
+
+---
+
 ## [0.3.1-r08-1] - 2026-12-12T20:38:51+07:00
 
 R08.1 — Documentation Consistency & Repository Integrity Audit (docs-only).
